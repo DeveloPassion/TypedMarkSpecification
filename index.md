@@ -18,12 +18,10 @@ See also:
 
 TypedMark is an open specification for typed Markdown note systems.
 
-**Current edition: 0.1.0 draft.** This edition is under development and is not
-yet released. The refocusing work is tracked in
-[#123](https://github.com/DeveloPassion/TypedMarkSpecification/issues/123).
+**Current edition: 0.1.0.**
 See the [0.1.0 migration checklist](schema/docs/migration-0.1.md) for intentional compatibility changes.
 
-### Changes in this draft
+### Changes in this edition
 
 - Pre-1.0 minor lines are separate compatibility boundaries. Implementing
   `0.1.x` does not imply support for [the prior `0.0.1` contract](https://github.com/DeveloPassion/TypedMarkSpecification/tree/f9955555928ab69573d5e8beb376e9e98c3813e2); patch changes remain compatible.
@@ -37,9 +35,8 @@ See the [0.1.0 migration checklist](schema/docs/migration-0.1.md) for intentiona
 The authoritative rules are in
 [Specification Versioning](foundations.md#specification-versioning),
 [Extensions and Capabilities](extensions.md), and
-[Validation Reports](conformance-and-roadmap.md#validation-reports). Other
-decisions recorded in the epic remain planned until their corresponding
-contracts land; this summary does not itself change those contracts.
+[Validation Reports](conformance-and-roadmap.md#validation-reports); this
+summary does not itself change those contracts.
 
 New here? Read the [Manifesto](manifesto.md) for the why, then follow [Getting Started](getting-started.md) to build your first Core Profile collection in five minutes. The [Quick Reference](quick-reference.md) maps terms and everyday tasks to the rules that govern them.
 

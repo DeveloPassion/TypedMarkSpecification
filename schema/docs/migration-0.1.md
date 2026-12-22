@@ -1,10 +1,10 @@
-# Migrating to the 0.1.0 draft
+# Migrating to 0.1.0
 
 This non-normative ledger records every intentional compatibility change from
 the 0.0.1 contract, as `FND-14` requires for a new compatibility line. The linked
 specification pages remain authoritative. The [prior 0.0.1 contract and schemas](https://github.com/DeveloPassion/TypedMarkSpecification/tree/f9955555928ab69573d5e8beb376e9e98c3813e2)
-remain available at their fixed baseline revision. The draft is not a released
-compatibility promise; migration of real collections needs review and a backup.
+remain available at their fixed baseline revision. Migration of real collections
+needs review and a backup.
 
 Classes:
 
@@ -111,7 +111,7 @@ No migration is needed; each item is new optional syntax.
 Every change to a governed artifact's shape or meaning adds or updates a row
 here in the same commit. Completeness was checked by diffing every JSON Schema
 property, enum, and required list between the 0.0.1 baseline revision above and
-the current draft: each removal and newly required key maps to a breaking row,
+the 0.1.0 edition: each removal and newly required key maps to a breaking row,
 each newly optional key to a relaxation, and each new key to an additive row.
 
 ## Behavioral notes
