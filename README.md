@@ -13,4 +13,4 @@ Read the specification at **<https://developassion.github.io/TypedMarkSpecificat
 
 - [TypedMark](https://github.com/DeveloPassion/TypedMark) — the tooling, website, and documentation around the specification
 - [TypedMarkExample](https://github.com/DeveloPassion/TypedMarkExample) — a concrete system example built on this specification
-- [TypedMarkSystemsMarketplace](https://github.com/DeveloPassion/TypedMarkSystemsMarketplace) — the systems marketplace: hosts systems, a browsing/composition website under `docs/`, and the `marketplace.json` catalog of known systems, whose contract and JSON Schema are defined in this repository
+- [TypedMarkSystemsMarketplace](https://github.com/DeveloPassion/TypedMarkSystemsMarketplace) — the systems marketplace: hosts systems, a [website](https://developassion.github.io/TypedMarkSystemsMarketplace/) to browse, download, and combine them, and the `marketplace.json` catalog of known systems, whose contract and JSON Schema are defined in this repository

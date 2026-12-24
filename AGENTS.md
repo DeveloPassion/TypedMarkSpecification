@@ -39,7 +39,7 @@ Repository scripts are TypeScript run with Bun (`bun install` once, then
 - [TypedMarkExample](https://github.com/DeveloPassion/TypedMarkExample) — a
   concrete system example built on this specification
 - [TypedMarkSystemsMarketplace](https://github.com/DeveloPassion/TypedMarkSystemsMarketplace) —
-  the systems marketplace: it hosts systems, a website under `docs/` to browse,
+  the systems marketplace: it hosts systems, a website under `docs/` (https://developassion.github.io/TypedMarkSystemsMarketplace/) to browse,
   download, and compose them, and the `marketplace.json` catalog listing all
   known systems (in that repository or in others). The companion catalog
   contract currently lives in `marketplace-catalog.md`, with its JSON Schema
