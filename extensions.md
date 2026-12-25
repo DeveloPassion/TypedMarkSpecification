@@ -182,7 +182,7 @@ Rules:
 - `EXT-24` A permitted vendor-metadata value MAY be any value accepted by the YAML parsing baseline.
 - `EXT-25` Permitted vendor metadata MUST NOT affect note-type association, effective schemas, validation results, or extension requirements.
 - `EXT-26` A validator MUST NOT report a permitted vendor-metadata key as an unknown structural key.
-- `EXT-27` A tool rewriting or composing an artifact MUST preserve its vendor-metadata values unless the user explicitly requests their modification or removal, or a later artifact replaces it (`SCE-164`).
+- `EXT-27` A tool rewriting or composing an artifact MUST preserve its vendor-metadata values unless the user explicitly requests their modification or removal, or `SCE-164` in [Systems, Composition, and Evolution](systems-composition-evolution.md) applies.
 - `EXT-28` Composition that would combine different values at the same vendor-metadata key MUST report a conflict instead of silently choosing a value.
 
 An `x_*` value is not a place to hide required validation or executable behavior.

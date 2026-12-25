@@ -138,14 +138,17 @@ conformance needs an executable semantic adapter.
 
 This edition settles text that was silent, ambiguous, or contradictory. It
 changes no artifact shape: every collection that conforms to 0.1.0 still does,
-and artifacts keep `specification_version: 0.1.0`. The extension contracts keep
-their versions. Only tools that compose or update collections can give a
-different result, where they had to choose before.
+and artifacts can keep `specification_version: 0.1.0`. The extension contracts
+keep their versions. Only tools that compose or update collections can give a
+different result.
 
 | Topic | Class | 0.1.1 text |
 | --- | --- | --- |
-| `exclude_paths` in a composition | Clarification | The key is a list, so it merges as an ordered union, not by key (`SCE-66`, `SCE-161`). An omitted default takes part (`SCE-162`). |
-| Settings without a merge rule | Clarification | Different values are a conflict to resolve explicitly (`SCE-163`). |
-| Vendor metadata of a replaced artifact | Clarification | Replacement removes it and the tool reports it; different values at one key stay a conflict (`SCE-164`, `SCE-165`, `EXT-27`). |
-| Canonical serialization | Clarification | Empty collections, plain-safe strings, escapes, and omitted defaults each have one form (`SCE-71`, `SCE-72`, `SCE-77`, `SCE-88`, `SCE-168` to `SCE-172`, `FND-83`). |
-| `scaffold` in an update | Clarification | An update does not touch notes or folders because of it (`SCE-166`, `SCE-167`). |
+| Expanded defaults in canonical form | Breaking, tools | `FND-83` allowed them and `SCE-72` promised identical bytes. An omitted default now stays omitted (`SCE-172`). Hashes can change; collections stay valid. |
+| Canonical layout, numbers, and strings | Breaking, tools | One form for each case that two tools could write differently (`SCE-76` to `SCE-88`, `SCE-168` to `SCE-187`). Hashes can change. |
+| `exclude_paths` in a composition | Clarification | The key is a list, so the sources merge as an ordered union; a target that declares it still wins (`SCE-161`). An omitted default takes part (`SCE-162`, `SCE-175`). |
+| `note_type_mappings` in a composition | Clarification | Identical rules are written once (`SCE-65`). |
+| Settings without a merge rule | Clarification | Agreement decides, and different values are a conflict (`SCE-163`, `SCE-176`, `SCE-177`). Descriptive fields are never inherited (`SCE-67`). |
+| Vendor metadata of a replaced artifact | Clarification | Replacement removes it and the tool reports it; different values between any two sources are a conflict (`SCE-164`, `SCE-165`, `SCE-173`, `EXT-27`). |
+| Added property-set exclusions | Clarification | They follow the declared ones in a fixed order (`SCE-174`). |
+| `scaffold` in an update | Clarification | An update does not touch notes or folders because of it, unless the user asks (`SCE-166`, `SCE-167`). |
