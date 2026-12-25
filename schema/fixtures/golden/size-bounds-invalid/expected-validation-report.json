@@ -1,0 +1,64 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Few items.md",
+      "rule_id": "FDR-186",
+      "message": "The list has fewer items than its minimum.",
+      "note_type": "sample",
+      "field": "steps"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Long text.md",
+      "rule_id": "FDR-191",
+      "message": "The text has more code points than its maximum.",
+      "note_type": "sample",
+      "field": "code"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Many items.md",
+      "rule_id": "FDR-192",
+      "message": "The list has more items than its maximum.",
+      "note_type": "sample",
+      "field": "steps"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Many tags.md",
+      "rule_id": "FDR-192",
+      "message": "The tags value has more entries than its maximum.",
+      "note_type": "sample",
+      "field": "labels"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Short link.md",
+      "rule_id": "FDR-185",
+      "message": "The link has fewer code points than its minimum.",
+      "note_type": "sample",
+      "field": "reference"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Short text.md",
+      "rule_id": "FDR-185",
+      "message": "The text has fewer code points than its minimum.",
+      "note_type": "sample",
+      "field": "code"
+    }
+  ]
+}

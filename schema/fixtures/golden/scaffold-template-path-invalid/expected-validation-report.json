@@ -1,0 +1,22 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:systems": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:systems": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_system",
+      "severity": "error",
+      "path": "typedmark.md",
+      "rule_id": "SCE-16",
+      "message": "The template path repeats the metadata directory.",
+      "note_type": "guide"
+    }
+  ]
+}

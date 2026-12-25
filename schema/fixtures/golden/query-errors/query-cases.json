@@ -155,6 +155,53 @@
     "expected_error": "CM-339"
   },
   {
+    "name": "invalid-path-regex",
+    "query_version": "0.1.0",
+    "rules": [
+      "FND-31",
+      "CM-325"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "path",
+        "operator": "regex",
+        "value": "("
+      }
+    },
+    "expected_error": "FND-31"
+  },
+  {
+    "name": "unsupported-query-version",
+    "query_version": "0.1.99",
+    "rules": [
+      "EXT-19",
+      "QRY-2"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ]
+    },
+    "expected_error": "EXT-19"
+  },
+  {
     "name": "equal-count-bounds",
     "query_version": "0.1.0",
     "rules": [

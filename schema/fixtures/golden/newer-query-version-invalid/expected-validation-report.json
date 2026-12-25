@@ -1,0 +1,44 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "incomplete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/newer-query.md",
+      "rule_id": "CM-506",
+      "message": "The query and dataset versions differ.",
+      "dataset": "newer-query"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/newer-query.md",
+      "rule_id": "CM-420",
+      "message": "The query and view versions differ.",
+      "view": "newer-query"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Entries/First.md",
+      "rule_id": "RHT-247",
+      "message": "The query and expansion versions differ.",
+      "expansion": "source"
+    }
+  ]
+}

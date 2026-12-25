@@ -1,0 +1,53 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Both keys.md",
+      "rule_id": "MN-289",
+      "message": "The receipt has baseline and detached.",
+      "template_region": "intro"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Digest.md",
+      "rule_id": "MN-290",
+      "message": "The baseline is not a digest.",
+      "template_region": "intro"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Empty.md",
+      "rule_id": "MN-289",
+      "message": "The receipt has neither baseline nor detached.",
+      "template_region": "intro"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Not a slug.md",
+      "rule_id": "MN-288",
+      "message": "The receipt key is not a slug."
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Not detached.md",
+      "rule_id": "MN-291",
+      "message": "detached is not true.",
+      "template_region": "intro"
+    }
+  ]
+}

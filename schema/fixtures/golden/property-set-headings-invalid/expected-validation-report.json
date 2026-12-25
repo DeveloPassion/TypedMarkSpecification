@@ -1,0 +1,37 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/property-sets/repeated.md",
+      "rule_id": "RHT-285",
+      "message": "The required headings are not unique."
+    },
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/property-sets/shared.md",
+      "rule_id": "RHT-286",
+      "message": "One heading is required and optional."
+    },
+    {
+      "code": "invalid_heading",
+      "severity": "error",
+      "path": "Reports/No summary.md",
+      "rule_id": "RHT-58",
+      "message": "The required heading is absent.",
+      "note_type": "report",
+      "heading": "Summary"
+    }
+  ]
+}

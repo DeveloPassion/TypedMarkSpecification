@@ -1,0 +1,37 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Gap.md",
+      "rule_id": "FDR-283",
+      "message": "The clock skips this local time.",
+      "note_type": "sample",
+      "field": "starts_at"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/No such day.md",
+      "rule_id": "FDR-15",
+      "message": "February has no day 30.",
+      "note_type": "sample",
+      "field": "starts_at"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Overlap.md",
+      "rule_id": "FDR-283",
+      "message": "The clock shows this local time twice.",
+      "note_type": "sample",
+      "field": "starts_at"
+    }
+  ]
+}

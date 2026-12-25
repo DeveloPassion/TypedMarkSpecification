@@ -1,0 +1,46 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Number.md",
+      "rule_id": "FDR-21",
+      "message": "A tag entry is not a string.",
+      "note_type": "sample",
+      "field": "labels"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Outside vocabulary.md",
+      "rule_id": "FDR-209",
+      "message": "The tag is not in the vocabulary and not below one of its values.",
+      "note_type": "sample",
+      "field": "areas"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Repeated.md",
+      "rule_id": "FDR-26",
+      "message": "A tag entry occurs twice.",
+      "note_type": "sample",
+      "field": "labels"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Space.md",
+      "rule_id": "FDR-23",
+      "message": "A tag segment has a space.",
+      "note_type": "sample",
+      "field": "labels"
+    }
+  ]
+}

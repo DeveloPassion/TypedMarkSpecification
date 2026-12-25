@@ -1,0 +1,26 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_count",
+      "severity": "error",
+      "path": ".typedmark/schemas/inbox.md",
+      "rule_id": "NTS-71",
+      "message": "The type has two notes, more than its maximum.",
+      "note_type": "inbox"
+    },
+    {
+      "code": "invalid_note_count",
+      "severity": "error",
+      "path": ".typedmark/schemas/settings.md",
+      "rule_id": "NTS-71",
+      "message": "The type has no note, fewer than its minimum.",
+      "note_type": "settings"
+    }
+  ]
+}

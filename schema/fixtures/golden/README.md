@@ -288,3 +288,16 @@ neighbours in the same collection give no finding.
 | `view-columns-invalid` | An invalid dataset behind a view, repeated and undeclared columns, board values, and a writable rank on an immutable field. |
 | `version-mismatch-invalid` | Datasets, views, and expansions that differ in version from the query, dataset, or view they use; the newer artifacts make the evaluation incomplete. |
 | `query-errors` | Standalone queries that fail on types, field paths, predicates, conversions, ordering, or grouping, beside queries that succeed. |
+| `tag-values-invalid` | One tag error in each note: a repeated or misspelled entry, an entry that is not a string, and one outside its vocabulary. |
+| `size-bounds-invalid` | Text lengths and item counts below and above their bounds. |
+| `list-allowed-values-invalid` | List items outside `allowed_values` or a vocabulary, and an allowed value of the wrong item type. |
+| `datetime-gap-invalid` | Local times that the clock skips or repeats, beside a date that does not exist. |
+| `object-children-invalid` | Absent, null, and wrongly typed children, each one reported on its own field path. |
+| `property-set-headings-invalid` | Heading entries of property sets as texts and as mappings, repeated or both required and optional. |
+| `note-count-invalid` | Too few and too many notes of a type, reported on its schema. |
+| `template-path-invalid` | A template path that repeats the metadata directory, reported on its schema. |
+| `scaffold-template-path-invalid` | The same path error in a scaffold note, reported on `typedmark.md`. |
+| `tracking-receipts-invalid` | Receipts with a wrong key, digest, or marker, and with both keys or none. |
+| `expansion-ambiguous-links` | Outbound and inbound relationship sources that keep their targets beside an ambiguous link. |
+| `query-newer-link-target` | Queries that leave out a note that links to a type of an unimplemented line, and that keep the other notes. |
+| `newer-query-version-invalid` | A dataset, a view, and an expansion with a newer query; the evaluation is incomplete. |

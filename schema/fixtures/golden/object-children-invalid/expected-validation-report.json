@@ -1,0 +1,64 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "missing_declared_field",
+      "severity": "error",
+      "path": "Samples/Absent.md",
+      "rule_id": "MN-98",
+      "message": "The absent child has no conforming effective value.",
+      "note_type": "sample",
+      "field": "address.street"
+    },
+    {
+      "code": "missing_declared_field",
+      "severity": "error",
+      "path": "Samples/Deep.md",
+      "rule_id": "MN-98",
+      "message": "The absent child has no conforming effective value.",
+      "note_type": "sample",
+      "field": "address.place.city"
+    },
+    {
+      "code": "missing_declared_field",
+      "severity": "error",
+      "path": "Samples/Item.md",
+      "rule_id": "MN-98",
+      "message": "The absent child has no conforming effective value.",
+      "note_type": "sample",
+      "field": "visits.day"
+    },
+    {
+      "code": "missing_required_field",
+      "severity": "error",
+      "path": "Samples/Null.md",
+      "rule_id": "MN-99",
+      "message": "The child is null but not nullable.",
+      "note_type": "sample",
+      "field": "address.street"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Two.md",
+      "rule_id": "FDR-8",
+      "message": "The child is not a text.",
+      "note_type": "sample",
+      "field": "address.street"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Two.md",
+      "rule_id": "FDR-9",
+      "message": "The child is not an integer.",
+      "note_type": "sample",
+      "field": "address.number"
+    }
+  ]
+}

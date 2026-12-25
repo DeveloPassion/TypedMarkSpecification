@@ -1,0 +1,35 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/wrong-item-type.md",
+      "rule_id": "FDR-199",
+      "message": "An allowed value is not an integer."
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/List item.md",
+      "rule_id": "FDR-200",
+      "message": "One stored item is not an allowed value.",
+      "note_type": "sample",
+      "field": "sizes"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/List vocabulary.md",
+      "rule_id": "FDR-200",
+      "message": "One stored item is not in the vocabulary.",
+      "note_type": "sample",
+      "field": "states"
+    }
+  ]
+}

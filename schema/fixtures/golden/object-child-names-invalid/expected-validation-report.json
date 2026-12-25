@@ -11,9 +11,9 @@
       "severity": "error",
       "path": "Tasks/Broken.md",
       "rule_id": "FDR-15",
-      "message": "time_entries must satisfy the datetime value contract",
+      "message": "time_entries.startTime must satisfy the datetime value contract",
       "note_type": "task",
-      "field": "time_entries"
+      "field": "time_entries.startTime"
     },
     {
       "code": "unknown_field",
