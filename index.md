@@ -18,7 +18,8 @@ See also:
 
 TypedMark is an open specification for typed Markdown note systems.
 
-**Current edition: 0.1.0.**
+**Current edition: 0.1.1.**
+It clarifies `0.1.0` and adds no construct, so artifacts keep `specification_version: 0.1.0`.
 See the [0.1.0 migration checklist](schema/docs/migration-0.1.md) for intentional compatibility changes.
 
 ### Changes in this edition

@@ -190,6 +190,8 @@ Rules:
 - `SCE-55` Sources are merged in `composition.sources` order; the local collection's own artifacts are applied last.
 - `SCE-56` Note-type schemas merge by `note_type`; property sets merge by `property_set`; automation rules merge by `automation`; datasets merge by `dataset`; saved views merge by `view`; templates merge by template path; `scaffold.folders` merge by set union; `scaffold.notes` merge by `path`.
 - `SCE-57` When two inputs contribute the same keyed artifact, the later input in the merge order replaces the earlier one completely, and the local collection's artifact overrides every source.
+- `SCE-164` Complete replacement under `SCE-57` includes vendor metadata: a key that only the replaced artifact declares is removed, which is the exception to `EXT-27` in [Extensions and Capabilities](extensions.md), and the composing tool MUST report it.
+- `SCE-165` When the replaced and the replacing artifact declare different values at one vendor-metadata key, `EXT-28` applies before the replacement.
 - `SCE-58` `typedmark.md` `metadata_directory` MUST be identical across all sources and the target; a mismatch is a composition error.
 - `SCE-59` `typedmark.md` `default_property_sets` merge by concatenation in merge order with duplicate identifiers removed, keeping the first occurrence.
 - `SCE-60` A source's `default_property_sets` are scoped to that source: they apply only to the note types whose winning schema was contributed by that source, so one source's defaults MUST NOT silently change the effective schemas of another source's note types.
@@ -202,7 +204,10 @@ Rules:
 - `SCE-144` A source system's collection-level mandatory tags apply to every managed note in the composed collection, regardless of which source contributed that note's winning schema.
 - `SCE-145` A source system's winning automation rules evaluate against every matching managed note in the composed collection, regardless of which source contributed that note's winning schema.
 - `SCE-146` After keyed automation replacement, the composed automation set MUST be reordered by the effective priority and identifier order defined in [Collection Model](collection-model.md).
-- `SCE-66` `typedmark.md` `validation_defaults`, `automation_defaults`, `exclude_paths`, and `vocabularies` merge by key, with later inputs overriding earlier inputs per key, and the target overriding all.
+- `SCE-66` `typedmark.md` `validation_defaults`, `automation_defaults`, and `vocabularies` merge by key, with later inputs overriding earlier inputs per key, and the target overriding all.
+- `SCE-161` `typedmark.md` `exclude_paths` of the sources merge by concatenation in merge order with duplicate entries removed, keeping the first occurrence.
+- `SCE-162` When one source declares `exclude_paths` or `note_type_mappings` and another omits it, the default of the omitted key (`CM-200`, `CM-67`) takes part in the merge as if that source had written it.
+- `SCE-163` When sources declare different values for a `typedmark.md` key that has no merge rule, such as `timezone`, `assets_directory`, or `archive_markers`, composition MUST report a conflict for explicit resolution instead of choosing a value.
 - `SCE-67` The composing collection's own `name`, `version`, and other system fields are authored on the result; they are never inherited from a source.
 - `SCE-68` A composing tool MUST report every collision it resolves, identifying the artifact, the contributing sources, and the winner.
 - `SCE-153` Composition MUST combine required extension maps without replacing an exact version by a different version.
@@ -216,8 +221,9 @@ Rules:
 Rules:
 
 - `SCE-70` Two conforming composing tools given identical `composition.sources` at identical versions MUST produce the same composed schemas, property sets, automation rules, datasets, saved views, and templates under canonical comparison.
-- `SCE-71` Canonical comparison uses canonically expanded governed frontmatter, the deterministic merge order defined above for every ordered construct, and the normalized artifact body defined below.
-- `SCE-72` A composing tool that claims reproducible or hash-stable output MUST serialize composed artifacts in the canonical serialization defined below; two artifacts that are equal under canonical comparison then have byte-identical canonical serializations.
+- `SCE-71` Canonical comparison uses canonically expanded governed frontmatter, so an omitted default equals the same default written, together with the deterministic merge order defined above for every ordered construct, and the normalized artifact body defined below.
+- `SCE-72` A composing tool that claims reproducible or hash-stable output MUST serialize composed artifacts in the canonical serialization defined below; two artifacts that declare the same frontmatter and have the same normalized body then have byte-identical canonical serializations.
+- `SCE-172` Canonical serialization MUST write the values that an artifact declares and MUST NOT add defaults that it omits.
 - `SCE-73` The local-only contribution of a composed collection is, by definition, the difference between its current materialized state and the state obtained by recomposing its `composition.sources`; a tool MUST be able to recover it by recomposition rather than by reading per-artifact origin tags.
 
 ### Canonical Serialization
@@ -234,7 +240,8 @@ Encoding and layout:
 - `SCE-138` Canonical body normalization MUST replace each CARRIAGE RETURN + LINE FEED pair and each remaining CARRIAGE RETURN with one LINE FEED.
 - `SCE-139` Canonical body normalization MUST remove every trailing LINE FEED from the body before the file-level terminal LINE FEED required by `SCE-76` is written.
 - `SCE-140` Canonical body normalization MUST remove trailing SPACE and CHARACTER TABULATION code points from every body line.
-- `SCE-77` Mappings and sequences MUST use block style; flow style, anchors, aliases, explicit tags, comments, and directives MUST NOT appear.
+- `SCE-77` Mappings and sequences that have entries MUST use block style; flow style, anchors, aliases, explicit tags, comments, and directives MUST NOT appear.
+- `SCE-168` An empty sequence MUST serialize as `[]` and an empty mapping as `{}`, because block style cannot express them.
 - `SCE-78` Indentation MUST be two spaces per nesting level.
 
 Key and element order:
@@ -251,8 +258,25 @@ Scalars:
 - `SCE-85` Integers MUST serialize in base ten, with no leading zeros, no leading `+`, and a leading `-` only for negative values.
 - `SCE-86` Numbers MUST serialize as the shortest base-ten decimal that round-trips to the stored value, using `.` for any fractional part and a lowercase `e` for any exponent; negative zero MUST serialize as `0`.
 - `SCE-87` Strings MUST serialize in plain style when the value is plain-safe, and otherwise in double-quoted style with `\` escapes.
-- `SCE-88` A string is plain-safe when it is non-empty, does not begin with a YAML indicator character, contains no control characters or characters that require escaping, and does not match the canonical serialization of a null, boolean, integer, or number.
+- `SCE-88` A string is plain-safe when it is non-empty, does not begin with a YAML indicator character, contains no character listed in `SCE-169`, and is read back as the same string when it stands in plain style as a block mapping value under the YAML 1.2 core schema.
+- `SCE-169` The characters that require escaping are U+0000 to U+001F, U+007F to U+009F, U+2028, U+2029, and U+FEFF; the characters `\` and `"` alone do not prevent plain style.
+- `SCE-170` In double-quoted style, `\` and `"` MUST be escaped as `\\` and `\"`, the characters U+0008, U+0009, U+000A, U+000C, and U+000D as `\b`, `\t`, `\n`, `\f`, and `\r`, and every other character that requires escaping as `\u` with four lowercase hexadecimal digits.
+- `SCE-171` In double-quoted style, no other character may be escaped.
 - `SCE-89` Each materialized field value MUST also satisfy the Canonical Field Materialization rules in [Managed Notes and Properties](managed-notes-and-properties.md).
+
+For example, these values show when canonical strings and collections need
+quotes or brackets:
+
+<!-- typedmark-example: fragment: Canonical scalars and empty collections. -->
+```yaml
+colon: "a: b"
+comment: "a #b"
+empty_list: []
+number_like: "1.0"
+quote_inside: say "hello"
+spelled_true: "True"
+tab: "a\tb"
+```
 
 ## System Versioning
 
@@ -382,6 +406,8 @@ Rules:
 - `SCE-118` The collection-content effect of each change operation is defined in [Migration Effects](migration-effects.md).
 - `SCE-119` After a migration completes, the collection MUST conform to the recomposed effective schemas, and `typedmark.md` `composition.sources` MUST record the new resolved versions.
 - `SCE-120` A tool MUST NOT silently discard managed-note data; a migration step that cannot preserve data, such as an unclassifiable `retype_field`, MUST be reported for explicit resolution rather than applied destructively.
+- `SCE-166` An update MUST NOT create, change, or remove notes or folders because of the `scaffold` of a source system's release.
+- `SCE-167` A tool MAY list the starter notes that a new release adds.
 
 ## Composition Provenance
 

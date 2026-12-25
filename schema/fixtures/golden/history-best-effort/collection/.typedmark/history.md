@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.1
+specification_version: 0.1.99
 history:
   - version: 0.1.0
     changes: [{op: add_note_type, note_type: note}]

@@ -148,7 +148,7 @@ Rules:
 - `FND-80` A conforming tool MUST expand omitted shorthand defaults before computing effective note-type schemas, storage paths, template paths, validation severities, relationship constraints, heading constraints, or conformance results.
 - `FND-81` Canonical expansion MUST NOT invent domain content or undeclared structure; explicitly specified deterministic derivation, including template starter state, remains permitted.
 - `FND-82` When a shorthand key is physically present, its stored value overrides the default defined for that key.
-- `FND-83` Canonical serialization of governed artifacts MAY write expanded defaults physically, but handwritten artifacts are not required to store defaulted keys unless an artifact-specific rule says the key is physically required.
+- `FND-83` Governed artifacts are not required to store defaulted keys unless an artifact-specific rule says the key is physically required; canonical serialization keeps an omitted default omitted.
 
 ## Design Principles
 
