@@ -1,0 +1,72 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/absent-default.md",
+      "rule_id": "CM-529",
+      "message": "The stored priority can be absent, and the column is not nullable",
+      "dataset": "absent-default"
+    },
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/list-identity.md",
+      "rule_id": "CM-509",
+      "message": "A row identity is a list",
+      "dataset": "list-identity"
+    },
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/mixed-definitions.md",
+      "rule_id": "CM-528",
+      "message": "The two estimate definitions differ",
+      "dataset": "mixed-definitions"
+    },
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/null-identity.md",
+      "rule_id": "CM-509",
+      "message": "A row identity is null",
+      "dataset": "null-identity"
+    },
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/partly-declared.md",
+      "rule_id": "CM-529",
+      "message": "A task row has no severity, and the column is not nullable",
+      "dataset": "partly-declared"
+    },
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/undeclared-field.md",
+      "rule_id": "CM-515",
+      "message": "The field owner is not declared",
+      "dataset": "undeclared-field"
+    },
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/unknown-identity.md",
+      "rule_id": "CM-508",
+      "message": "The row identity is not a projected alias",
+      "dataset": "unknown-identity"
+    }
+  ]
+}

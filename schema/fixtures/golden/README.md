@@ -269,3 +269,22 @@ with a name that starts with `Valid` or `valid` are near misses: they give no fi
 | `mandatory-tags-type-invalid` | Note-type tags that are equal after NFC normalization, beside tags that differ in case. |
 | `note-encoding-invalid` | A note that is not valid UTF-8, beside a note with a byte-order mark. |
 | `newer-version-unknown-construct` | An unknown expansion key under a newer patch version: a warning and incomplete evaluation. |
+
+## Optional contracts rule coverage
+
+These vectors report rules of the optional contracts that no vector above
+reports. Each broken case has its own file, expansion, or query case, and the valid
+neighbours in the same collection give no finding.
+
+| Vector | Behavior exercised |
+| --- | --- |
+| `automation-references-invalid` | Unknown and abstract types in scopes and `create_note`, and age, state, and trigger-value operands on fields that do not support them. |
+| `expansion-markers-invalid` | Marker lines, pairing, nesting, identifiers, and descriptor keys; markers in code and escaped hyphens stay valid. |
+| `expansion-states-invalid` | Pending and materialized states in templates and notes, and references other than `value` in `render.item`. |
+| `expansion-sources-invalid` | Values that cannot be rendered, and unresolved links, fields, types, and columns of each source kind. |
+| `template-region-markers-invalid` | Region marker lines, pairing, identifiers, and descriptors, and regions and expansions that contain one another. |
+| `template-receipts-invalid` | Receipts in a template, in an untyped note, or stored as a list, and a region marker without a receipt. |
+| `dataset-columns-invalid` | Undeclared, heterogeneous, and possibly absent columns, and missing, null, and list row identities. |
+| `view-columns-invalid` | An invalid dataset behind a view, repeated and undeclared columns, board values, and a writable rank on an immutable field. |
+| `version-mismatch-invalid` | Datasets, views, and expansions that differ in version from the query, dataset, or view they use; the newer artifacts make the evaluation incomplete. |
+| `query-errors` | Standalone queries that fail on types, field paths, predicates, conversions, ordering, or grouping, beside queries that succeed. |

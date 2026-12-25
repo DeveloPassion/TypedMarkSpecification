@@ -1,0 +1,68 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "incomplete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/newer-dataset.md",
+      "rule_id": "CM-506",
+      "message": "The query and dataset versions differ",
+      "dataset": "newer-dataset"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/newer-than-dataset.md",
+      "rule_id": "CM-521",
+      "message": "The dataset and view versions differ",
+      "view": "newer-than-dataset"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/newer-view.md",
+      "rule_id": "CM-420",
+      "message": "The query and view versions differ",
+      "view": "newer-view"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Drafts/Older dataset.md",
+      "rule_id": "RHT-275",
+      "message": "The dataset and expansion versions differ",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Drafts/Older query.md",
+      "rule_id": "RHT-247",
+      "message": "The query and expansion versions differ",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Drafts/Older view.md",
+      "rule_id": "RHT-260",
+      "message": "The view and expansion versions differ",
+      "expansion": "source"
+    }
+  ]
+}

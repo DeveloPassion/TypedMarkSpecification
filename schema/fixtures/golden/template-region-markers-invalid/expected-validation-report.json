@@ -1,0 +1,80 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": ".typedmark/templates/plan.md",
+      "rule_id": "RHT-191",
+      "message": "A template region cannot contain an expansion",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Extra descriptor key.md",
+      "rule_id": "RHT-184",
+      "message": "The descriptor holds more than an id",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/No closing marker.md",
+      "rule_id": "RHT-187",
+      "message": "The start marker has no closing marker",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/No start marker.md",
+      "rule_id": "RHT-188",
+      "message": "The closing marker has no start marker"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Region inside an expansion.md",
+      "rule_id": "RHT-192",
+      "message": "An expansion cannot contain a template region",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Repeated id.md",
+      "rule_id": "RHT-189",
+      "message": "The identifier is used twice in one file",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Text after closing marker.md",
+      "rule_id": "RHT-182",
+      "message": "The closing-marker line has other content",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Text after start marker.md",
+      "rule_id": "RHT-181",
+      "message": "The start-marker line has other content"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0",
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0",
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "No frontmatter.md",
+      "rule_id": "RHT-169",
+      "message": "The note has no frontmatter to read",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/External link.md",
+      "rule_id": "RHT-122",
+      "message": "An external link is not an internal note link",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Link to untyped note.md",
+      "rule_id": "RHT-123",
+      "message": "The link resolves to a note that is not managed",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Mapping value.md",
+      "rule_id": "RHT-120",
+      "message": "A mapping cannot be rendered",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Nested list.md",
+      "rule_id": "RHT-120",
+      "message": "A list inside a list cannot be rendered",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Null list entry.md",
+      "rule_id": "RHT-120",
+      "message": "A null list entry cannot be rendered",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Undeclared linked field.md",
+      "rule_id": "RHT-172",
+      "message": "The company schema declares no role field",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Undeclared own field.md",
+      "rule_id": "RHT-171",
+      "message": "The page schema declares no colour field",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Undeclared target field.md",
+      "rule_id": "RHT-173",
+      "message": "One of the two targets declares no role field",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Unknown query column.md",
+      "rule_id": "RHT-249",
+      "message": "The query selects no role column",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Unknown target type.md",
+      "rule_id": "RHT-170",
+      "message": "The type robot does not exist",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Unknown view column.md",
+      "rule_id": "RHT-262",
+      "message": "The view projects no role column",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Unresolved link.md",
+      "rule_id": "RHT-123",
+      "message": "The link resolves to no note",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Untyped.md",
+      "rule_id": "RHT-125",
+      "message": "Only a managed note has relationships",
+      "expansion": "source"
+    }
+  ]
+}

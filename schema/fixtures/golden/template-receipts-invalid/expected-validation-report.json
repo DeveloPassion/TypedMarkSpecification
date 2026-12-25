@@ -1,0 +1,43 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": ".typedmark/templates/letter.md",
+      "rule_id": "MN-293",
+      "message": "A template cannot store receipts"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Marker without receipt.md",
+      "rule_id": "RHT-211",
+      "message": "The marker has no baseline receipt",
+      "template_region": "guidance"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Memos/Receipts as a list.md",
+      "rule_id": "MN-287",
+      "message": "Receipts must be a mapping"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Untyped.md",
+      "rule_id": "CR-88",
+      "message": "A receipt belongs to a managed note"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:automation": "0.1.0",
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:automation": "0.1.0",
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/age-of-text.md",
+      "rule_id": "CM-557",
+      "message": "older_than needs a date or datetime field",
+      "note_type": "memo",
+      "field": "due"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/change-without-states.md",
+      "rule_id": "CM-562",
+      "message": "The field declares no states",
+      "note_type": "memo",
+      "field": "status"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/create-abstract-type.md",
+      "rule_id": "CM-274",
+      "message": "The created type record is abstract"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/create-unknown-type.md",
+      "rule_id": "CM-274",
+      "message": "The created type meeting does not exist"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/date-into-datetime.md",
+      "rule_id": "CM-563",
+      "message": "trigger_date needs a date field",
+      "note_type": "task",
+      "field": "closed_at"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/datetime-into-date.md",
+      "rule_id": "CM-563",
+      "message": "trigger_datetime needs a datetime field",
+      "note_type": "task",
+      "field": "due"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/scope-abstract-type.md",
+      "rule_id": "CM-253",
+      "message": "The scope type record is abstract"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/scope-unknown-type.md",
+      "rule_id": "CM-253",
+      "message": "The scope type meeting does not exist"
+    },
+    {
+      "code": "invalid_automation",
+      "severity": "error",
+      "path": ".typedmark/automations/state-without-states.md",
+      "rule_id": "CM-560",
+      "message": "The field declares no states",
+      "note_type": "memo",
+      "field": "status"
+    }
+  ]
+}

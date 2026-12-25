@@ -1,0 +1,562 @@
+[
+  {
+    "name": "unsupported-descriptor-line",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-405",
+      "FND-12"
+    ],
+    "query": {
+      "specification_version": "0.2.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ]
+    },
+    "expected_error": "CM-405"
+  },
+  {
+    "name": "unknown-note-type",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-311"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task",
+        "meeting"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ]
+    },
+    "expected_error": "CM-311"
+  },
+  {
+    "name": "unknown-related-note-type",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-311",
+      "CM-351"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "relationship",
+        "relationship": "related_to",
+        "note_types": [
+          "meeting"
+        ]
+      }
+    },
+    "expected_error": "CM-311"
+  },
+  {
+    "name": "path-through-object",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-327"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "field",
+        "field": "place.city",
+        "operator": "equals",
+        "value": "Paris"
+      }
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Paint.md"
+        }
+      ]
+    }
+  },
+  {
+    "name": "path-through-list",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-328"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "field",
+        "field": "steps.name",
+        "operator": "equals",
+        "value": "Buy paint"
+      }
+    },
+    "expected_error": "CM-328"
+  },
+  {
+    "name": "invalid-field-regex",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-339"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "field",
+        "field": "title",
+        "operator": "regex",
+        "value": "("
+      }
+    },
+    "expected_error": "CM-339"
+  },
+  {
+    "name": "equal-count-bounds",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-356",
+      "CM-357"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "relationship",
+        "relationship": "related_to",
+        "count": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Paint.md"
+        }
+      ]
+    }
+  },
+  {
+    "name": "reversed-count-bounds",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-356"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "where": {
+        "kind": "relationship",
+        "relationship": "related_to",
+        "count": {
+          "min": 2,
+          "max": 1
+        }
+      }
+    },
+    "expected_error": "CM-356"
+  },
+  {
+    "name": "repeated-alias",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-361"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "note_type",
+          "as": "path"
+        }
+      ]
+    },
+    "expected_error": "CM-361"
+  },
+  {
+    "name": "lossless-conversion",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-483",
+      "CM-484"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "mapped_field",
+          "as": "value",
+          "definition": {
+            "type": "number",
+            "nullable": true
+          },
+          "sources": [
+            {
+              "note_types": [
+                "task"
+              ],
+              "field": "estimate",
+              "conversion": "lossless"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "undeclared-conversion",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-484"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "mapped_field",
+          "as": "value",
+          "definition": {
+            "type": "number",
+            "nullable": true
+          },
+          "sources": [
+            {
+              "note_types": [
+                "task"
+              ],
+              "field": "estimate"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_error": "CM-484"
+  },
+  {
+    "name": "wrong-conversion-class",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-483"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "mapped_field",
+          "as": "value",
+          "definition": {
+            "type": "number",
+            "nullable": true
+          },
+          "sources": [
+            {
+              "note_types": [
+                "task"
+              ],
+              "field": "estimate",
+              "conversion": "conditional"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_error": "CM-483"
+  },
+  {
+    "name": "overlapping-sources",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-480"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "mapped_field",
+          "as": "value",
+          "definition": {
+            "type": "text"
+          },
+          "sources": [
+            {
+              "note_types": [
+                "task"
+              ],
+              "field": "title"
+            },
+            {
+              "note_types": [
+                "record"
+              ],
+              "field": "title"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_error": "CM-480"
+  },
+  {
+    "name": "undeclared-source-field",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-481"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "bug"
+      ],
+      "select": [
+        {
+          "kind": "mapped_field",
+          "as": "value",
+          "definition": {
+            "type": "integer",
+            "nullable": true
+          },
+          "sources": [
+            {
+              "note_types": [
+                "bug"
+              ],
+              "field": "estimate"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_error": "CM-481"
+  },
+  {
+    "name": "default-in-mapped-definition",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-489"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "mapped_field",
+          "as": "value",
+          "definition": {
+            "type": "integer",
+            "default_value": 0
+          },
+          "sources": [
+            {
+              "note_types": [
+                "task"
+              ],
+              "field": "estimate"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_error": "CM-489"
+  },
+  {
+    "name": "repeated-order-column",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-368"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "order_by": [
+        {
+          "column": "path"
+        },
+        {
+          "column": "path",
+          "direction": "desc"
+        }
+      ]
+    },
+    "expected_error": "CM-368"
+  },
+  {
+    "name": "order-by-list",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-374"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "labels",
+          "as": "labels"
+        }
+      ],
+      "order_by": [
+        {
+          "column": "labels"
+        }
+      ]
+    },
+    "expected_error": "CM-374"
+  },
+  {
+    "name": "unknown-group-column",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-380"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ],
+      "group_by": [
+        "status"
+      ]
+    },
+    "expected_error": "CM-380"
+  },
+  {
+    "name": "group-by-list",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-402"
+    ],
+    "query": {
+      "specification_version": "0.1.0",
+      "note_types": [
+        "task"
+      ],
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "labels",
+          "as": "labels"
+        }
+      ],
+      "group_by": [
+        "labels"
+      ]
+    },
+    "expected_error": "CM-402"
+  }
+]

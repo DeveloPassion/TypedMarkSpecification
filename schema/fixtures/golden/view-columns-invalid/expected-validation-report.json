@@ -1,0 +1,90 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:authoring": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:authoring": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_dataset",
+      "severity": "error",
+      "path": ".typedmark/datasets/no-identity.md",
+      "rule_id": "CM-508",
+      "message": "The row identity is not a projected alias",
+      "dataset": "no-identity"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/fixed-rank.md",
+      "rule_id": "CM-579",
+      "message": "The rank field is immutable",
+      "view": "fixed-rank"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/foreign-board-value.md",
+      "rule_id": "CM-437",
+      "message": "The value blocked is not allowed",
+      "view": "foreign-board-value"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/invalid-dataset.md",
+      "rule_id": "CM-421",
+      "message": "The referenced dataset cannot be evaluated",
+      "view": "invalid-dataset"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/list-board-column.md",
+      "rule_id": "CM-435",
+      "message": "A board value is a list",
+      "view": "list-board-column"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/repeated-board-value.md",
+      "rule_id": "CM-438",
+      "message": "Two declared values are equal",
+      "view": "repeated-board-value"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/repeated-column.md",
+      "rule_id": "CM-426",
+      "message": "The column path is presented twice",
+      "view": "repeated-column"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/undeclared-field.md",
+      "rule_id": "CM-449",
+      "message": "The field owner is not declared",
+      "view": "undeclared-field"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/unknown-board-column.md",
+      "rule_id": "CM-435",
+      "message": "The board column is not projected",
+      "view": "unknown-board-column"
+    }
+  ]
+}

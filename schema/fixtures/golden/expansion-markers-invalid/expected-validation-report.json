@@ -1,0 +1,83 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Double hyphen.md",
+      "rule_id": "RHT-175",
+      "message": "The descriptor contains two hyphens in a row"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Missing descriptor key.md",
+      "rule_id": "RHT-98",
+      "message": "The descriptor has no state",
+      "expansion": "name"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Nested.md",
+      "rule_id": "RHT-100",
+      "message": "Expansions cannot be nested"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/No closing marker.md",
+      "rule_id": "RHT-101",
+      "message": "The start marker has no closing marker",
+      "expansion": "name"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/No start marker.md",
+      "rule_id": "RHT-102",
+      "message": "The closing marker has no start marker"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Repeated id.md",
+      "rule_id": "RHT-103",
+      "message": "The identifier is used twice in one file",
+      "expansion": "name"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Text after closing marker.md",
+      "rule_id": "RHT-96",
+      "message": "The closing-marker line has other content"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Text after start marker.md",
+      "rule_id": "RHT-95",
+      "message": "The start-marker line has other content"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Unknown descriptor key.md",
+      "rule_id": "RHT-98",
+      "message": "The descriptor has an unknown key",
+      "expansion": "name"
+    }
+  ]
+}

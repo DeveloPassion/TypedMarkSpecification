@@ -1,0 +1,48 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": ".typedmark/templates/note.md",
+      "rule_id": "RHT-146",
+      "message": "A pending region must be empty",
+      "expansion": "pending-with-text"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": ".typedmark/templates/note.md",
+      "rule_id": "RHT-150",
+      "message": "A template expansion must be pending",
+      "expansion": "materialized"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Other reference name.md",
+      "rule_id": "RHT-141",
+      "message": "Only value is available to render.item",
+      "expansion": "name"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Notes/Pending in a note.md",
+      "rule_id": "RHT-162",
+      "message": "A collection note cannot keep a pending expansion",
+      "expansion": "name"
+    }
+  ]
+}
