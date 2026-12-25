@@ -241,7 +241,7 @@ of changing capabilities to match their expected reports.
 
 ## Core rule coverage
 
-Each vector below holds small cases for rules that no other vector reports. The
+Each vector below holds small cases for rules that no vector above reports. The
 file name, title or description of an artifact or a note says which case it is. Files
 with a name that starts with `Valid` or `valid` are near misses: they give no finding.
 
@@ -281,7 +281,7 @@ neighbours in the same collection give no finding.
 | `automation-references-invalid` | Unknown and abstract types in scopes and `create_note`, and age, state, and trigger-value operands on fields that do not support them. |
 | `expansion-markers-invalid` | Marker lines, pairing, nesting, identifiers, and descriptor keys; markers in code and escaped hyphens stay valid. |
 | `expansion-states-invalid` | Pending and materialized states in templates and notes, and references other than `value` in `render.item`. |
-| `expansion-sources-invalid` | Values that cannot be rendered, and unresolved links, fields, types, and columns of each source kind. |
+| `expansion-sources-invalid` | Values that cannot be rendered, and unresolved links, fields, types, and columns of the relationship, field, query, and view sources. |
 | `template-region-markers-invalid` | Region marker lines, pairing, identifiers, and descriptors, and regions and expansions that contain one another. |
 | `template-receipts-invalid` | Receipts in a template, in an untyped note, or stored as a list, and a region marker without a receipt. |
 | `dataset-columns-invalid` | Undeclared, heterogeneous, and possibly absent columns, and missing, null, and list row identities. |

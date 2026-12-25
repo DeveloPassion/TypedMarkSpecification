@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.1
+specification_version: 0.1.99
 dataset: newer-dataset
 description: The dataset is newer than its query.
 row_identity: path

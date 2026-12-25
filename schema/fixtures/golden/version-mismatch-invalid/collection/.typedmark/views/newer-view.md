@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.1
+specification_version: 0.1.99
 view: newer-view
 description: The view is newer than its query.
 query:
