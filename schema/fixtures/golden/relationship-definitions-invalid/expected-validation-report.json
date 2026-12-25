@@ -1,0 +1,56 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_relationship_definition",
+      "severity": "error",
+      "path": ".typedmark/schemas/both-kinds.md",
+      "rule_id": "RHT-21",
+      "message": "The type task is a target of both kinds."
+    },
+    {
+      "code": "invalid_relationship_definition",
+      "severity": "error",
+      "path": ".typedmark/schemas/count-range.md",
+      "rule_id": "RHT-26",
+      "message": "The maximum is below the minimum."
+    },
+    {
+      "code": "invalid_relationship_definition",
+      "severity": "error",
+      "path": ".typedmark/schemas/missing-target.md",
+      "rule_id": "RHT-15",
+      "message": "The note type missing is not defined."
+    },
+    {
+      "code": "invalid_relationship_definition",
+      "severity": "error",
+      "path": ".typedmark/schemas/one-sided.md",
+      "rule_id": "RHT-297",
+      "message": "The type topic does not declare the field members."
+    },
+    {
+      "code": "invalid_relationship_definition",
+      "severity": "error",
+      "path": ".typedmark/schemas/owned.md",
+      "rule_id": "RHT-298",
+      "message": "The kind belongs_to pairs only with contains."
+    },
+    {
+      "code": "invalid_relationship_definition",
+      "severity": "error",
+      "path": ".typedmark/schemas/owner.md",
+      "rule_id": "RHT-298",
+      "message": "The kind belongs_to pairs only with contains."
+    }
+  ]
+}

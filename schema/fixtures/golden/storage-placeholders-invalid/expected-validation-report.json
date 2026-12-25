@@ -1,0 +1,52 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/field-name.md",
+      "rule_id": "NTS-117",
+      "message": "The placeholder is not a field name."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/folder-in-name.md",
+      "rule_id": "NTS-185",
+      "message": "The folder format can appear only in folder_pattern."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/format-on-text.md",
+      "rule_id": "NTS-127",
+      "message": "A date format needs a date or datetime field."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/name-of-uri.md",
+      "rule_id": "NTS-127",
+      "message": "The name format needs a note-link field."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/nested-field.md",
+      "rule_id": "NTS-125",
+      "message": "The placeholder reads a nested field."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/unknown-format.md",
+      "rule_id": "NTS-127",
+      "message": "The format YY is not defined."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Home/Untyped log.md",
+      "rule_id": "NTS-186",
+      "message": "The linked note is not a managed note.",
+      "note_type": "log"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "List area.md",
+      "rule_id": "FDR-8",
+      "message": "A list is not a text value.",
+      "note_type": "area",
+      "field": "area"
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "List area.md",
+      "rule_id": "NTS-129",
+      "message": "A list cannot be substituted in a path.",
+      "note_type": "area"
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Missing project log.md",
+      "rule_id": "NTS-186",
+      "message": "The linked note does not exist.",
+      "note_type": "log"
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Parts/Dot segment.md",
+      "rule_id": "NTS-180",
+      "message": "The resolved folder Parts/. has a dot segment.",
+      "note_type": "part"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Word date.md",
+      "rule_id": "FDR-13",
+      "message": "The value is not a date.",
+      "note_type": "dated",
+      "field": "day"
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Word date.md",
+      "rule_id": "NTS-128",
+      "message": "The value has no date components.",
+      "note_type": "dated"
+    }
+  ]
+}

@@ -238,3 +238,34 @@ The reference adapter now supports Views, so the historical
 `missing-extension-dependency` and `conflicting-extension-dependency` negotiation
 preconditions no longer apply to it. The runner records them as not run instead
 of changing capabilities to match their expected reports.
+
+## Core rule coverage
+
+Each vector below holds small cases for rules that no other vector reports. The
+file name, title or description of an artifact or a note says which case it is. Files
+with a name that starts with `Valid` or `valid` are near misses: they give no finding.
+
+| Vector | Behavior exercised |
+| --- | --- |
+| `field-types-invalid` | Stored values with the wrong YAML type, one for each checked field type. |
+| `field-constraints-invalid` | Slug, regex, blank, empty-object and bound violations, and an absent field with no effective value. |
+| `field-definitions-invalid` | Field definitions with wrong bounds, equal allowed values, a wrong null default, or an unknown vocabulary or target. |
+| `computed-definitions-invalid` | Expression syntax errors and wrong sources of `computed` and `from_date` fields. |
+| `computed-values-invalid` | A null source, and a computed result that breaks the constraints of its field. |
+| `schema-inheritance-invalid` | Missing and concrete parents, inheritance cycles, missing effective storage, and an undeclared condition field. |
+| `property-set-references-invalid` | A wrong property-set file name, and wrong opt-in, exclusion and field-removal references. |
+| `default-property-set-missing` | A collection default that names no property-set file. |
+| `relationship-definitions-invalid` | Unknown targets, one target under two kinds, a wrong count range, and wrong inverse fields. |
+| `heading-declarations-invalid` | A repeated heading text, a text in both lists, and an undeclared capture heading. |
+| `storage-placeholders-invalid` | Wrong placeholder names, formats and positions in storage patterns. |
+| `storage-paths-unresolved` | Stored values that give no safe path, and links that reach no managed note. |
+| `note-link-fields-invalid` | Field values that are not one internal link, and ambiguous names in a field and in a body. |
+| `duplicate-ids-invalid` | One `id` in notes of two types. |
+| `fixed-mapping-targets-invalid` | Fixed mappings to an abstract type and to a missing type, without notes. |
+| `template-files-invalid` | Missing explicit templates, inherited or named by a scaffold note, and an undeclared template field. |
+| `system-fields-missing` | A `system_definition` target without `version`. |
+| `history-version-mismatch` | A last history release that differs from the collection `version`. |
+| `mandatory-tags-collection-invalid` | Collection tags that are equal after NFC normalization. |
+| `mandatory-tags-type-invalid` | Note-type tags that are equal after NFC normalization, beside tags that differ in case. |
+| `note-encoding-invalid` | A note that is not valid UTF-8, beside a note with a byte-order mark. |
+| `newer-version-unknown-construct` | An unknown expansion key under a newer patch version: a warning and incomplete evaluation. |

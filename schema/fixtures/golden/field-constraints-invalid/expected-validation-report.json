@@ -1,0 +1,91 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Above maximum.md",
+      "rule_id": "FDR-193",
+      "message": "The integer is above the maximum.",
+      "note_type": "sample",
+      "field": "score"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "After last instant.md",
+      "rule_id": "FDR-193",
+      "message": "The instant is 13:30Z, after the maximum.",
+      "note_type": "sample",
+      "field": "ends_at"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Before first date.md",
+      "rule_id": "FDR-187",
+      "message": "The date is before the minimum.",
+      "note_type": "sample",
+      "field": "starts_on"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Below minimum.md",
+      "rule_id": "FDR-187",
+      "message": "The integer is below the minimum.",
+      "note_type": "sample",
+      "field": "score"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Blank.md",
+      "rule_id": "FDR-176",
+      "message": "The value has only whitespace.",
+      "note_type": "sample",
+      "field": "summary"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Empty object.md",
+      "rule_id": "FDR-171",
+      "message": "The effective mapping has no key.",
+      "note_type": "sample",
+      "field": "empty_shape"
+    },
+    {
+      "code": "missing_declared_field",
+      "severity": "error",
+      "path": "Missing owner.md",
+      "rule_id": "MN-98",
+      "message": "The absent field has no conforming effective value.",
+      "note_type": "strict",
+      "field": "owner"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Partial regex match.md",
+      "rule_id": "FDR-181",
+      "message": "The regex must match the entire value.",
+      "note_type": "sample",
+      "field": "code"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Slug.md",
+      "rule_id": "FDR-139",
+      "message": "The value is not a slug.",
+      "note_type": "sample",
+      "field": "slug"
+    }
+  ]
+}

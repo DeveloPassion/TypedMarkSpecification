@@ -1,0 +1,38 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0",
+    "typedmark:systems": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0",
+    "typedmark:systems": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_template",
+      "severity": "error",
+      "path": ".typedmark/templates/extra-field.md",
+      "rule_id": "RHT-76",
+      "message": "The field status is not declared.",
+      "field": "status"
+    },
+    {
+      "code": "invalid_template",
+      "severity": "error",
+      "path": ".typedmark/templates/missing-parent.md",
+      "rule_id": "RHT-73",
+      "message": "The template named by the abstract parent does not exist."
+    },
+    {
+      "code": "invalid_template",
+      "severity": "error",
+      "path": ".typedmark/templates/missing-starter.md",
+      "rule_id": "RHT-73",
+      "message": "The template named by the scaffold note does not exist."
+    }
+  ]
+}

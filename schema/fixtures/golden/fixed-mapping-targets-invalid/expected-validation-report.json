@@ -1,0 +1,28 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_mapping",
+      "severity": "error",
+      "path": "typedmark.md",
+      "rule_id": "CM-83",
+      "message": "The note type base is abstract."
+    },
+    {
+      "code": "invalid_note_type_mapping",
+      "severity": "error",
+      "path": "typedmark.md",
+      "rule_id": "CM-83",
+      "message": "The note type missing does not exist."
+    }
+  ]
+}

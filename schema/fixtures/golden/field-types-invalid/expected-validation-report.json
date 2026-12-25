@@ -1,0 +1,82 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Integer.md",
+      "rule_id": "FDR-9",
+      "message": "The number has a fractional component.",
+      "note_type": "sample",
+      "field": "integer_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Link.md",
+      "rule_id": "FDR-19",
+      "message": "A link value must be a string.",
+      "note_type": "sample",
+      "field": "link_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "List.md",
+      "rule_id": "FDR-20",
+      "message": "A list value must be a sequence.",
+      "note_type": "sample",
+      "field": "list_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Number.md",
+      "rule_id": "FDR-11",
+      "message": "A quoted number is a string.",
+      "note_type": "sample",
+      "field": "number_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Object.md",
+      "rule_id": "FDR-28",
+      "message": "An object value must be a mapping.",
+      "note_type": "sample",
+      "field": "object_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Tags.md",
+      "rule_id": "FDR-21",
+      "message": "A tags value must be a sequence.",
+      "note_type": "sample",
+      "field": "tags_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Text.md",
+      "rule_id": "FDR-8",
+      "message": "A number is not a text value.",
+      "note_type": "sample",
+      "field": "text_value"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Time.md",
+      "rule_id": "FDR-14",
+      "message": "A time value must be a string.",
+      "note_type": "sample",
+      "field": "time_value"
+    }
+  ]
+}

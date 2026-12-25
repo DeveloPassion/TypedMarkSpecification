@@ -1,0 +1,63 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Ambiguous body.md",
+      "rule_id": "NL-19",
+      "message": "Two notes named Same are equally close.",
+      "note_type": "note"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Ambiguous field.md",
+      "rule_id": "NL-19",
+      "message": "Two notes named Same are equally close.",
+      "note_type": "note",
+      "field": "target"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Embed.md",
+      "rule_id": "NL-7",
+      "message": "The value is an embed.",
+      "note_type": "note",
+      "field": "target"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "External link.md",
+      "rule_id": "NL-7",
+      "message": "The value is an external link.",
+      "note_type": "note",
+      "field": "target"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Plain text.md",
+      "rule_id": "NL-7",
+      "message": "The value is not a note link.",
+      "note_type": "note",
+      "field": "target"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Two links.md",
+      "rule_id": "NL-7",
+      "message": "The value has two links.",
+      "note_type": "note",
+      "field": "target"
+    }
+  ]
+}

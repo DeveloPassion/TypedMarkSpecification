@@ -1,0 +1,70 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/chained-reference.md",
+      "rule_id": "FDR-228",
+      "message": "A computed field cannot use another computed field."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/date-part.md",
+      "rule_id": "FDR-294",
+      "message": "An integer field cannot hold YYYY-MM."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/date-source.md",
+      "rule_id": "FDR-293",
+      "message": "The source field is not a date or datetime."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/escape.md",
+      "rule_id": "FND-63",
+      "message": "The escape \\n is not defined."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/integer-reference.md",
+      "rule_id": "FDR-229",
+      "message": "The referenced field is not text."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/missing-reference.md",
+      "rule_id": "FDR-228",
+      "message": "The field first is not declared."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/transform.md",
+      "rule_id": "FND-73",
+      "message": "The transform trim is not defined."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/unclosed.md",
+      "rule_id": "FND-73",
+      "message": "The placeholder is not closed."
+    }
+  ]
+}

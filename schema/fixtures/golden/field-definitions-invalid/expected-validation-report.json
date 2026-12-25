@@ -1,0 +1,66 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/equal-instants.md",
+      "rule_id": "FDR-197",
+      "message": "Both allowed values denote the same instant."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/equal-text.md",
+      "rule_id": "FDR-197",
+      "message": "Both allowed values are equal after NFC normalization."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/maximum-type.md",
+      "rule_id": "FDR-193",
+      "message": "The maximum is not a date."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/minimum-type.md",
+      "rule_id": "FDR-187",
+      "message": "The minimum is not an integer."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/null-default.md",
+      "rule_id": "FDR-119",
+      "message": "The field is not nullable."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/range.md",
+      "rule_id": "FDR-195",
+      "message": "The minimum is after the maximum."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/target.md",
+      "rule_id": "FDR-158",
+      "message": "The note type missing is not defined."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/vocabulary.md",
+      "rule_id": "FDR-205",
+      "message": "The vocabulary missing is not defined."
+    }
+  ]
+}

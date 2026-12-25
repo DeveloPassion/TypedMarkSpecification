@@ -1,0 +1,19 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "duplicate_unique_value",
+      "severity": "error",
+      "path": "Dune film.md",
+      "rule_id": "MN-48",
+      "message": "The id dune is already used by Dune book.md.",
+      "note_type": "film",
+      "field": "id"
+    }
+  ]
+}

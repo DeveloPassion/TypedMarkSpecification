@@ -1,0 +1,69 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/concrete-parent.md",
+      "rule_id": "NTS-36",
+      "message": "The parent is not abstract.",
+      "note_type": "concrete-parent"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/condition-field.md",
+      "rule_id": "NTS-87",
+      "message": "The field reason is not declared."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/loop-a.md",
+      "rule_id": "NTS-37",
+      "message": "The type extends itself through loop-b.",
+      "note_type": "loop-a"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/loop-b.md",
+      "rule_id": "NTS-37",
+      "message": "The type extends itself through loop-a.",
+      "note_type": "loop-b"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/loop-self.md",
+      "rule_id": "NTS-37",
+      "message": "The type extends itself.",
+      "note_type": "loop-self"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/missing-parent.md",
+      "rule_id": "NTS-36",
+      "message": "The parent does not exist.",
+      "note_type": "missing-parent"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/no-storage.md",
+      "rule_id": "NTS-23",
+      "message": "A concrete type needs effective storage.",
+      "note_type": "no-storage"
+    }
+  ]
+}

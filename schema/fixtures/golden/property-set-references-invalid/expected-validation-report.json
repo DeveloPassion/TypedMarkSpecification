@@ -1,0 +1,61 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/property-sets/renamed.md",
+      "rule_id": "CM-144",
+      "message": "The file name differs from property_set."
+    },
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/schemas/applied-twice.md",
+      "rule_id": "CM-167",
+      "message": "The property set base is already applied by default.",
+      "note_type": "applied-twice"
+    },
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/schemas/excluded-opt-in.md",
+      "rule_id": "CM-166",
+      "message": "The property set extra is not a default.",
+      "note_type": "excluded-opt-in"
+    },
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/schemas/missing-set.md",
+      "rule_id": "CM-165",
+      "message": "The property set missing does not exist.",
+      "note_type": "missing-set"
+    },
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/schemas/removed-local.md",
+      "rule_id": "CM-171",
+      "message": "No default property set or ancestor contributes local.",
+      "note_type": "removed-local"
+    },
+    {
+      "code": "invalid_property_set",
+      "severity": "error",
+      "path": ".typedmark/schemas/removed-opt-in.md",
+      "rule_id": "CM-171",
+      "message": "Opt-in fields are applied after the removal.",
+      "note_type": "removed-opt-in"
+    }
+  ]
+}

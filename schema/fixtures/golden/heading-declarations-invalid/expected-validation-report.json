@@ -1,0 +1,31 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/both-lists.md",
+      "rule_id": "RHT-286",
+      "message": "Both lists have the same text after NFC normalization."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/capture.md",
+      "rule_id": "RHT-302",
+      "message": "The capture heading Inbox is not declared."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/repeated.md",
+      "rule_id": "RHT-285",
+      "message": "The list has the text Notes twice."
+    }
+  ]
+}

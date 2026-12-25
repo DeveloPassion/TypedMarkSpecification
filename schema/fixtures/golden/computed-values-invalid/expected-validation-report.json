@@ -1,0 +1,32 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Digits in result.md",
+      "rule_id": "FDR-235",
+      "message": "The computed result does not match the regex of the field.",
+      "note_type": "person",
+      "field": "code"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Null source.md",
+      "rule_id": "FDR-232",
+      "message": "The referenced name is null.",
+      "note_type": "person",
+      "field": "code"
+    }
+  ]
+}
