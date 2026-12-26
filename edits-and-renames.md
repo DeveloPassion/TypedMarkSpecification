@@ -96,7 +96,7 @@ Rules:
 - `ER-23` An edit MUST NOT add or remove a link of a logically deleted note other than the edited one, and the links of an edited note that is logically deleted after the edit MUST NOT change another note.
 - `ER-24` When an edit restores a logically deleted note, its links count as added, except that `ER-21` MUST NOT replace a link of another note.
 - `ER-25` An inverse field that loses its last link under `ER-19` or `ER-21` MUST keep its key, with an empty list for a list field and null for a link field.
-- `ER-26` The changes of all notes under `ER-19` to `ER-25` MUST be part of the one operation of `ER-14`; when another note would gain a violation, other than an `inverse_mismatch` that `ER-24` leaves, the writer MUST write nothing and report why.
+- `ER-26` The changes of all notes under `ER-19` to `ER-25` MUST be part of the one operation of `ER-14`; when another note would gain a result of severity `error`, other than an `inverse_mismatch` that `ER-24` leaves, the writer MUST write nothing and report why.
 
 ## Renames and Moves
 
