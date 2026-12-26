@@ -25,10 +25,12 @@ A collection does not have to move. A tool can implement both lines, and artifac
 both can stand in one collection (`FND-7`): the version of each artifact decides which
 rules apply to it (`FND-6`, `FND-96`, `FND-97`). A saved view, its query, and its
 dataset move together (`CM-420`, `CM-521`), and so does a note type whose notes or
-template expand a view or a dataset (`RHT-260`, `RHT-275`).
+template expand a view or a dataset (`RHT-260`, `RHT-275`). A note without a type has
+the version of `typedmark.md` (`RHT-99`), so that file moves with each view or dataset
+that such a note expands.
 
 A collection made from systems can move before or after its sources: a difference in
-`specification_version` alone is not a local change (`SCE-196`).
+`specification_version` alone is not a local change (`SCE-196`), and an update never lowers it (`SCE-197`).
 
 ## Changes
 

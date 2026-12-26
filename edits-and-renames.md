@@ -91,7 +91,7 @@ Rules:
 - `ER-27` An edit adds or removes a link of a field with `inverse` when the set of notes that the field reaches gains or loses a note; another spelling of a link that stays is neither.
 - `ER-19` When an edit removes a link from a field with `inverse`, the writer MUST remove every link back to the edited note from the inverse field of the note that the link reached.
 - `ER-20` When an edit adds a link to a field with `inverse`, the writer MUST make the inverse field of the note that it reaches link back to the edited note, at the end of a list.
-- `ER-21` When that inverse field has `type: link` and already reaches another note, the new link MUST replace the old one, and the note that it reached before MUST lose its link to the changed note.
+- `ER-21` When that inverse field has `type: link` and already holds another link, the new link MUST replace it, and a note that the old one reached MUST lose its link to the changed note.
 - `ER-22` A link that the edit neither adds nor removes MUST keep its other side as it is, also when that side is missing.
 - `ER-23` An edit MUST NOT add or remove a link of a logically deleted note other than the edited one, and the links of an edited note that is logically deleted after the edit MUST NOT change another note.
 - `ER-24` When an edit restores a logically deleted note, its links count as added, except that `ER-21` MUST NOT replace a link of another note.

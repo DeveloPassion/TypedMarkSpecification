@@ -197,10 +197,10 @@ Rules:
 
 - `SCE-55` Sources are merged in `composition.sources` order; the local collection's own artifacts are applied last.
 - `SCE-56` Note-type schemas merge by `note_type`; property sets merge by `property_set`; automation rules merge by `automation`; datasets merge by `dataset`; saved views merge by `view`; templates merge by template path; `scaffold.folders` merge by set union; `scaffold.notes` merge by `path`.
-- `SCE-188` When the winning schema of a note type differs under canonical comparison (`SCE-71`), apart from `specification_version`, from the schema that a source contributes for that type, the template that this source supplies at the conventional path of the type MUST NOT take part in the merge, unless the winning schema comes from the local collection.
+- `SCE-188` When the winning schema of a note type differs under canonical comparison (`SCE-71`), apart from `specification_version`, from the schema that a source contributes for that type, the template that this source supplies at the conventional path of the type MUST NOT take part in the merge; a schema of the local collection does not count as the winning one here.
 - `SCE-189` A composing tool MUST report each template that `SCE-188` leaves out.
-- `SCE-190` Composition MUST fail for explicit resolution when a schema or a starter note's `from_template` in the result names a template that `SCE-188` leaves out.
-- `SCE-195` Composition MUST fail for explicit resolution when a source supplies the template of a note type, or the one that a starter note names in `from_template`, but contributed neither the schema or the starter note that selects it nor one that is identical in the sense of `SCE-188`, unless the local collection contributes the schema.
+- `SCE-190` Composition MUST fail for explicit resolution when a schema or a starter note's `from_template` in the result names a template that `SCE-188` leaves out and no other input supplies a template at that path.
+- `SCE-195` Composition MUST fail for explicit resolution when a source supplies the template of a note type, or the one that a starter note names in `from_template`, but contributed neither the schema or the starter note that selects it nor one that is identical in the sense of `SCE-188`, unless the local collection contributes that schema or that starter note.
 - `SCE-57` When two inputs contribute the same keyed artifact, the later input in the merge order replaces the earlier one completely, and the local collection's artifact overrides every source.
 - `SCE-164` Replacement under `SCE-57` removes a vendor-metadata key that only a replaced artifact declares.
 - `SCE-173` A composing tool MUST report each vendor-metadata key that a replacement removes.
@@ -237,11 +237,12 @@ Rules:
 
 Rules:
 
-- `SCE-70` Two conforming composing tools given identical `composition.sources` at identical versions MUST produce the same composed schemas, property sets, automation rules, datasets, saved views, templates, and license files under canonical comparison.
+- `SCE-70` Two conforming composing tools given identical `composition.sources` at identical versions MUST produce the same composed schemas, property sets, automation rules, datasets, saved views, templates, and license files, except those that `SCE-191` lets a collection keep at its root, under canonical comparison.
 - `SCE-71` Canonical comparison uses canonically expanded governed frontmatter, so an omitted default equals the same default written, together with the deterministic merge order defined above for every ordered construct, and the normalized artifact body defined below.
 - `SCE-72` A composing tool that claims reproducible or hash-stable output MUST serialize composed artifacts in the canonical serialization defined below.
 - `SCE-73` The local-only contribution of a composed collection is, by definition, the difference between its current materialized state and the state obtained by recomposing its `composition.sources`; a tool MUST be able to recover it by recomposition rather than by reading per-artifact origin tags.
 - `SCE-196` A difference that consists only of `specification_version` values is neither a local contribution under `SCE-73` nor a change of the collection under `SCE-112`.
+- `SCE-197` An update MUST NOT give an artifact of the collection a lower `specification_version` than it declares.
 
 ### Canonical Serialization
 
