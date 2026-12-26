@@ -22,7 +22,7 @@ This page is non-normative. It maps terms and tasks to the sections that govern 
 | --- | --- | --- |
 | Collection | A rooted set of Markdown notes plus governing artifacts | [Foundations](foundations.md#core-concepts) |
 | Core Profile | The minimal authoring profile for a conforming typed collection | [Foundations](foundations.md#authoring-profiles-and-canonical-expansion) |
-| Governed artifact | `typedmark.md`, a note-type schema, a property set, an automation rule, a saved view, a template, or `history.md` — Markdown files with governed frontmatter or body surfaces | [Foundations](foundations.md#governed-artifact-format) |
+| Governed artifact | `typedmark.md`, a note-type schema, a property set, an automation rule, a dataset, a saved view, a translation, a template, or `history.md` — Markdown files with governed frontmatter or body surfaces | [Foundations](foundations.md#governed-artifact-format) |
 | Note type | A named structural class notes are associated with | [Foundations](foundations.md#core-concepts) |
 | Managed note | A note associated with exactly one concrete note type and governed by its schema | [Managed Notes and Properties](managed-notes-and-properties.md) |
 | Untyped note | A note outside Core managed-note validation; explicit extensions can govern other surfaces | [Foundations](foundations.md#core-concepts) |

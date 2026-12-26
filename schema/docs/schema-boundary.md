@@ -63,8 +63,8 @@ descriptors are covered by their descriptor schemas, and the core-defined
   prerelease and build suffixes; empty maps are accepted, ranges and whitespace
   in extension versions are not
 - inert `x_*` metadata only at the top level of collection configurations,
-  note-type schemas, property sets, automations, datasets, saved views, and
-  history frontmatter; existing field constraints and closed structural blocks
+  note-type schemas, property sets, automations, datasets, saved views,
+  translations, and history frontmatter; existing field constraints and closed structural blocks
   remain unchanged; extension identifiers and metadata keys use explicit
   end-of-input assertions so line terminators cannot trail a valid name
 - local conditional rules: `type: list` requires `items`, `type: link`/`time`
@@ -168,6 +168,9 @@ These rules are normative but cannot (or should not) be expressed in JSON Schema
   columns, calendar and timeline date projections, writable assignability,
   schema-evolution compatibility, and Bases conversion
   loss diagnostics
+- translation semantics: basename, equal texts in one artifact, translatable texts,
+  language lookup, and the characters that `White_Space` has and the pattern `\S`
+  treats differently (U+0085 and U+FEFF)
 - template-region semantics: marker parsing and pairing, nesting boundaries,
   marker-to-receipt correspondence, region extraction, digest calculation,
   enrollment, three-way drift classification, reconciliation, and detachment

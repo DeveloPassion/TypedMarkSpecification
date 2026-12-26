@@ -17,7 +17,7 @@
     "ER": { "page": "edits-and-renames.md", "last": 27 },
     "ITM": { "page": "items.md", "last": 19 },
     "ARC": { "page": "archive-markers.md", "last": 12 },
-    "TRN": { "page": "translations.md", "last": 19 }
+    "TRN": { "page": "translations.md", "last": 22 }
   },
   "relocations": {
     "CM-623": "datasets-and-views.md",

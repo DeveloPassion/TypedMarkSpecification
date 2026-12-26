@@ -166,7 +166,7 @@ Tools sometimes need to preserve UI preferences or other private metadata withou
 making that metadata part of the structural contract. The `x_*` carrier is
 limited to the top-level frontmatter of these governed artifacts:
 `typedmark.md`, note-type schemas, property sets, automation rules, datasets,
-saved views, and `history.md`.
+saved views, translations, and `history.md`.
 
 It does not grant a blanket exception to nested structural objects, descriptors,
 reports, template starter frontmatter, or managed-note fields. A managed-note
