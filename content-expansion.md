@@ -49,7 +49,7 @@ Rules:
 - `RHT-98` An expansion descriptor MUST contain exactly `id`, `mode`, `state`, `source`, and `render` with the shapes defined on this page.
 - `RHT-175` The serialized JSON object in a start marker MUST NOT contain the two-character sequence `--`.
 - `RHT-99` An expansion descriptor MUST inherit the concrete schema's core version for a managed note or referenced template, or the collection root's version for an untyped note.
-- `RHT-100` Content expansions MUST NOT be nested; each nested start marker is one violation, and no expansion of the nest is compared under `RHT-164`.
+- `RHT-100` Content expansions MUST NOT be nested; each nested start marker is one violation.
 - `RHT-101` Every parsed start marker MUST have exactly one closing marker.
 - `RHT-102` Every parsed closing marker MUST have exactly one preceding unmatched start marker.
 - `RHT-103` Descriptor `id` values MUST be unique within their Markdown file.
@@ -58,7 +58,7 @@ Rules:
 - `RHT-106` The two marker-comment lines MUST NOT themselves participate in heading detection, note-link extraction, or relationship derivation.
 - `RHT-107` A tool that refreshes an expansion MUST limit its body edit to that expansion's materialized region and descriptor state.
 - `RHT-108` Ejecting an expansion MUST remove both marker lines while preserving the materialized region in place.
-- `RHT-109` A marker-grammar, pairing, nesting, identifier, or descriptor-shape violation is an `invalid_expansion` failure.
+- `RHT-109` A marker-grammar, pairing, nesting, identifier, or descriptor-shape violation is an `invalid_expansion` failure; a violation of `RHT-95`, `RHT-96`, `RHT-100` to `RHT-103`, or `RHT-175` leaves every expansion in its file without an evaluation.
 
 ### Sources and Rendering
 
@@ -293,7 +293,7 @@ Rules:
 - `RHT-160` The materialized regions of `auto` and `manual` expansions MUST be treated as read-only derived content until ejected.
 - `RHT-161` A tool MAY explicitly eject an expansion in any mode.
 - `RHT-162` A persisted collection note MUST NOT contain a pending expansion.
-- `RHT-163` An applicable source-resolution, source-conversion, or render-expression failure is an `invalid_expansion` failure. A relationship source fails when the type of a note that it depends on has an invalid schema and `target_note_types` does not exclude that type: the containing note, each note that an outbound link of its relationship reaches, or, for an inbound source, any managed note.
+- `RHT-163` An applicable source-resolution, source-conversion, or render-expression failure is an `invalid_expansion` failure. A relationship source fails when the containing note or a type in `target_note_types` has an invalid schema. It also fails when a type with an invalid schema, which its relationship and `target_note_types` can admit, belongs to a note that an outbound link reaches or, for an inbound source, to any managed note.
 - `RHT-164` Unequal current and stored output for a materialized `auto` or `manual` expansion is an `expansion_drift` failure.
 - `RHT-165` Expansion-output equality MUST compare the rendered result and materialized-region source text exactly after normalizing line endings in both to line feed.
 - `RHT-176` Content-expansion descriptor and region changes outside template regions MUST NOT affect template-drift state.

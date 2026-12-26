@@ -167,5 +167,5 @@ choice. It changes no artifact shape and no extension version, and artifacts can
 | Collection without a concrete schema | Clarification | `FND-76` applies when no extension is required, as `CR-19` implies. |
 | Mapped source field | Clarification | A field that is neither declared nor core-defined fails (`CM-481`); one that the note omits is absent (`CM-487`). |
 | Marker lines | Clarification | A line that starts with the marker text is a marker, also when it is malformed, so it takes part in pairing and nesting. Marker text elsewhere in a line is ordinary text (`RHT-97`, `RHT-183`). |
-| Nested and unidentified regions | Clarification | One violation for each nested start marker (`RHT-100`, `RHT-190`). A failure without an identifier leaves the regions of its file unclassified (`RHT-220`). |
+| Nested and unidentified regions | Clarification | One violation for each nested start marker (`RHT-100`, `RHT-190`). A broken marker leaves the other regions or expansions of its file without a result of their own (`RHT-109`, `RHT-220`). |
 | Relationship source and an invalid schema | Clarification | The source fails when it depends on a note whose type has an invalid schema (`RHT-163`). |
