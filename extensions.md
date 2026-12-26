@@ -70,7 +70,8 @@ version negotiation.
 The following standard contracts use version `0.1.0` and support the Core `0.1`
 and `0.2` compatibility lines. Where a rule of a contract differs between the two
 lines, the version of the artifact that uses it decides (`FND-6`, `FND-96`), so
-systems of both lines can be combined. Shared field-conversion rules are incorporated by their
+systems of both lines can be combined. A view or a dataset, and the note types
+whose expansions use it, need one version (`RHT-260`, `RHT-275`). Shared field-conversion rules are incorporated by their
 consumers rather than creating a query dependency for systems.
 
 | Identifier | Declared when used | Unconditional dependencies | Authoritative pages |

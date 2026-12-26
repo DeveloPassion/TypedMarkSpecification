@@ -40,6 +40,7 @@ Rules:
 - `RHT-293` `contains` and `depends_on` instances are the unique resolved targets of frontmatter fields declaring that kind.
 - `RHT-294` Resolved `depends_on` instances MUST NOT form a cycle; each note on a cycle is reported as `invalid_relationship_instance`.
 - `RHT-304` Resolved `belongs_to` instances and resolved `contains` instances, the latter read from the target to the source, MUST NOT form a cycle together; each note on such a cycle has exactly one `invalid_relationship_instance` result for this rule, with the relationship `belongs_to`.
+- `RHT-305` A link from or to a logically deleted note is not part of a cycle under `RHT-294` or `RHT-304`.
 - `RHT-296` A relationship-bearing field MAY declare `inverse`, naming the field that stores the same relationship from the target's side.
 - `RHT-297` Every concrete note type a field with `inverse` admits MUST declare the named field as relationship-bearing, with an `inverse` naming the original field.
 - `RHT-298` Inverse fields MUST pair `belongs_to` with `contains`, `related_to` with `related_to`, or `related_to` with `depends_on`.
@@ -74,7 +75,7 @@ Rules:
 - `RHT-35` Unresolved placeholders do not satisfy minimum-cardinality requirements until they resolve to concrete targets.
 - `RHT-36` Duplicate concrete links from the same source note to the same target note under the same relationship kind are semantically idempotent and count once.
 - `RHT-37` A logically deleted target MUST be excluded from relationship cardinality while its note links remain resolvable.
-- `RHT-39` Link validity failures are reported as `invalid_note_link`; cardinality failures on declared targets are reported as `invalid_relationship_instance`, as defined in [Collection Model](collection-model.md).
+- `RHT-39` Link validity failures are reported as `invalid_note_link`; cardinality failures on declared targets and cycles (`RHT-294`, `RHT-304`) are reported as `invalid_relationship_instance`, as defined in [Collection Model](collection-model.md).
 - `RHT-40` A Markdown link in body content with a destination that is not a supported internal note-link form does not participate in typed relationship conformance.
 - `RHT-41` Temporary draft states during authoring or UI workflows are outside persisted conformance.
 - `RHT-42` Applications MAY allow transient draft states during authoring, but a persisted note or instantiated collection claimed as conforming MUST satisfy the cardinality rules derived from its note type.

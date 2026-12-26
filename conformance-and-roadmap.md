@@ -90,7 +90,7 @@ Rules:
 - `CR-30` `code` MUST be one of the validation keys defined authoritatively under `validation_defaults` in [Collection Model](collection-model.md).
 - `CR-31` `severity` MUST be the result's effective severity after applying artifact-specific fixed severities and the applicable defaults and overrides defined in [Collection Model](collection-model.md) and [Note Type Schemas](note-type-schemas.md).
 - `CR-32` A validator MUST NOT emit a result whose effective configured severity is `off`.
-- `CR-33` `path` MUST be the normalized collection-relative path of the governed artifact or managed note that the result describes, using forward slashes.
+- `CR-33` `path` MUST be the normalized collection-relative path of the governed artifact or managed note that the result describes, or the logical path that several files have (`CM-622`), using forward slashes.
 - `CR-34` `rule_id` MUST identify the stable rule whose violation produced the result.
 - `CR-35` `message` MUST be a non-empty human-readable explanation of the specific finding.
 - `CR-36` Consumers MUST NOT use `message` as a machine-stable identifier.

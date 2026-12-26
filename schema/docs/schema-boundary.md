@@ -132,7 +132,8 @@ These rules are normative but cannot (or should not) be expressed in JSON Schema
   explicit normalization, note-link syntax and resolution, unresolved
   placeholder links, relationship instance counting and cardinality, field
   target agreement with relationship blocks and one field per kind and target,
-  inverse-field pairing and back-links, `depends_on` acyclicity, plain-data
+  inverse-field pairing and back-links, cycles of `depends_on` links and of `belongs_to` and `contains`
+  links, files with one logical path (`CM-622`), plain-data
   system YAML (`SCE-159`), `capture_h2`
   naming a declared heading, heading
   rules, storage-path conformance including archived state, and the archived

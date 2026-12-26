@@ -183,8 +183,8 @@ Rules:
 - `SCE-53` A composing tool MUST NOT require network access, the source systems, or the composition tool itself to evaluate the conformance of an already-composed collection.
 - `SCE-54` Composition MUST be deterministic, as defined under Composition Merge Semantics below.
 - `SCE-191` A composing tool MUST keep the licensing and attribution files of each source in `<metadata_directory>/licenses/<source name>/`, with their path and content unchanged: each entry at the source root whose name, without regard to case, is `LICENSE`, `LICENSES`, `LICENCE`, `LICENCES`, `NOTICE`, `NOTICES`, `COPYING`, `COPYRIGHT`, `AUTHORS`, or `ATTRIBUTION`, or starts with one of these followed by `.`, `_`, or `-`.
-- `SCE-192` That folder MUST also contain `source.md`, whose frontmatter holds the `name`, `version`, `publisher`, and `license` that the source declares, and whose body is the body of the source's `typedmark.md`.
-- `SCE-193` The content of `<metadata_directory>/licenses/` in a source MUST stay below the folder of that source, so the licenses of its own sources remain.
+- `SCE-192` That folder MUST also contain `source.md` in the canonical serialization, whose frontmatter holds the `name`, `version`, `publisher`, and `license` that the source declares, and whose body is the body of the source's `typedmark.md`.
+- `SCE-193` A file below `<metadata_directory>/licenses/` in a source MUST go to the same path below `<metadata_directory>/licenses/<source name>/licenses/`, so the licenses of its own sources remain.
 - `SCE-194` Files below `<metadata_directory>/licenses/` are not governed artifacts, and a validator MUST NOT report one as an invalid artifact.
 
 ### Composition Merge Semantics
@@ -197,9 +197,10 @@ Rules:
 
 - `SCE-55` Sources are merged in `composition.sources` order; the local collection's own artifacts are applied last.
 - `SCE-56` Note-type schemas merge by `note_type`; property sets merge by `property_set`; automation rules merge by `automation`; datasets merge by `dataset`; saved views merge by `view`; templates merge by template path; `scaffold.folders` merge by set union; `scaffold.notes` merge by `path`.
-- `SCE-188` When a later source replaces the schema of a note type with a different one and supplies no template at the conventional path of that type, the template that an earlier source supplies at that path MUST NOT take part in the merge.
+- `SCE-188` When the winning schema of a note type differs under canonical comparison (`SCE-71`) from the schema that a source contributes for that type, the template that this source supplies at the conventional path of the type MUST NOT take part in the merge, unless the winning schema comes from the local collection.
 - `SCE-189` A composing tool MUST report each template that `SCE-188` leaves out.
-- `SCE-190` Composition MUST fail for explicit resolution when a schema or a starter note of the result names a template that `SCE-188` leaves out, or when a type or a starter note would otherwise use a template of a source that contributed neither it nor an identical one.
+- `SCE-190` Composition MUST fail for explicit resolution when a schema or a starter note's `from_template` in the result names a template that `SCE-188` leaves out.
+- `SCE-195` Composition MUST fail for explicit resolution when a source supplies the template of a note type, or the one that a starter note names in `from_template`, but contributed neither the schema or the starter note that selects it nor one that is identical under canonical comparison, unless the local collection contributes the schema.
 - `SCE-57` When two inputs contribute the same keyed artifact, the later input in the merge order replaces the earlier one completely, and the local collection's artifact overrides every source.
 - `SCE-164` Replacement under `SCE-57` removes a vendor-metadata key that only a replaced artifact declares.
 - `SCE-173` A composing tool MUST report each vendor-metadata key that a replacement removes.
@@ -236,10 +237,11 @@ Rules:
 
 Rules:
 
-- `SCE-70` Two conforming composing tools given identical `composition.sources` at identical versions MUST produce the same composed schemas, property sets, automation rules, datasets, saved views, and templates under canonical comparison.
+- `SCE-70` Two conforming composing tools given identical `composition.sources` at identical versions MUST produce the same composed schemas, property sets, automation rules, datasets, saved views, templates, and license files under canonical comparison.
 - `SCE-71` Canonical comparison uses canonically expanded governed frontmatter, so an omitted default equals the same default written, together with the deterministic merge order defined above for every ordered construct, and the normalized artifact body defined below.
 - `SCE-72` A composing tool that claims reproducible or hash-stable output MUST serialize composed artifacts in the canonical serialization defined below.
 - `SCE-73` The local-only contribution of a composed collection is, by definition, the difference between its current materialized state and the state obtained by recomposing its `composition.sources`; a tool MUST be able to recover it by recomposition rather than by reading per-artifact origin tags.
+- `SCE-196` A difference that consists only of `specification_version` values is neither a local contribution under `SCE-73` nor a change of the collection under `SCE-112`.
 
 ### Canonical Serialization
 

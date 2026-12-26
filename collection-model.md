@@ -158,7 +158,7 @@ Rules:
 - `CM-60` `unsupported_specification_version` applies when a governed artifact declares a `specification_version` whose compatibility line the tool does not implement; version-selection behavior is defined in [Foundations](foundations.md#specification-versioning).
 - `CM-61` `invalid_note_link` applies when an internal note link violates the syntax or resolution rules defined in [Note Links](note-links.md).
 - `CM-62` `invalid_relationship_definition` applies when relationship declarations violate the relationship model defined in [Relationships, Headings, and Templates](relationships-headings-and-templates.md).
-- `CM-63` `invalid_relationship_instance` applies when resolved typed relationship instances violate the declared relationship cardinality constraints defined in [Relationships, Headings, and Templates](relationships-headings-and-templates.md).
+- `CM-63` `invalid_relationship_instance` applies when resolved typed relationship instances violate the declared cardinality constraints or form a cycle, as defined in [Relationships, Headings, and Templates](relationships-headings-and-templates.md).
 - `CM-556` `inverse_mismatch` applies when a declared inverse field lacks the back-link required by [Relationships, Headings, and Templates](relationships-headings-and-templates.md#relationship-model).
 - `CM-64` `invalid_heading` applies when a managed note violates the effective heading rules defined in [Relationships, Headings, and Templates](relationships-headings-and-templates.md).
 - `CM-200` The effective `metadata_directory`, `exclude_paths`, `validation_defaults`, and `automation_defaults` values participate in conformance exactly as if their default values had been physically written in `typedmark.md`.
@@ -178,7 +178,7 @@ Rules:
 - `CM-548` Collection notes are files with the exact lowercase `.md` extension outside the metadata subtree, configuration file, excluded paths, and nested roots.
 - `CM-549` Hidden entries MUST follow the same discovery rules as other entries rather than being implicitly excluded.
 - `CM-550` Logical paths MUST be compared after NFC normalization with case preserved, independently of host filesystem lookup behavior.
-- `CM-622` Two files of a collection, outside excluded paths and nested collection roots, MUST NOT have the same logical path; each such path has exactly one `path` result for this rule, whatever the number of its files.
+- `CM-622` Two files of a collection, whether notes, governed artifacts, or other files, outside excluded paths and nested collection roots, MUST NOT have the same logical path; each such path has exactly one `path` result for this rule, without a `note_type`, under the version that `typedmark.md` declares.
 
 ### Path Matching
 

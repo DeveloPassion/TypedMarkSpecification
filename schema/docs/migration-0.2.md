@@ -23,8 +23,12 @@ and the standard extension contracts stay at version `0.1.0`.
 
 A collection does not have to move. A tool can implement both lines, and artifacts of
 both can stand in one collection (`FND-7`): the version of each artifact decides which
-rules apply to it (`FND-6`, `FND-96`). A saved view, its query, and its dataset move
-together (`CM-420`, `CM-521`).
+rules apply to it (`FND-6`, `FND-96`, `FND-97`). A saved view, its query, and its
+dataset move together (`CM-420`, `CM-521`), and so does a note type whose notes or
+template expand a view or a dataset (`RHT-260`, `RHT-275`).
+
+A collection made from systems can move before or after its sources: a difference in
+`specification_version` alone is not a local change (`SCE-196`).
 
 ## Changes
 
@@ -32,13 +36,14 @@ together (`CM-420`, `CM-521`).
 | --- | --- | --- |
 | Cycle of `belongs_to` and `contains` links | Breaking, manual | Each note on the cycle has an error (`RHT-304`). Decide which link is wrong. |
 | Two files with one logical path | Breaking, manual | The path has an error (`CM-622`). Rename or remove all files but one. |
-| Default values on a board | Breaking, tools | A row stands in the column and the lane of its effective value (`CM-623`, `CM-624`). Under `0.1`, a note that omits a field with a default stands in the unmapped column. |
-| Root of a cycle in a tree | Breaking, tools | The extra root is a row on the cycle, no longer the first row that appears nowhere (`CM-589`). A cycle of context rows has a context row as its root. |
-| Migration operation on an abstract note type | Breaking, tools | It applies to the notes that inherit the field or the block (`ME-50`). Under `0.1` it has no defined effect. |
-| Template of a replaced schema | Breaking, tools | It does not take part in a composition (`SCE-188` to `SCE-190`). |
+| Default values on a board | Breaking, tools | A row stands in the column and the lane of its effective value (`CM-623` to `CM-625`). Under `0.1`, a note that omits a field with a default stands in the unmapped column. |
+| Root of a cycle in a tree | Breaking, tools | The extra root is a row on the cycle, no longer the first row that appears nowhere (`CM-589`, `CM-592`). A cycle of context rows has a context row as its root. |
+| Migration operation on an abstract note type | Breaking, tools | It applies to the notes that inherit the field or the block (`ME-50` to `ME-52`). Under `0.1` it has no defined effect. |
+| Template of a replaced schema | Breaking, tools | It does not take part in a composition (`SCE-188` to `SCE-190`). A composition that would pair a schema with the template of an unrelated source stops (`SCE-195`). |
 | License files in a composition | Additive | Each source has one folder under `licenses/` (`SCE-191` to `SCE-194`). |
-| Inverse links in an edit | Additive | The optional writer contract changes both sides (`ER-19` to `ER-26`). |
-| Version that governs a rule | Clarification | The note type decides for a note, and `typedmark.md` for the collection (`FND-96`). |
+| Inverse links in an edit | Additive | The optional writer contract changes both sides (`ER-19` to `ER-27`). |
+| Version that governs a rule | Clarification | The note type decides for a note, `typedmark.md` for the collection and for a composition, and `history.md` for a migration operation (`FND-96`, `FND-97`). |
+| Deleted notes and cycles | Clarification | A link from or to a deleted note is not part of a cycle (`RHT-305`). |
 
 ## Ledger discipline
 

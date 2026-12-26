@@ -351,6 +351,7 @@ Rules:
 - `CM-468` Every non-board layout MUST omit `presentation.board`.
 - `CM-434` A board presentation MUST partition the resolved ordered rows by `presentation.board.column` independently of any query `group_by` value.
 - `CM-623` The group value and the lane value of a board row MUST be the values that the projections of `presentation.board.column` and `lanes.column` give when the row's note stores the effective value of each field that it omits.
+- `CM-625` When that effective value is not valid for the `definition` of a `mapped_field` projection, the group value or lane value MUST be null, and the view stays valid.
 - `CM-624` `CM-623` MUST NOT change the value of a presented field or a stored value.
 - `CM-568` `presentation.board.lanes` MAY be omitted, and a board without it has exactly one lane holding every row.
 - `CM-569` A present `lanes.column` MUST resolve to exactly one projected column, other than `presentation.board.column`, whose value is scalar or null in every retained row and whose field types `CM-334` admits for ordering.
@@ -379,7 +380,7 @@ Rules:
 - `CM-589` While some row, context rows included, appears nowhere, one more root MUST follow the existing roots: among the rows that appear nowhere and are an ancestor of each of their own ancestors, the first one in the order that `CM-586` and `CM-592` give siblings.
 - `CM-590` `presentation.tree.context` MAY be omitted, MUST be `none` or `ancestors` when present, and defaults to `none`.
 - `CM-591` With `context: ancestors`, every non-deleted managed note outside the result that is a resolved target of the parent field of a row or of another context row MUST appear once as a context row; a context row's own parent value is read through the parent column's field path, or for a `mapped_field` parent through the source mapping that matches its note type, when its note type declares that field.
-- `CM-592` A context row MUST present the view's projections evaluated on its note and MUST be distinguishable from result rows; among its siblings it takes the portable-query position of its earliest result-row descendant, before a result row at the same position, with ties between context rows broken by path in code-point order.
+- `CM-592` A context row MUST present the view's projections evaluated on its note and MUST be distinguishable from result rows; among its siblings it takes the portable-query position of its earliest result-row descendant along the parent links, including those that `CM-588` cuts, before a result row at the same position, with ties between context rows broken by path in code-point order.
 - `CM-596` A `calendar` layout MUST contain `presentation.calendar`, a `timeline` layout MUST contain `presentation.timeline`, and every other layout MUST omit each of them.
 - `CM-597` Every `presentation.calendar.dates` entry MUST resolve to exactly one projected column whose field definitions are `date` or `datetime` on every admitted note type, and the entries' columns MUST be unique.
 - `CM-598` A calendar MUST present one entry per row and non-null date dimension, on the day of that value; a `datetime` falls on its day in the collection timezone.

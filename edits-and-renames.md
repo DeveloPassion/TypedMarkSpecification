@@ -78,7 +78,8 @@ Rules:
 Two fields with `inverse` store one relationship on two notes
 ([`RHT-296`](relationships-headings-and-templates.md#relationship-model)). An edit
 of one side alone leaves a one-sided link, so the writer changes both sides in one
-operation. Only the links that the edit adds or removes have an effect.
+operation. Only the links that the edit adds or removes have an effect. The contract
+covers the notes of both lines.
 
 The action `Send the offer` belongs to the meeting `Kickoff`, whose `actions` lists
 it. Setting `meeting` of the action to `Review` removes the action from the list
@@ -87,14 +88,15 @@ lists it, that list stays as it is.
 
 Rules:
 
+- `ER-27` An edit adds or removes a link of a field with `inverse` when the set of notes that the field reaches gains or loses a note; another spelling of a link that stays is neither.
 - `ER-19` When an edit removes a link from a field with `inverse`, the writer MUST remove every link back to the edited note from the inverse field of the note that the link reached.
 - `ER-20` When an edit adds a link to a field with `inverse`, the writer MUST make the inverse field of the note that it reaches link back to the edited note, at the end of a list.
-- `ER-21` When that inverse field holds one link and already has another one, the new link MUST replace it, and the note that it reached before MUST lose its link to the changed note.
+- `ER-21` When that inverse field has `type: link` and already reaches another note, the new link MUST replace the old one, and the note that it reached before MUST lose its link to the changed note.
 - `ER-22` A link that the edit neither adds nor removes MUST keep its other side as it is, also when that side is missing.
 - `ER-23` An edit MUST NOT add or remove a link of a logically deleted note other than the edited one, and the links of an edited note that is logically deleted after the edit MUST NOT change another note.
 - `ER-24` When an edit restores a logically deleted note, its links count as added, except that `ER-21` MUST NOT replace a link of another note.
-- `ER-25` An inverse field that loses its last link under `ER-19` or `ER-21` MUST keep its key, with an empty list or null.
-- `ER-26` The changes of all notes under `ER-19` to `ER-25` MUST be part of the one operation of `ER-14`; when another note would gain a violation, the writer MUST write nothing and report why.
+- `ER-25` An inverse field that loses its last link under `ER-19` or `ER-21` MUST keep its key, with an empty list for a list field and null for a link field.
+- `ER-26` The changes of all notes under `ER-19` to `ER-25` MUST be part of the one operation of `ER-14`; when another note would gain a violation, other than an `inverse_mismatch` that `ER-24` leaves, the writer MUST write nothing and report why.
 
 ## Renames and Moves
 

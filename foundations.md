@@ -114,6 +114,7 @@ Rules:
 - `FND-5` `specification_version` MUST be a Semantic Versioning x.y.z string.
 - `FND-6` Every governed artifact other than a template declares its own `specification_version` in its frontmatter, and each artifact is evaluated under the rules of the version it declares.
 - `FND-96` A rule about a managed note MUST be evaluated under the version that the note's concrete note-type schema declares, and a rule about the collection as a whole under the version that `typedmark.md` declares.
+- `FND-97` A composition MUST be evaluated under the version that the target's `typedmark.md` declares, and a migration operation under the version that the `history.md` recording it declares.
 - `FND-89` A template MUST be evaluated under the specification version declared by the concrete note-type schema that references it.
 - `FND-7` Governed artifacts in one collection MAY declare different `specification_version` values, because composition MAY combine artifacts authored against different specification versions; each artifact is evaluated under its own declared version.
 - `FND-8` A tool MUST advertise each specification compatibility line it implements together with the highest specification version it implements within that line.
