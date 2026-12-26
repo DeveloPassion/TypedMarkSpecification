@@ -18,12 +18,19 @@ See also:
 
 TypedMark is an open specification for typed Markdown note systems.
 
-**Current edition: 0.2.0.**
-It starts the `0.2` compatibility line. No artifact changes its shape: a collection
-of `0.1` moves by declaring `specification_version: 0.2.0`, as the
-[0.2.0 migration checklist](schema/docs/migration-0.2.md) describes. The last edition
-of the `0.1` line stays readable at its
-[0.1.2 tag](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.1.2).
+**Current edition: 0.3.0.**
+It starts the `0.3` compatibility line, which adds optional translations and changes
+no rule of `0.2`. A collection of `0.2` can stay as it is, or move by declaring
+`specification_version: 0.3.0`; the [0.3.0 migration checklist](schema/docs/migration-0.3.md)
+and the [0.2.0 one](schema/docs/migration-0.2.md) say what each step needs. The last
+editions of the former lines stay readable at the tags
+[0.2.0](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.2.0) and
+[0.1.2](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.1.2).
+
+### Changes in 0.3.0
+
+- A collection can hold its labels, descriptions, and guidance in other languages
+  ([Translations](translations.md), optional extension).
 
 ### Changes in 0.2.0
 
@@ -75,6 +82,7 @@ New here? Read the [Manifesto](manifesto.md) for the why, then follow [Getting S
 - [Portable Queries](queries.md) and [Datasets and Views](datasets-and-views.md): optional querying and presentation contracts
 - [Task Items](items.md): optional queries over checklist items inside note bodies
 - [Archive Markers](archive-markers.md): optional archived state from a note's folder or stored values
+- [Translations](translations.md): optional labels and descriptions in other languages
 - [Expressions](expressions.md) and [Authoring](authoring.md): optional derivation, extra generators, and immutability
 - [Template Tracking](template-tracking.md) and [Content Expansion](content-expansion.md): optional tracked and derived body content
 - [Automation Artifacts](automation-artifacts.md), [Automation Runtime](automation-runtime.md), and [Automation Interchange](automation-reports.md): optional automation declarations and execution

@@ -67,10 +67,10 @@ version negotiation.
 
 ### Standard Contracts
 
-The following standard contracts use version `0.1.0` and support the Core `0.1`
-and `0.2` compatibility lines. Where a rule of a contract differs between the two
+The following standard contracts use version `0.1.0` and support the Core `0.1`,
+`0.2`, and `0.3` compatibility lines. Where a rule of a contract differs between
 lines, the version of the artifact that uses it decides (`FND-6`, `FND-96`), so
-systems of both lines can be combined. A view or a dataset, and the note types
+systems of different lines can be combined. A view or a dataset, and the note types
 whose expansions use it, need one version (`RHT-260`, `RHT-275`). For a note without a type, that is the
 version of `typedmark.md` (`RHT-99`). Shared field-conversion rules are incorporated by their
 consumers rather than creating a query dependency for systems.
@@ -82,6 +82,7 @@ consumers rather than creating a query dependency for systems.
 | `typedmark:views` | dataset or saved-view artifacts | `typedmark:queries` at `0.1.0` | [Datasets and Views](datasets-and-views.md) |
 | `typedmark:items` | an embedded query with `rows: items` | `typedmark:queries` at `0.1.0` | [Task Items](items.md) |
 | `typedmark:archive-markers` | `archive_markers` in `typedmark.md` | none | [Archive Markers](archive-markers.md) |
+| `typedmark:translations` | translation artifacts | none | [Translations](translations.md) |
 | `typedmark:expressions` | `computed` or `from_date` field definitions, or expression-based rendering | none | [Expressions](expressions.md) |
 | `typedmark:authoring` | `immutable: true`, `ulid`, `random`, or `sequence` generation | none | [Authoring](authoring.md) |
 | `typedmark:template-tracking` | template-region markers or `template_regions` receipts | none | [Template Tracking](template-tracking.md) |

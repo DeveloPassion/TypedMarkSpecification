@@ -75,6 +75,7 @@ const SPEC_PAGES = [
   "queries.md",
   "items.md",
   "archive-markers.md",
+  "translations.md",
   "datasets-and-views.md",
   "expressions.md",
   "authoring.md",
@@ -95,6 +96,7 @@ const ARTIFACT_SCHEMAS: Record<string, string> = {
   "property-set": "property-set.schema.json",
   history: "history.schema.json",
   dataset: "dataset.schema.json",
+  translation: "translation.schema.json",
   query: "query.schema.json",
   view: "view.schema.json",
   expansion: "expansion.schema.json",
@@ -615,6 +617,18 @@ export function validateGoldenVectors(validators: Record<string, ValidateFunctio
           }
         } catch (error) {
           failures.push(`golden/${vector}/${basename(datasetPath)}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      }
+    }
+
+    const translationRoot = join(metadataRoot, "translations");
+    if (existsSync(translationRoot)) {
+      for (const translationPath of collectFiles(translationRoot).filter((path) => extname(path) === ".md")) {
+        try {
+          const translation = extractFrontmatter(readUtf8File(translationPath));
+          validateShape(validators.translation!, translation, `golden/${vector}/${basename(translationPath)}`, failures);
+        } catch (error) {
+          failures.push(`golden/${vector}/${basename(translationPath)}: ${error instanceof Error ? error.message : String(error)}`);
         }
       }
     }

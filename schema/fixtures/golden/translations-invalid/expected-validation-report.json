@@ -1,0 +1,28 @@
+{
+  "specification_version": "0.3.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:translations": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:translations": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_translation",
+      "severity": "error",
+      "path": ".typedmark/translations/duplicate.md",
+      "rule_id": "TRN-7",
+      "message": "Two entries have the text \"Task\""
+    },
+    {
+      "code": "invalid_translation",
+      "severity": "error",
+      "path": ".typedmark/translations/other-name.md",
+      "rule_id": "TRN-2",
+      "message": "The basename must equal translation \"garden-nl\""
+    }
+  ]
+}

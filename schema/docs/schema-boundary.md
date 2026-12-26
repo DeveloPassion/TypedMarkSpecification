@@ -28,6 +28,7 @@ the executable runner.
 | `<metadata_directory>/property-sets/<property_set>.md` | `property-set.schema.json` |
 | `<metadata_directory>/automations/<automation>.md` | `automation.schema.json` |
 | `<metadata_directory>/datasets/<dataset>.md` | `dataset.schema.json` |
+| `<metadata_directory>/translations/<translation>.md` | `translation.schema.json` |
 | `<metadata_directory>/views/<view>.md` | `view.schema.json` |
 | `<metadata_directory>/history.md` | `history.schema.json` |
 | `marketplace.json` (marketplace repository root; plain JSON, not Markdown) | `marketplace.schema.json` |

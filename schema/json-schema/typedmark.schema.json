@@ -138,6 +138,9 @@
         "invalid_view": {
           "$ref": "defs.schema.json#/$defs/validation_severity"
         },
+        "invalid_translation": {
+          "$ref": "defs.schema.json#/$defs/validation_severity"
+        },
         "invalid_note_type_mapping": {
           "$ref": "defs.schema.json#/$defs/validation_severity"
         },

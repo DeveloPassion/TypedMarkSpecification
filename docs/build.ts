@@ -52,6 +52,7 @@ const PAGES: Page[] = [
   { file: "queries.md", out: "queries.html", nav: "Portable Queries", section: "Optional Contracts" },
   { file: "items.md", out: "items.html", nav: "Task Items", section: "Optional Contracts" },
   { file: "archive-markers.md", out: "archive-markers.html", nav: "Archive Markers", section: "Optional Contracts" },
+  { file: "translations.md", out: "translations.html", nav: "Translations", section: "Optional Contracts" },
   { file: "datasets-and-views.md", out: "datasets-and-views.html", nav: "Datasets and Views", section: "Optional Contracts" },
   { file: "expressions.md", out: "expressions.html", nav: "Expressions", section: "Optional Contracts" },
   { file: "authoring.md", out: "authoring.html", nav: "Authoring", section: "Optional Contracts" },
@@ -67,6 +68,7 @@ const PAGES: Page[] = [
   { file: "quick-reference.md", out: "quick-reference.html", nav: "Quick Reference", section: "Specification" },
   { file: "schema/docs/schema-boundary.md", out: "schema-boundary.html", nav: "Schema Boundary", section: "Resources" },
   { file: "schema/docs/conformance-runner.md", out: "conformance-runner.html", nav: "Semantic Runner", section: "Resources" },
+  { file: "schema/docs/migration-0.3.md", out: "migration-0.3.html", nav: "0.3 Migration", section: "Resources" },
   { file: "schema/docs/migration-0.2.md", out: "migration-0.2.html", nav: "0.2 Migration", section: "Resources" },
   { file: "schema/docs/migration-0.1.md", out: "migration-0.1.html", nav: "0.1 Migration", section: "Resources" },
 ];

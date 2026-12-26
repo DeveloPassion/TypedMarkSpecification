@@ -157,6 +157,7 @@
             "invalid_automation",
             "invalid_dataset",
             "invalid_view",
+            "invalid_translation",
             "invalid_note_type_mapping",
             "invalid_composition",
             "unsupported_specification_version",

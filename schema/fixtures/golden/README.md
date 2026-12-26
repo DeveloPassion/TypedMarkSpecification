@@ -218,6 +218,11 @@ folder, and that a stored `archived: false` wins over the marker.
 `archive-markers-undeclared` uses markers without their extension: they are
 reported and not applied.
 
+`translations-valid` holds two languages and an entry that matches no text, which
+is no failure. `translations-invalid` has a text that appears twice, once with a space
+at its end, and a file whose name is not its identifier. `translations-undeclared`
+uses a translation without the extension.
+
 `query-unreadable-notes` types tasks by tag and holds two tasks whose
 frontmatter cannot be parsed, so their type cannot be known: queries that admit
 tasks report them under `unreadable` (`QRY-5`), never in `skipped`, because

@@ -296,6 +296,8 @@ typedmark.md
     <note_type>.md
   templates/
     <note_type_template>.md
+  translations/
+    <translation>.md
   views/
     <view>.md
 ```
@@ -327,6 +329,7 @@ The authoritative contract for each governed element and cross-tool runtime surf
 | Queries | [Queries](queries.md) |
 | Task items in note bodies | [Task Items](items.md) |
 | Archived state from paths or stored values | [Archive Markers](archive-markers.md) |
+| `translations/<id>.md` | [Translations](translations.md) |
 | Validation reports and conformance | [Conformance](conformance-and-roadmap.md) |
 | Automation execution and reports | [Runtime](automation-runtime.md), [Reports](automation-reports.md) |
 | Catalog | [Marketplace Catalog](marketplace-catalog.md) |
