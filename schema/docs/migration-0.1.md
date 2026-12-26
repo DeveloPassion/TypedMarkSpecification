@@ -165,7 +165,7 @@ choice. It changes no artifact shape and no extension version, and artifacts can
 | Stored scalar outside `allowed_values` | Clarification | `FDR-198` covers the stored value, as `FDR-200` does for a list. |
 | Invalid date in a storage placeholder | Clarification | The path is unresolvable (`NTS-128`), beside the finding for the value. |
 | Collection without a concrete schema | Clarification | `FND-76` applies when no extension is required, as `CR-19` implies. |
-| Mapped source field | Clarification | An undeclared field fails (`CM-481`); a declared field that the note omits is absent (`CM-487`). |
-| Malformed marker lines | Clarification | They are parsed, so they take part in pairing and nesting (`RHT-97`, `RHT-183`). |
-| Nested regions | Clarification | One violation for each nested start marker (`RHT-100`, `RHT-190`). |
-| Relationship source and an invalid schema | Clarification | The source fails when the schema leaves its result open (`RHT-163`). |
+| Mapped source field | Clarification | A field that is neither declared nor core-defined fails (`CM-481`); one that the note omits is absent (`CM-487`). |
+| Marker lines | Clarification | A line that starts with the marker text is a marker, also when it is malformed, so it takes part in pairing and nesting. Marker text elsewhere in a line is ordinary text (`RHT-97`, `RHT-183`). |
+| Nested and unidentified regions | Clarification | One violation for each nested start marker (`RHT-100`, `RHT-190`). A failure without an identifier leaves the regions of its file unclassified (`RHT-220`). |
+| Relationship source and an invalid schema | Clarification | The source fails when it depends on a note whose type has an invalid schema (`RHT-163`). |

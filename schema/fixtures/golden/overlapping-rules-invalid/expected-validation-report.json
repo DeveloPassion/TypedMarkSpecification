@@ -64,9 +64,27 @@
     {
       "code": "invalid_field_value",
       "severity": "error",
+      "path": "Samples/Number link.md",
+      "rule_id": "FDR-19",
+      "message": "The value is not a string.",
+      "note_type": "sample",
+      "field": "target"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
       "path": "Samples/Only a hash.md",
       "rule_id": "FDR-24",
       "message": "A tag entry starts with a hash sign.",
+      "note_type": "sample",
+      "field": "labels"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Two bad tags.md",
+      "rule_id": "FDR-24",
+      "message": "The first bad entry starts with a hash sign.",
       "note_type": "sample",
       "field": "labels"
     }

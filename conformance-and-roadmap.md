@@ -213,16 +213,18 @@ has one result, for `FDR-22`.
 | --- | --- | --- |
 | Empty `tags` entry | `FDR-22` | `FDR-23` |
 | `tags` entry with a leading `#` | `FDR-24` | `FDR-23` |
-| Stored note-link value that is empty, not a note link, or an embed | `NL-7` | `FDR-142` |
-| Note type whose `extends` chain returns to it | `NTS-37` | `NTS-36` |
+| Several invalid `tags` entries in one value | the rule of the first one | the rules of the others |
+| Stored note-link value that is not a string | `FDR-19` | `FDR-142`, `NL-7` |
+| Stored note-link string that is empty, not a note link, or an embed | `NL-7` | `FDR-19`, `FDR-142` |
+| Note type that its `extends` chain of schemas with a valid shape reaches again | `NTS-37` | `NTS-36` |
 | Board value that is not valid for its column | `CM-437` | `CM-449` |
-| Saved view over a dataset that cannot be evaluated | `CM-421` | `CM-449` |
+| Saved view whose dataset resolves but is invalid | `CM-421` | `CM-449` |
 | `--` in the JSON object of an expansion marker | `RHT-175` | descriptor rules |
 | `--` in the JSON object of a template-region marker | `RHT-185` | descriptor rules |
 
 Rules:
 
-- `CR-115` A defect in the table above MUST give exactly one result, which cites the rule in the column "Cited rule".
+- `CR-115` A defect in the table above MUST NOT give more than one result, and that result cites the rule in the column "Cited rule".
 
 ### Automation Run Reports
 

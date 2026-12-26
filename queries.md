@@ -261,13 +261,13 @@ Rules:
 - `CM-478` A mapped-field source MUST contain a non-empty `note_types` list and one `field` path governed by `CM-326` through `CM-328`.
 - `CM-479` Every mapped-field source note-type identifier MUST resolve under the concrete-and-abstract semantics of `CM-310` through `CM-312` and `CM-387`.
 - `CM-480` For every concrete note type admitted by the query, at most one source mapping in one mapped-field projection MUST match that concrete type.
-- `CM-481` A matching mapped-field source MUST read its declared field from the candidate's effective schema and current parsed value; a field that this schema does not declare makes query evaluation fail.
+- `CM-481` A matching mapped-field source MUST read its declared field from the candidate's effective schema and current parsed value; a field that is neither declared there nor core-defined makes query evaluation fail.
 - `CM-482` A mapped-field source without `conversion` MUST have an exact source-to-target conversion under [Field Compatibility and Conversion](field-conversions.md#field-compatibility-and-conversion).
 - `CM-483` A mapped-field source with `conversion` MUST declare the conversion's actual `lossless` or `conditional` class under `FDR-254` and `FDR-255`.
 - `CM-484` A non-exact mapped-field conversion MUST declare `conversion` explicitly.
 - `CM-485` A mapped source value MUST be converted to `definition` under `FDR-257` through `FDR-264`.
 - `CM-486` A mapped field with no source matching the candidate's concrete note type MUST produce null only when `definition` permits null.
-- `CM-487` A matching source field that is declared but absent from the note MUST produce null only when `definition` permits null.
+- `CM-487` A matching source field that is declared or core-defined but absent from the note MUST produce null only when `definition` permits null.
 - `CM-488` A missing, null, or non-null source value that is incompatible with `definition` MUST make query evaluation fail rather than being coerced, dropped, or replaced.
 - `CM-489` A mapped-field `definition` MUST NOT declare `validate_exists`, `generated`, `computed`, `unique`, `deprecated`, `immutable`, `default_value`, `const_value`, or `relationship_kind` because it describes a result value rather than stored field materialization.
 - `CM-490` A projection result is source-backed for one row only when it comes from exactly one physical field and any conversion has a defined reverse conversion that round-trips the presented value under `FDR-270` through `FDR-276`.

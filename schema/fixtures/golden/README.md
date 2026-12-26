@@ -302,5 +302,5 @@ neighbours in the same collection give no finding.
 | `query-newer-link-target` | Queries that leave out a note that links to a type of an unimplemented line, and that keep the other notes. |
 | `newer-query-version-invalid` | A dataset, a view, and an expansion with a newer query; the evaluation is incomplete. |
 | `overlapping-rules-invalid` | Errors that break two rules, each with the one result that `CR-115` asks for. |
-| `template-region-nesting-invalid` | One result for a nested region, and malformed marker lines that still pair. |
-| `expansion-target-schema-invalid` | A relationship source that reaches a note with an invalid schema, beside sources that do not need it. |
+| `template-region-nesting-invalid` | One result for a nested region, malformed marker lines, and marker text that is no marker. |
+| `expansion-target-schema-invalid` | Outbound and inbound relationship sources that depend on an invalid schema, beside sources that do not. |

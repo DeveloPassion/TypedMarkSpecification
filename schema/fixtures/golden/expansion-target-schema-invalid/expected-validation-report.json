@@ -22,9 +22,25 @@
     {
       "code": "invalid_expansion",
       "severity": "error",
+      "path": "Broken/Item.md",
+      "rule_id": "RHT-163",
+      "message": "The schema of the note itself is invalid.",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
       "path": "Pages/Linked note with an invalid schema.md",
       "rule_id": "RHT-163",
       "message": "The schema of Broken/Item.md is invalid, so the result is open.",
+      "expansion": "source"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "People/Bo.md",
+      "rule_id": "RHT-163",
+      "message": "A note of the type broken can link here, and its schema is invalid.",
       "expansion": "source"
     }
   ]

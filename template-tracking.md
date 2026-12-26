@@ -69,7 +69,7 @@ Rules:
 - `RHT-180` A template region MUST consist of one start marker, one static Markdown region, and one closing marker in that order.
 - `RHT-181` A template-region start-marker line MUST contain zero to three leading ASCII spaces, `<!-- typedmark:template-region `, one JSON object on that same line, ` -->`, and no other content.
 - `RHT-182` A template-region closing-marker line MUST contain zero to three leading ASCII spaces, `<!-- /typedmark:template-region -->`, and no other content.
-- `RHT-183` A line that contains `<!-- typedmark:template-region` or `<!-- /typedmark:template-region` MUST be parsed as a start or closing marker, also when it breaks `RHT-181` or `RHT-182`, except inside CommonMark fenced or indented code, where it MUST NOT be.
+- `RHT-183` A body line outside CommonMark fenced or indented code whose text after leading spaces starts with `<!-- typedmark:template-region` or `<!-- /typedmark:template-region`, followed by a space, `-->`, or the end of the line, MUST be parsed as a start or closing marker, also when it breaks `RHT-181` or `RHT-182`; no other line is a marker.
 - `RHT-184` A template-region descriptor MUST contain exactly one `id` whose value is a slug.
 - `RHT-185` The serialized JSON object in a template-region start marker MUST NOT contain the two-character sequence `--`.
 - `RHT-186` A template-region descriptor MUST inherit the core specification version of its enclosing managed-note or referenced-template contract.
@@ -163,7 +163,7 @@ Rules:
 - `RHT-217` A validator MUST report each classification named by `RHT-216` as one `template_drift` result.
 - `RHT-218` A `template_drift` result MUST identify the region with `template_region` and the classification with `drift_kind`.
 - `RHT-219` A validator MUST NOT report `current`, `retired`, or `detached` as template drift.
-- `RHT-220` A validator MUST report a structural `invalid_template_region` failure instead of a drift classification for the same invalid region state.
+- `RHT-220` A validator MUST report a structural `invalid_template_region` failure instead of a drift classification for the same invalid region state; a failure that has no region identifier, such as a malformed start marker, leaves every region of its file without a receipt check and a classification.
 - `RHT-221` When `N` equals `T` but `B` differs, a tool MAY update only the baseline receipt to `T`.
 - `RHT-222` When a tracked identifier is `retired`, a tool MAY remove its baseline receipt.
 - `RHT-223` When a detached identifier no longer exists in the canonical template, a tool MAY remove its detached receipt.

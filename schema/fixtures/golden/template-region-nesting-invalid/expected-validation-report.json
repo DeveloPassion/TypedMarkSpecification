@@ -28,9 +28,9 @@
     {
       "code": "invalid_template_region",
       "severity": "error",
-      "path": "Guides/Prefix before start marker.md",
-      "rule_id": "RHT-181",
-      "message": "The start-marker line has other content; it still pairs with the closing marker"
+      "path": "Guides/Text before start marker.md",
+      "rule_id": "RHT-188",
+      "message": "The line with the start is no marker, so the closing marker has none"
     }
   ]
 }
