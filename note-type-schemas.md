@@ -243,7 +243,7 @@ Rules:
 - `NTS-185` `:folder` MUST appear only in `folder_pattern`; its value may contain `/`, and an empty segment it leaves is dropped.
 - `NTS-186` A link placeholder whose value does not resolve to a managed note makes the path unresolvable.
 - `NTS-120` `Q` is the quarter number `1` through `4`, `WW` is the zero-padded ISO 8601 week number `01` through `53`, and `GGGG` is the four-digit ISO 8601 week-numbering year; week-based patterns SHOULD pair `WW` with `GGGG` rather than `YYYY`.
-- `NTS-128` Datetime components MUST be taken from the effective instant in the collection timezone; date components use the calendar date as written.
+- `NTS-128` Datetime components MUST be taken from the effective instant in the collection timezone; date components use the calendar date as written. A value without such components, because it is not valid for its type, makes the path unresolvable.
 - `NTS-129` Substitution MUST use effective scalar field values.
 - `NTS-130` Every referenced value MUST be concrete and non-null when the path is evaluated.
 - `NTS-132` List, tags, object, and `any` fields MUST NOT be used in storage placeholders.

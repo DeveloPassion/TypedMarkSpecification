@@ -1,0 +1,31 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expressions": "0.1.0",
+    "typedmark:expansion": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/broken.md",
+      "rule_id": "FDR-195",
+      "message": "The minimum is greater than the maximum."
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Pages/Linked note with an invalid schema.md",
+      "rule_id": "RHT-163",
+      "message": "The schema of Broken/Item.md is invalid, so the result is open.",
+      "expansion": "source"
+    }
+  ]
+}

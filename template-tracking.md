@@ -69,14 +69,14 @@ Rules:
 - `RHT-180` A template region MUST consist of one start marker, one static Markdown region, and one closing marker in that order.
 - `RHT-181` A template-region start-marker line MUST contain zero to three leading ASCII spaces, `<!-- typedmark:template-region `, one JSON object on that same line, ` -->`, and no other content.
 - `RHT-182` A template-region closing-marker line MUST contain zero to three leading ASCII spaces, `<!-- /typedmark:template-region -->`, and no other content.
-- `RHT-183` Marker-shaped text inside CommonMark fenced or indented code MUST NOT be parsed as a template-region marker.
+- `RHT-183` A line that contains `<!-- typedmark:template-region` or `<!-- /typedmark:template-region` MUST be parsed as a start or closing marker, also when it breaks `RHT-181` or `RHT-182`, except inside CommonMark fenced or indented code, where it MUST NOT be.
 - `RHT-184` A template-region descriptor MUST contain exactly one `id` whose value is a slug.
 - `RHT-185` The serialized JSON object in a template-region start marker MUST NOT contain the two-character sequence `--`.
 - `RHT-186` A template-region descriptor MUST inherit the core specification version of its enclosing managed-note or referenced-template contract.
 - `RHT-187` Every parsed template-region start marker MUST pair with exactly one subsequent unmatched template-region closing marker.
 - `RHT-188` Every parsed template-region closing marker MUST pair with exactly one preceding unmatched template-region start marker.
 - `RHT-189` Template-region descriptor `id` values MUST be unique within their Markdown file.
-- `RHT-190` Template regions MUST NOT be nested.
+- `RHT-190` Template regions MUST NOT be nested; each nested start marker is one violation, reported for the nested region's identifier, and no region of the nest has a drift classification.
 - `RHT-191` A content expansion MUST NOT appear inside a template region.
 - `RHT-192` A template region MUST NOT appear inside a content expansion.
 - `RHT-193` A template region's content MUST be extracted under the materialized-region source-text rule in `RHT-104`.

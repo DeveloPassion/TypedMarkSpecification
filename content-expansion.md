@@ -45,11 +45,11 @@ Rules:
 - `RHT-94` A content expansion MUST consist of one start marker, one materialized region, and one closing marker in that order.
 - `RHT-95` A start-marker line MUST contain zero to three leading ASCII spaces, `<!-- typedmark:expansion `, one JSON object on that same line, ` -->`, and no other content.
 - `RHT-96` A closing-marker line MUST contain zero to three leading ASCII spaces, `<!-- /typedmark:expansion -->`, and no other content.
-- `RHT-97` Marker-shaped text inside CommonMark fenced or indented code MUST NOT be parsed as a content-expansion marker.
+- `RHT-97` A line that contains `<!-- typedmark:expansion` or `<!-- /typedmark:expansion` MUST be parsed as a start or closing marker, also when it breaks `RHT-95` or `RHT-96`, except inside CommonMark fenced or indented code, where it MUST NOT be.
 - `RHT-98` An expansion descriptor MUST contain exactly `id`, `mode`, `state`, `source`, and `render` with the shapes defined on this page.
 - `RHT-175` The serialized JSON object in a start marker MUST NOT contain the two-character sequence `--`.
 - `RHT-99` An expansion descriptor MUST inherit the concrete schema's core version for a managed note or referenced template, or the collection root's version for an untyped note.
-- `RHT-100` Content expansions MUST NOT be nested.
+- `RHT-100` Content expansions MUST NOT be nested; each nested start marker is one violation.
 - `RHT-101` Every parsed start marker MUST have exactly one closing marker.
 - `RHT-102` Every parsed closing marker MUST have exactly one preceding unmatched start marker.
 - `RHT-103` Descriptor `id` values MUST be unique within their Markdown file.
@@ -293,7 +293,7 @@ Rules:
 - `RHT-160` The materialized regions of `auto` and `manual` expansions MUST be treated as read-only derived content until ejected.
 - `RHT-161` A tool MAY explicitly eject an expansion in any mode.
 - `RHT-162` A persisted collection note MUST NOT contain a pending expansion.
-- `RHT-163` An applicable source-resolution, source-conversion, or render-expression failure is an `invalid_expansion` failure.
+- `RHT-163` An applicable source-resolution, source-conversion, or render-expression failure is an `invalid_expansion` failure. A relationship source fails to resolve when an invalid schema leaves open whether a linked note belongs to its result.
 - `RHT-164` Unequal current and stored output for a materialized `auto` or `manual` expansion is an `expansion_drift` failure.
 - `RHT-165` Expansion-output equality MUST compare the rendered result and materialized-region source text exactly after normalizing line endings in both to line feed.
 - `RHT-176` Content-expansion descriptor and region changes outside template regions MUST NOT affect template-drift state.

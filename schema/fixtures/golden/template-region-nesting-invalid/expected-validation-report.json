@@ -1,0 +1,36 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:template-tracking": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Double hyphen.md",
+      "rule_id": "RHT-185",
+      "message": "The descriptor contains two hyphens in a row"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Nested.md",
+      "rule_id": "RHT-190",
+      "message": "The region aside is inside the region guidance",
+      "template_region": "aside"
+    },
+    {
+      "code": "invalid_template_region",
+      "severity": "error",
+      "path": "Guides/Prefix before start marker.md",
+      "rule_id": "RHT-181",
+      "message": "The start-marker line has other content; it still pairs with the closing marker"
+    }
+  ]
+}

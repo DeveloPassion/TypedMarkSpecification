@@ -1,0 +1,74 @@
+{
+  "specification_version": "0.1.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:reuse": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/loop-concrete.md",
+      "rule_id": "NTS-37",
+      "message": "The type extends itself.",
+      "note_type": "loop-concrete"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/mixed-a.md",
+      "rule_id": "NTS-37",
+      "message": "The type extends itself through mixed-b.",
+      "note_type": "mixed-a"
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/mixed-b.md",
+      "rule_id": "NTS-37",
+      "message": "The type extends itself through mixed-a.",
+      "note_type": "mixed-b"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Samples/Empty link.md",
+      "rule_id": "NL-7",
+      "message": "The value is not a note link.",
+      "note_type": "sample",
+      "field": "target"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Empty tag.md",
+      "rule_id": "FDR-22",
+      "message": "A tag entry is empty.",
+      "note_type": "sample",
+      "field": "labels"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Hash tag.md",
+      "rule_id": "FDR-24",
+      "message": "A tag entry starts with a hash sign.",
+      "note_type": "sample",
+      "field": "labels"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
+      "path": "Samples/Only a hash.md",
+      "rule_id": "FDR-24",
+      "message": "A tag entry starts with a hash sign.",
+      "note_type": "sample",
+      "field": "labels"
+    }
+  ]
+}

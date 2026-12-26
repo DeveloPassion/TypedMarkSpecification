@@ -343,7 +343,7 @@ Rules:
 Rules:
 
 - `FDR-197` `allowed_values` MUST be a non-empty list of unique scalar values.
-- `FDR-198` For scalar field types, `allowed_values` entries MUST be compatible with the declared property `type`.
+- `FDR-198` For scalar field types, `allowed_values` entries MUST be compatible with the declared property `type`, and every stored value MUST be one of them.
 - `FDR-199` For `type: list`, `allowed_values` is valid only when `items.type` is one of `text`, `integer`, `number`, `checkbox`, `date`, `time`, `datetime`, or `link`, and each `allowed_values` entry MUST be compatible with that item type.
 - `FDR-200` For `type: list`, every stored item value MUST be one of the declared `allowed_values`.
 - `FDR-201` `allowed_values` MUST NOT be used with `type: tags`, `type: object`, or `type: any`.

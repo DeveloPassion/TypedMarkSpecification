@@ -152,3 +152,20 @@ different result.
 | Vendor metadata of a replaced artifact | Clarification | Replacement removes it and the tool reports it; different values between any two sources are a conflict (`SCE-164`, `SCE-165`, `SCE-173`, `EXT-27`). |
 | Added property-set exclusions | Clarification | They follow the declared ones in a fixed order (`SCE-174`). |
 | `scaffold` in an update | Clarification | An update does not touch notes or folders because of it, unless the user asks (`SCE-166`, `SCE-167`). |
+
+## Edition 0.1.2
+
+This edition settles which finding a validation report holds where the text left a
+choice. It changes no artifact shape and no extension version, and artifacts can keep
+`specification_version: 0.1.0`. Only the results of a report can differ.
+
+| Topic | Class | 0.1.2 text |
+| --- | --- | --- |
+| One defect that breaks several rules | Clarification | A table names the rule that the one result cites (`CR-115`). |
+| Stored scalar outside `allowed_values` | Clarification | `FDR-198` covers the stored value, as `FDR-200` does for a list. |
+| Invalid date in a storage placeholder | Clarification | The path is unresolvable (`NTS-128`), beside the finding for the value. |
+| Collection without a concrete schema | Clarification | `FND-76` applies when no extension is required, as `CR-19` implies. |
+| Mapped source field | Clarification | An undeclared field fails (`CM-481`); a declared field that the note omits is absent (`CM-487`). |
+| Malformed marker lines | Clarification | They are parsed, so they take part in pairing and nesting (`RHT-97`, `RHT-183`). |
+| Nested regions | Clarification | One violation for each nested start marker (`RHT-100`, `RHT-190`). |
+| Relationship source and an invalid schema | Clarification | The source fails when the schema leaves its result open (`RHT-163`). |

@@ -159,6 +159,12 @@ Ignore only human-readable `message` values and optional `fix` advice (`CR-114`)
 still needs to satisfy the report's shape requirements. Do not ignore unexpected
 findings, unknown context, duplicate findings, or an incomplete evaluation.
 
+Context that `CR-37` makes optional can differ between two conforming tools. The
+expected reports hold the context that the reference tooling gives, and its runner
+compares it exactly. A runner for another tool can accept a result that omits such a
+key. A different value is still a failure, and so is the absence of a key that a rule
+requires (`CR-86`, `CR-105`, `CR-109`).
+
 Object member order is not semantic; extension versions are compared as exact
 strings. Results follow the canonical order defined by `CR-39`, without
 locale-dependent sorting or a message-text tie-breaker. For equal canonical

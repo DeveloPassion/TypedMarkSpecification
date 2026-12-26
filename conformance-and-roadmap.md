@@ -205,6 +205,25 @@ Rules:
 - `CR-113` Validation MUST NOT apply a `fix`; applying one is an ordinary write under the applicable writer rules.
 - `CR-114` Conformance comparison of validation reports MUST ignore `fix`.
 
+One defect can break several rules: an empty tag is not a non-empty string
+(`FDR-22`), and it does not match the tag pattern either (`FDR-23`). Its report
+has one result, for `FDR-22`.
+
+| Defect | Cited rule | Rules not cited |
+| --- | --- | --- |
+| Empty `tags` entry | `FDR-22` | `FDR-23` |
+| `tags` entry with a leading `#` | `FDR-24` | `FDR-23` |
+| Stored note-link value that is empty, not a note link, or an embed | `NL-7` | `FDR-142` |
+| Note type whose `extends` chain returns to it | `NTS-37` | `NTS-36` |
+| Board value that is not valid for its column | `CM-437` | `CM-449` |
+| Saved view over a dataset that cannot be evaluated | `CM-421` | `CM-449` |
+| `--` in the JSON object of an expansion marker | `RHT-175` | descriptor rules |
+| `--` in the JSON object of a template-region marker | `RHT-185` | descriptor rules |
+
+Rules:
+
+- `CR-115` A defect in the table above MUST give exactly one result, which cites the rule in the column "Cited rule".
+
 ### Automation Run Reports
 
 The authoritative contract is now in [Automation Run Reports](automation-reports.md).

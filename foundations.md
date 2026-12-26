@@ -141,7 +141,7 @@ Rules:
 
 - `FND-74` The Core Profile is the minimal authoring profile for a conforming instantiated collection.
 - `FND-75` A Core Profile collection MUST declare `typedmark.md`.
-- `FND-76` A Core Profile collection MUST declare at least one concrete note-type schema.
+- `FND-76` A Core Profile collection, which requires no extension, MUST declare at least one concrete note-type schema.
 - `FND-77` A collection MUST satisfy the explicit-reference and derived-template obligations in [Templates](relationships-headings-and-templates.md#templates).
 - `FND-95` Core conformance MUST be evaluated against the positive Core concern set above.
 - `FND-79` Authoring shorthand is a governed artifact shape that omits a value only when the authoritative rule for that key defines one deterministic effective default.
