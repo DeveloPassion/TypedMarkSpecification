@@ -80,7 +80,7 @@ headings, so it is a system of its own.
 Rules:
 
 - `TRN-10` The translatable texts are each `label`, `description`, `when_to_use`, and `when_not_to_use`, and each effective `unmapped_label` and `empty_label`, that this specification defines as text for people in `typedmark.md`, note-type schemas, property sets, datasets, saved views, and automation rules.
-- `TRN-21` When the `label` of a collection, a note type, a field, a property set, a dataset, a saved view, or a presented column is omitted, the exact identifier or column alias is the translatable text, before a tool changes its form for display.
+- `TRN-21` When the `label` of a collection, a note type, a field, a property set, a dataset, a saved view, a presented column, or a date of a calendar or a timeline is omitted, the exact identifier or column alias is the translatable text, before a tool changes its form for display.
 - `TRN-22` A stored value, a value under `scaffold`, and vendor metadata MUST NOT be translatable texts.
 - `TRN-11` An entry matches a translatable text when both are the same sequence of Unicode code points after white space at the start and at the end of each is removed; in this contract, white space is every character with the Unicode property `White_Space`.
 - `TRN-12` An entry that matches no translatable text MUST NOT be a validation failure.
@@ -107,7 +107,7 @@ Rules:
 - `TRN-14` For a requested language, a tool MUST try the requested tag first and then each shorter tag that the lookup of RFC 4647 section 3.4 gives, and it MUST compare tags without regard to case.
 - `TRN-15` For each tag, a tool MUST use the matching entry of the first artifact with that `locale`, in ascending Unicode code point order of `translation`, and MUST go to the next tag only when no artifact with that `locale` has a matching entry.
 - `TRN-16` When no tag gives an entry, or when no language is requested, a tool MUST show the text of the author.
-- `TRN-17` A tool MUST NOT use an artifact with a failure under `TRN-9`, whatever severity is configured for it, or any translation artifact of a collection that does not declare the extension.
+- `TRN-17` A tool MUST NOT use an artifact with a failure under `TRN-9`, whatever severity is configured for it, an artifact of a compatibility line that the tool does not implement, or any translation artifact of a collection that does not declare the extension.
 
 ## Composition and Releases
 
