@@ -38,7 +38,7 @@ This query selects active projects in one area and names each projected column e
 <!-- typedmark-example: artifact=query -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "note_types": ["project"],
   "where": {
     "kind": "relationship",
@@ -103,7 +103,7 @@ For example, this predicate selects notes under `Projects/` that carry either of
 <!-- typedmark-example: artifact=query -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "where": {
     "kind": "all",
     "predicates": [
@@ -165,7 +165,7 @@ A relationship predicate counts unique resolved notes, optionally narrowing them
 <!-- typedmark-example: artifact=query -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "where": {
     "kind": "relationship",
     "relationship": "related_to",
@@ -200,7 +200,7 @@ project, each showing only that project's tasks:
 <!-- typedmark-example: artifact=query -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "note_types": ["task"],
   "where": {
     "kind": "relationship",
@@ -231,7 +231,7 @@ This descriptor orders rows by status and due date, keeps null due dates last, l
 <!-- typedmark-example: artifact=query -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "note_types": ["project"],
   "select": [
     {"kind": "field", "field": "status", "as": "status"},

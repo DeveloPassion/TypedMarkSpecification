@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: stamp-text
 description: Demonstrate a trigger date written to a text field.
 trigger:

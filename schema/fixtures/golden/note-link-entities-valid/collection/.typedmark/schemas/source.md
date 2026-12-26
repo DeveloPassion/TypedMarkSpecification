@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A source with exactly one parent and body target.
 storage: {folder_pattern: Notes, note_name_pattern: '{title}'}
 frontmatter:

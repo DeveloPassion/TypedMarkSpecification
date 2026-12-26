@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: project
 description: Project declaring states on an unconstrained field.
 storage:

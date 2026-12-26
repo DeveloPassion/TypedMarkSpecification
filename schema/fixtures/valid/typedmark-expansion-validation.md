@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: expansion-validation
 description: Collection with explicit content-expansion validation severities.
 validation_defaults:

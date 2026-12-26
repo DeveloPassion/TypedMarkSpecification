@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A project, filed under Archives by the year it was archived.
 storage:
   folder_pattern: Projects

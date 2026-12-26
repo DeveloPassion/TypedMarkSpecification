@@ -1,5 +1,5 @@
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "mode": "instantiated_collection",
   "evaluation": "complete",
   "required_extensions": {"typedmark:queries": "0.1.0", "typedmark:views": "0.1.0"},

@@ -27,10 +27,15 @@ See also:
 
 When a collection is updated to newer versions of its source systems, the migration plan defined in [Systems, Composition, and Evolution](systems-composition-evolution.md) is applied to affected governed references and collection content. Each system change operation recorded in `history.md` has a defined effect here. The migration plan determines the order in which these operations are applied; this page defines what each one does to a note or governed reference.
 
+For example, `task` and `meeting` extend the abstract type `dated`, which declares
+`due`, and `meeting` declares its own `due`. An operation that renames `due` of
+`dated` to `deadline` renames the stored key in every task, and changes no meeting.
+
 Rules:
 
-- `ME-1` A migration operation that names `note_type` applies only to managed notes whose resolved note type is that note type.
+- `ME-1` A migration operation that names a concrete `note_type` applies only to managed notes whose resolved note type is that note type.
 - `ME-2` A field operation that names `property_set` applies to every managed note whose path-dependent effective schema composes that property set.
+- `ME-50` An operation that names an abstract `note_type` and a field or a schema block applies to every managed note whose effective schema takes that field or block from that note type through `extends`; the schemas before the operation decide this, except for `add_field`, where the schemas after it do.
 - `ME-3` `add_field` MUST add the new field to every affected managed note, materialized to a freshly generated value when the field declares a generation strategy, and otherwise to its `default_value` or to `null` under the Canonical Field Materialization rules defined in [Managed Notes and Properties](managed-notes-and-properties.md).
 - `ME-4` `remove_field` MUST remove the named field from every affected managed note.
 - `ME-5` `rename_field` MUST move the stored value from the old field name to the new field name in every affected managed note, preserving the value unchanged.

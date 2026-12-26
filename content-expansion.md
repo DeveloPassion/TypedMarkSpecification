@@ -122,7 +122,7 @@ This query source renders the projected title column from every active project i
   "source": {
     "kind": "query",
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "project"
       ],

@@ -1,7 +1,7 @@
 ---
 %YAML 1.1
 --- # YAML document marker, not the frontmatter closer.
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: on
 description: yes
 x_selection: &selection !!set {yes: null}

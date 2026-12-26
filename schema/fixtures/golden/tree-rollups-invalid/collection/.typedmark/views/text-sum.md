@@ -1,9 +1,9 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: text-sum
 description: A sum over the path column.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   select:
     - {kind: path, as: path}

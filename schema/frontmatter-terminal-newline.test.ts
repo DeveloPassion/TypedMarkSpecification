@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { buildValidators, validateExamples } from "./validate-fixtures";
 
 const validators = buildValidators();
-const header = "specification_version: 0.1.0\nname: terminal-newline\ndescription: Parsing.\n";
+const header = "specification_version: 0.2.0\nname: terminal-newline\ndescription: Parsing.\n";
 
 function check(source: string, language = "markdown") {
   let data: Record<string, unknown> | undefined;

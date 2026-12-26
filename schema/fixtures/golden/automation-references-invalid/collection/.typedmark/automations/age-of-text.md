@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: age-of-text
 description: The due field is a date on tasks but text on memos.
 trigger:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: scope-abstract-type
 description: A scope naming an abstract type.
 trigger:

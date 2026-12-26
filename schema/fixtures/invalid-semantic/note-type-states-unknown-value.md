@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: note-type-states-unknown-value
 description: Project whose state annotation names a value that is not allowed.
 storage:

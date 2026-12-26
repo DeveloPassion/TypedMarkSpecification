@@ -1,9 +1,9 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: list-board-column
 description: A row holds a list in the board column.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   select:
     - {kind: path, as: path}

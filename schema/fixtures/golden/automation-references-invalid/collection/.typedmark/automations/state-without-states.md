@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: state-without-states
 description: The status field of memos declares no states.
 trigger:

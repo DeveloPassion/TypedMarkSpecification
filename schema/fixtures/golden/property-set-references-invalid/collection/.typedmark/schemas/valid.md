@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Excludes one default, applies it again as opt-in, and removes a default field.
 storage: {folder_pattern: ""}
 exclude_property_sets: [shared]

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Escapes, transforms and date parts that are valid.
 storage: {folder_pattern: ""}
 frontmatter:

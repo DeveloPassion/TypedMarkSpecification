@@ -18,11 +18,23 @@ See also:
 
 TypedMark is an open specification for typed Markdown note systems.
 
-**Current edition: 0.1.2.**
-It clarifies `0.1.0`, as [`0.1.1`](schema/docs/migration-0.1.md#edition-011) did, and adds no construct: see
-[its clarifications](schema/docs/migration-0.1.md#edition-012). Artifacts can keep
-`specification_version: 0.1.0`; a tool that implements `0.1.2` applies both to them.
-See the [0.1.0 migration checklist](schema/docs/migration-0.1.md) for intentional compatibility changes.
+**Current edition: 0.2.0.**
+It starts the `0.2` compatibility line. No artifact changes its shape: a collection
+of `0.1` moves by declaring `specification_version: 0.2.0`, as the
+[0.2.0 migration checklist](schema/docs/migration-0.2.md) describes. The last edition
+of the `0.1` line stays readable at its
+[0.1.2 tag](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.1.2).
+
+### Changes in 0.2.0
+
+- A board places a note by its effective value, so a note with a default status
+  stands in the column of that status.
+- A cycle of `belongs_to` or `contains` links, and two files with one logical path,
+  are errors.
+- An edit keeps both sides of an inverse field in step (optional writer contract).
+- Composition keeps the license files of each source, and leaves out a template whose
+  schema lost.
+- An operation on an abstract note type reaches the notes that inherit the field.
 
 ### Changes in 0.1.0
 

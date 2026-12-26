@@ -1,9 +1,9 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: foreign-board-value
 description: The board declares a status that tasks do not allow.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   select:
     - {kind: path, as: path}

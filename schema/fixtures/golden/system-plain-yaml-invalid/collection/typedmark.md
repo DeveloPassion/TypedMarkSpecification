@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: system-plain-yaml
 description: A system configuration must be plain YAML data.
 version: 1.0.0

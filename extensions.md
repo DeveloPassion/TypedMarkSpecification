@@ -39,7 +39,7 @@ there is no implicit selection of a latest version.
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: review-notes
 description: A collection using an illustrative review extension.
 extensions:
@@ -68,7 +68,9 @@ version negotiation.
 ### Standard Contracts
 
 The following standard contracts use version `0.1.0` and support the Core `0.1`
-compatibility line. Shared field-conversion rules are incorporated by their
+and `0.2` compatibility lines. Where a rule of a contract differs between the two
+lines, the version of the artifact that uses it decides (`FND-6`, `FND-96`), so
+systems of both lines can be combined. Shared field-conversion rules are incorporated by their
 consumers rather than creating a query dependency for systems.
 
 | Identifier | Declared when used | Unconditional dependencies | Authoritative pages |
@@ -169,7 +171,7 @@ field named `x_notes`, for example, is still governed by its effective schema.
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: personal-notes
 description: Notes with an application preference that has no structural effect.
 x_editor:

@@ -8,7 +8,7 @@ const validators = buildValidators();
 const lineTerminators = ["\n", "\r", "\r\n", "\u2028", "\u2029"];
 const whitespaceVersions = [...lineTerminators, " ", "\t", "\v", "\f", "\u00a0"].flatMap((ending) => [`1.2.0${ending}`, `1.2.0-rc.1+build.7${ending}`]);
 const collection = {
-  specification_version: "0.1.0",
+  specification_version: "0.2.0",
   name: "example",
   description: "An extension-aware collection.",
 };
@@ -192,7 +192,7 @@ const result = {
   message: "A required dependency is omitted.",
 };
 const report = {
-  specification_version: "0.1.0",
+  specification_version: "0.2.0",
   mode: "instantiated_collection",
   evaluation: "complete",
   required_extensions: {},

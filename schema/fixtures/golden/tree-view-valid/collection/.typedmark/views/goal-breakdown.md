@@ -1,9 +1,9 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: goal-breakdown
 description: Goals, their projects, and the projects' tasks, each type through its own parent field.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [goal, project, task]
   select:
     - {kind: path, as: path}

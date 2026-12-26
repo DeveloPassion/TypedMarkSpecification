@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: sell-one-copy
 description: Stop offering an item for sale when one of several copies sells.
 trigger:

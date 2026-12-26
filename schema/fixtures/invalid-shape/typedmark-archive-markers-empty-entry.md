@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: empty-archive-marker
 description: Collection with an archive marker that has no condition.
 extensions:

@@ -106,12 +106,14 @@ lines, while `1.2.x` and `1.3.x` belong to the same line.
   requirements.
 
 For example, `0.1.0` support does not imply `0.0.1` or `0.2.0` support.
-`0.1.1` remains in the same compatibility line.
+`0.1.1` remains in the same compatibility line. A collection can hold a view of
+`0.1.0` beside a view of `0.2.0`, and each keeps the results of its own line.
 
 Rules:
 
 - `FND-5` `specification_version` MUST be a Semantic Versioning x.y.z string.
 - `FND-6` Every governed artifact other than a template declares its own `specification_version` in its frontmatter, and each artifact is evaluated under the rules of the version it declares.
+- `FND-96` A rule about a managed note MUST be evaluated under the version that the note's concrete note-type schema declares, and a rule about the collection as a whole under the version that `typedmark.md` declares.
 - `FND-89` A template MUST be evaluated under the specification version declared by the concrete note-type schema that references it.
 - `FND-7` Governed artifacts in one collection MAY declare different `specification_version` values, because composition MAY combine artifacts authored against different specification versions; each artifact is evaluated under its own declared version.
 - `FND-8` A tool MUST advertise each specification compatibility line it implements together with the highest specification version it implements within that line.
@@ -258,7 +260,7 @@ A complete minimal `typedmark.md`, showing the governed frontmatter together wit
 <!-- typedmark-example: artifact=typedmark -->
 ```markdown
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: example-knowledge-base
 description: Personal knowledge base.
 metadata_directory: .typedmark

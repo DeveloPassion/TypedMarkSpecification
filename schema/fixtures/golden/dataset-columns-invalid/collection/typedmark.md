@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: dataset-columns-invalid
 description: Datasets whose columns or row identity cannot hold for every row.
 extensions:

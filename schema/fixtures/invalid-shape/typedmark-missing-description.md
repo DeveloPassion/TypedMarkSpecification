@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: example-knowledge-base
 metadata_directory: .typedmark
 exclude_paths:

@@ -1,9 +1,9 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: repeated-board-value
 description: The numbers 1 and 1.0 are equal.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   select:
     - {kind: path, as: path}

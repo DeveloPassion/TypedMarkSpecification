@@ -14,7 +14,7 @@
       "ITM-17"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "daily-note"
       ],
@@ -125,7 +125,7 @@
       "CM-331"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "rows": "items",
       "where": {
         "kind": "any",
@@ -229,7 +229,7 @@
       "CM-397"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "rows": "items",
       "select": [
         {
@@ -334,7 +334,7 @@
       "ITM-19"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "rows": "items",
       "where": {
         "kind": "item",
@@ -382,7 +382,7 @@
       "ITM-14"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "where": {
         "kind": "item",
         "property": "checked",
@@ -405,7 +405,7 @@
       "ITM-16"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "rows": "items",
       "where": {
         "kind": "item",
@@ -429,7 +429,7 @@
       "ITM-16"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "rows": "items",
       "where": {
         "kind": "item",

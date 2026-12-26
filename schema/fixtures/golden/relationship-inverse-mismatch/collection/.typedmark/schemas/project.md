@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Project listing its tasks.
 storage: {folder_pattern: projects, note_name_pattern: "{title}"}
 relationships:

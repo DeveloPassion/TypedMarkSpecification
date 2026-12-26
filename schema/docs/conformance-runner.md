@@ -27,7 +27,7 @@ not prescribe a command name, transport, or host application.
 | Operational failure | An adapter error, timeout, crash, or absence of a well-formed report is a failed run, not a fabricated validation result or a passing empty report. |
 
 For example, a harness can select the `instantiated_collection` vector from the
-`0.1.0` suite, copy its collection to a temporary directory, and request complete
+`0.2.0` suite, copy its collection to a temporary directory, and request complete
 evaluation. It passes the directory and evaluation context to the adapter,
 **not** the expected findings, `valid` value, or expected evaluated set.
 
@@ -196,7 +196,9 @@ Read-only validation does not supply missing clock- or randomness-generated
 values. A future writer vector needs explicit controlled time/randomness and
 expected before/after files under its writer contract; it is not a validation
 vector. Cases depending on filesystem metadata likewise need that metadata
-controlled by the harness rather than inherited accidentally from checkout.
+controlled by the harness rather than inherited accidentally from checkout. `CM-622`
+has no vector for that reason: two names that differ only in their Unicode form do
+not survive a checkout on every file system.
 
 ## Completion evidence
 

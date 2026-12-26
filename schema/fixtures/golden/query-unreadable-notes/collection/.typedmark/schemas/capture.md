@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: capture
 description: A quick capture, typed by the Inbox folder.
 storage:

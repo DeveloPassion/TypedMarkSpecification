@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: period-links-valid
 description: Periodic notes linking to the notes of their enclosing periods.
 extensions:

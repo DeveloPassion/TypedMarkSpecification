@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Every placeholder form in a permitted position.
 storage: {folder_pattern: "{parent:folder}/{day:YYYY}", note_name_pattern: "{parent:name} {seen_at:YYYY-MM-DD} {title}"}
 frontmatter:

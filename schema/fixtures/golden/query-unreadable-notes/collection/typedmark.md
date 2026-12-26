@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: query-unreadable-notes
 description: Tasks typed by tag, plus notes whose frontmatter cannot be parsed.
 note_type_mappings:

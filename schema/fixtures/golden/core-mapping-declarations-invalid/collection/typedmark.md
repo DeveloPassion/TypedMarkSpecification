@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: core-mapping-declarations-invalid
 description: Mapping declarations are checked even with no notes.
 note_type_mappings:

@@ -39,6 +39,7 @@ Rules:
 - `RHT-10` Inverse views MAY be derived by tooling and MUST NOT require duplicate schema declarations.
 - `RHT-293` `contains` and `depends_on` instances are the unique resolved targets of frontmatter fields declaring that kind.
 - `RHT-294` Resolved `depends_on` instances MUST NOT form a cycle; each note on a cycle is reported as `invalid_relationship_instance`.
+- `RHT-304` Resolved `belongs_to` instances and resolved `contains` instances, the latter read from the target to the source, MUST NOT form a cycle together; each note on such a cycle has exactly one `invalid_relationship_instance` result for this rule, with the relationship `belongs_to`.
 - `RHT-296` A relationship-bearing field MAY declare `inverse`, naming the field that stores the same relationship from the target's side.
 - `RHT-297` Every concrete note type a field with `inverse` admits MUST declare the named field as relationship-bearing, with an `inverse` naming the original field.
 - `RHT-298` Inverse fields MUST pair `belongs_to` with `contains`, `related_to` with `related_to`, or `related_to` with `depends_on`.
@@ -77,6 +78,9 @@ Rules:
 - `RHT-40` A Markdown link in body content with a destination that is not a supported internal note-link form does not participate in typed relationship conformance.
 - `RHT-41` Temporary draft states during authoring or UI workflows are outside persisted conformance.
 - `RHT-42` Applications MAY allow transient draft states during authoring, but a persisted note or instantiated collection claimed as conforming MUST satisfy the cardinality rules derived from its note type.
+
+A note cannot be a part of itself. If `Design` belongs to `Launch`, and `Launch`
+belongs to `Design`, both notes are on a cycle (`RHT-304`).
 
 Because each kind and target type has one field, a writer linking a task to a
 project always knows which field to write. Declaring

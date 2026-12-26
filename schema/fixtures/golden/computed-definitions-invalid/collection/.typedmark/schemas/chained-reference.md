@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A reference to another computed field.
 storage: {folder_pattern: ""}
 frontmatter:

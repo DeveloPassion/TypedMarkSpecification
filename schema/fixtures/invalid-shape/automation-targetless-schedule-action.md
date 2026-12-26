@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: invalid-targetless-schedule
 description: A targetless schedule cannot update a field.
 trigger:

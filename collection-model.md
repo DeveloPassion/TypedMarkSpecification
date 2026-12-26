@@ -75,7 +75,7 @@ Rules:
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: example-knowledge-base
 label: Example Knowledge Base
 description: Personal knowledge base.
@@ -139,7 +139,7 @@ Rules:
 - `CM-46` Severity keys are the diagnostic categories defined by the applicable Core and optional contracts; an undeclared key is evaluated under `unknown_field`.
 - `CM-47` A note or artifact with any `error` violation is non-conforming.
 - `CM-48` A note or artifact with only `warn` or `info` issues remains structurally usable.
-- `CM-50` `path` applies when a managed note path violates the storage rules defined in [Note Type Schemas](note-type-schemas.md).
+- `CM-50` `path` applies when a managed note path violates the storage rules defined in [Note Type Schemas](note-type-schemas.md), or when several files have one logical path (`CM-622`).
 - `CM-51` `missing_required_field` applies to an explicit null violating a non-null requirement, or an unsatisfied conditional requirement.
 - `CM-52` `missing_declared_field` applies to an absent declared field with no conforming effective value for its non-null requirement.
 - `CM-53` `unknown_field` applies to undeclared structural keys in governed artifacts and undeclared managed-note fields, excluding the inert metadata permitted by [Extensions and Capabilities](extensions.md#inert-vendor-metadata).
@@ -178,6 +178,7 @@ Rules:
 - `CM-548` Collection notes are files with the exact lowercase `.md` extension outside the metadata subtree, configuration file, excluded paths, and nested roots.
 - `CM-549` Hidden entries MUST follow the same discovery rules as other entries rather than being implicitly excluded.
 - `CM-550` Logical paths MUST be compared after NFC normalization with case preserved, independently of host filesystem lookup behavior.
+- `CM-622` Two files of a collection, outside excluded paths and nested collection roots, MUST NOT have the same logical path; each such path has exactly one `path` result for this rule, whatever the number of its files.
 
 ### Path Matching
 

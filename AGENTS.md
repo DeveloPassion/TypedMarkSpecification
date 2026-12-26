@@ -63,7 +63,7 @@ The prose specification is the single source of truth. The JSON Schemas under
 
 ## Hard rule: every compatibility change has a ledger entry
 
-`schema/docs/migration-0.1.md` is the compatibility ledger for the current
+`schema/docs/migration-0.2.md` is the compatibility ledger for the current
 compatibility line (`FND-14`). Any change to a governed artifact's shape or
 meaning MUST add or update its row there, classified as breaking (automatic,
 manual, regenerate, tools), relaxing, clarification, or additive, in the same

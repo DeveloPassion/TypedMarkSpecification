@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A task under one or more parents, with an estimate, progress and a status.
 storage: {folder_pattern: Tasks}
 frontmatter:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: decision
 description: Decision record whose heading entry has an unknown key.
 storage:

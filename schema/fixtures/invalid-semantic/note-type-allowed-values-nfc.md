@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: String normalization remains semantic.
 abstract: true
 frontmatter:

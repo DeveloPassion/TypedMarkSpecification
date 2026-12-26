@@ -47,7 +47,7 @@ Rules:
 <!-- typedmark-example: artifact=note-type -->
 ```yaml
 # <metadata_directory>/schemas/person.md
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: person
 abstract: true
 label: Person
@@ -82,7 +82,7 @@ guidance:
 <!-- typedmark-example: artifact=note-type -->
 ```yaml
 # <metadata_directory>/schemas/customer.md
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: customer
 abstract: false
 extends: person

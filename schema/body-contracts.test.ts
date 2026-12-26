@@ -16,8 +16,8 @@ test("body descriptors inherit versions instead of storing them", () => {
 });
 
 test("legacy descriptor version fields are rejected", () => {
-  expect(validators["template-region"]!({ id: "intro", specification_version: "0.1.0" })).toBe(false);
-  expect(validators.expansion!({ ...expansion, specification_version: "0.1.0" })).toBe(false);
+  expect(validators["template-region"]!({ id: "intro", specification_version: "0.2.0" })).toBe(false);
+  expect(validators.expansion!({ ...expansion, specification_version: "0.2.0" })).toBe(false);
 });
 
 test("retained once-and-eject descriptors remain pending", () => {

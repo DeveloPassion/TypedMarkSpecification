@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: object-child-names-invalid
 description: Object children in lower camel case, as some editors write time entries.
 note_type_mappings:

@@ -7,7 +7,7 @@
       "FND-12"
     ],
     "query": {
-      "specification_version": "0.2.0",
+      "specification_version": "0.3.0",
       "note_types": [
         "task"
       ],
@@ -27,7 +27,7 @@
       "CM-311"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task",
         "meeting"
@@ -49,7 +49,7 @@
       "CM-351"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -76,7 +76,7 @@
       "CM-327"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -109,7 +109,7 @@
       "CM-328"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -135,7 +135,7 @@
       "CM-339"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -162,7 +162,7 @@
       "CM-325"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -188,7 +188,7 @@
       "QRY-2"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -209,7 +209,7 @@
       "CM-357"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -244,7 +244,7 @@
       "CM-356"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -272,7 +272,7 @@
       "CM-361"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -297,7 +297,7 @@
       "CM-484"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -337,7 +337,7 @@
       "CM-484"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -369,7 +369,7 @@
       "CM-483"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -402,7 +402,7 @@
       "CM-480"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -439,7 +439,7 @@
       "CM-481"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "bug"
       ],
@@ -471,7 +471,7 @@
       "CM-489"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -503,7 +503,7 @@
       "CM-368"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -532,7 +532,7 @@
       "CM-374"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -562,7 +562,7 @@
       "CM-380"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -585,7 +585,7 @@
       "CM-402"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],

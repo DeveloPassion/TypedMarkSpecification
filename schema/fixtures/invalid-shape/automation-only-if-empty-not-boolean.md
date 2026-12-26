@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: stamp-completion
 description: Demonstrate a non-boolean only_if_empty flag.
 trigger:

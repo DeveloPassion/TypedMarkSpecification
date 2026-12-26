@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: extension-example
 description: An exact prerelease/build version has trailing whitespace.
 extensions:

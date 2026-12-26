@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Prototype-like strings remain ordinary scalar values.
 abstract: true
 frontmatter:

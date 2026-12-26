@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A date part of a text field.
 storage: {folder_pattern: ""}
 frontmatter:

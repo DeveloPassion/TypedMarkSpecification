@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: invalid-folder-scope
 description: A folder scope must apply at least one property set.
 folder_scopes:

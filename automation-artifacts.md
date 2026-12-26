@@ -29,7 +29,7 @@ Automation rules declare portable reactions without embedding executable code. E
 
 <!-- typedmark-example: artifact=automation -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: project-completed
 description: Archive a project when its status becomes done.
 priority: 100
@@ -66,7 +66,7 @@ A rule can react to work becoming done, whatever its status value:
 
 <!-- typedmark-example: artifact=automation -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: stamp-completion
 description: Record the date a project first becomes done.
 trigger:
@@ -91,7 +91,7 @@ A daily schedule can archive work some time after it finishes:
 
 <!-- typedmark-example: artifact=automation -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: archive-finished-tasks
 description: Archive tasks thirty days after completion.
 trigger:
@@ -117,7 +117,7 @@ holding an explicit null:
 
 <!-- typedmark-example: artifact=automation -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: clear-loan-date
 description: Remove the loan date once the item is no longer lent.
 trigger:
@@ -139,7 +139,7 @@ Selling one of several copies keeps the item owned:
 
 <!-- typedmark-example: artifact=automation -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: sell-one-copy
 description: Stop offering an item for sale when one of several copies sells.
 trigger:

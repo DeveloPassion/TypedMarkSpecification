@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: example-system
 description: Example system with an invalid scaffold value field name.
 version: 1.0.0

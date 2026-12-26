@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 abstract: true
 description: Reusable structure, not a managed-note identity.
 storage:

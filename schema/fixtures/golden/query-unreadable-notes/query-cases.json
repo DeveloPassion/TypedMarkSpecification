@@ -12,7 +12,7 @@
       "MN-118"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "select": [
         {
           "kind": "path",
@@ -73,7 +73,7 @@
       "QRY-7"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "task"
       ],
@@ -123,7 +123,7 @@
       "QRY-7"
     ],
     "query": {
-      "specification_version": "0.1.0",
+      "specification_version": "0.2.0",
       "note_types": [
         "capture"
       ],

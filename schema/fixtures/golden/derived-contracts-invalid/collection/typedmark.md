@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: derived-contracts-invalid
 description: Read-only diagnostics across three optional contracts.
 extensions:

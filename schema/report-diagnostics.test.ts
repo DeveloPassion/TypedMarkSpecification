@@ -13,7 +13,7 @@ const result = {
   message: "Review needed.",
 };
 const report = {
-  specification_version: "0.1.0",
+  specification_version: "0.2.0",
   mode: "instantiated_collection",
   evaluation: "complete",
   required_extensions: requirements,

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: derived-contracts
 description: Computed fields, derived body content and declarative automation.
 extensions:

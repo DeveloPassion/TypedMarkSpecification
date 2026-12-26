@@ -59,7 +59,7 @@ Extension maps follow [Extensions and Capabilities](extensions.md).
 <!-- typedmark-example: artifact=validation-report -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "mode": "instantiated_collection",
   "evaluation": "complete",
   "required_extensions": {},
@@ -121,7 +121,7 @@ version through the report's extension maps. For example:
 <!-- typedmark-example: artifact=validation-report -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "mode": "instantiated_collection",
   "evaluation": "complete",
   "required_extensions": {"example:review": "1.2.0"},
@@ -144,7 +144,7 @@ does not support the required illustrative extension:
 <!-- typedmark-example: artifact=validation-report -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "mode": "instantiated_collection",
   "evaluation": "incomplete",
   "required_extensions": {"example:review": "1.2.0"},
@@ -178,7 +178,7 @@ as a missing mandatory tag:
 <!-- typedmark-example: artifact=validation-report -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "mode": "instantiated_collection",
   "evaluation": "complete",
   "required_extensions": {},

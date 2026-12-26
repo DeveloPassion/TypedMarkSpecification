@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A note with one link.
 storage: {folder_pattern: "{folder}"}
 frontmatter:

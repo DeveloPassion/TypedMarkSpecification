@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: reuse-composition
 description: Shared structure composed before local definitions.
 extensions:

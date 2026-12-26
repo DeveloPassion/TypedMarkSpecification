@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 property_set: identified
 description: Property set that wrongly declares id.
 frontmatter:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: note-type-name-regex-invalid
 description: Note type whose free-name constraint is not a valid regular expression.
 storage:

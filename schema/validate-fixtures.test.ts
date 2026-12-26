@@ -233,7 +233,7 @@ describe("golden query cases", () => {
     name: "paths",
     query_version: "0.1.0",
     rules: ["CM-362"],
-    query: { specification_version: "0.1.0", select: [{ kind: "path", as: "path" }] },
+    query: { specification_version: "0.2.0", select: [{ kind: "path", as: "path" }] },
     expected_result: { evaluation: "complete", rows: [{ path: "Example.md" }] },
   };
   test("validates the query and its normalized expected result", () => {

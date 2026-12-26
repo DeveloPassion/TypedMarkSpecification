@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: core-shorthand
 description: Minimal Core Profile collection using defaulted boilerplate.
 ---

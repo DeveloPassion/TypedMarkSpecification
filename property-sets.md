@@ -73,7 +73,7 @@ Property set file shape:
 
 <!-- typedmark-example: artifact=property-set -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 property_set: review-metadata
 description: Reusable review and publication fields.
 frontmatter:
@@ -137,7 +137,7 @@ A property set can also contribute shared `relationships` and `headings`, which 
 
 <!-- typedmark-example: artifact=property-set -->
 ```yaml
-specification_version: 0.1.0
+specification_version: 0.2.0
 property_set: base
 description: Shared fields, relationships, and headings for every note type.
 frontmatter:

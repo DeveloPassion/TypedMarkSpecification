@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: template-files-invalid
 description: Explicit templates must exist and use declared fields.
 version: 1.0.0

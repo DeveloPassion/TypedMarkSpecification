@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 note_type: note-type-capture-undeclared
 description: Note type whose capture heading is not declared.
 storage:

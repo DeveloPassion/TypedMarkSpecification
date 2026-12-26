@@ -5,7 +5,7 @@ import definitions from "./json-schema/defs.schema.json";
 import { buildValidators } from "./validate-fixtures";
 
 const validators = buildValidators();
-const noteType = { specification_version: "0.1.0", description: "Scalar allowed values.", abstract: true };
+const noteType = { specification_version: "0.2.0", description: "Scalar allowed values.", abstract: true };
 const validate = validators["note-type"]!;
 const document = (values: unknown[]) => ({ ...noteType, frontmatter: { value: { type: "text", allowed_values: values } } });
 
@@ -63,7 +63,7 @@ test.each([
   ["item", { values: { type: "list", items: { type: "text", allowed_values: [{}] } } }],
 ])("enforces scalar entries in %s field definitions", (_name, frontmatter) => {
   expect(validate({ ...noteType, frontmatter })).toBe(false);
-  expect(validators["property-set"]!({ specification_version: "0.1.0", property_set: "shared", description: "Shared.", frontmatter })).toBe(false);
+  expect(validators["property-set"]!({ specification_version: "0.2.0", property_set: "shared", description: "Shared.", frontmatter })).toBe(false);
 });
 
 test.each([

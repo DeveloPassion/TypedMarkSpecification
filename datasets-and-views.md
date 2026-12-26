@@ -34,13 +34,13 @@ This dataset combines projects and tasks whose workflow fields have different st
 <!-- typedmark-example: artifact=dataset -->
 ```markdown
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 dataset: actions
 label: Actions
 description: Projects and tasks exposed through one stable row contract.
 row_identity: path
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [project, task]
   select:
     - {kind: path, as: path}
@@ -105,12 +105,12 @@ This board keeps workflow columns explicit, including empty columns, while prese
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: project-board
 label: Project Board
 description: Active projects arranged by workflow state.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [project]
   where:
     kind: field
@@ -142,17 +142,21 @@ presentation:
 Shows the shared project board used by planning dashboards.
 ```
 
+A project that stores no `status` stands in the column of the default value of
+`status`, because that is its effective value. Storing the default does not move
+the card.
+
 Swimlanes split the same columns horizontally. This task board gives each
 project its own lane, with tasks that belong to no project in a final lane:
 
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: task-board-by-project
 description: Open tasks by workflow state, one lane per project.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}
@@ -195,8 +199,11 @@ board:
 
 A tree arranges rows under their parents, as a work breakdown does. The parent
 is a projected link field, so the same relationship that files a task under its
-project builds the hierarchy. A note with two parents appears under both, a
-cycle is cut where it re-enters, and an optional context shows the ancestors
+project builds the hierarchy. A note with two parents appears under both, and
+a cycle starts at its first row and is cut where it re-enters. For example, with
+the order `Alpha`, `Beta`, `Gamma`, where `Beta` and `Gamma` are the parent of each
+other and `Alpha` is below `Gamma`, `Beta` is the root, because `Alpha` is not on the
+cycle. In the same tree, an optional context shows the ancestors
 the query filtered out, such as a finished project above an open task. A
 writable tree turns a move under another row into an ordinary write of the
 parent link. When each note type keeps its parent in a different field, such as
@@ -208,12 +215,12 @@ in the list, and the other parents stay where they were:
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: work-breakdown
 label: Work Breakdown
 description: Open tasks under their parent tasks and projects.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   where:
     kind: field
@@ -265,11 +272,11 @@ or on the backlog, into a write of that one date:
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 view: task-calendar
 description: Open tasks on their scheduled and due days.
 query:
-  specification_version: 0.1.0
+  specification_version: 0.2.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}
@@ -343,6 +350,8 @@ Rules:
 - `CM-433` A `board` layout MUST contain `presentation.board`.
 - `CM-468` Every non-board layout MUST omit `presentation.board`.
 - `CM-434` A board presentation MUST partition the resolved ordered rows by `presentation.board.column` independently of any query `group_by` value.
+- `CM-623` The group value and the lane value of a board row MUST be the values that the projections of `presentation.board.column` and `lanes.column` give when the row's note stores the effective value of each field that it omits.
+- `CM-624` `CM-623` MUST NOT change the value of a presented field or a stored value.
 - `CM-568` `presentation.board.lanes` MAY be omitted, and a board without it has exactly one lane holding every row.
 - `CM-569` A present `lanes.column` MUST resolve to exactly one projected column, other than `presentation.board.column`, whose value is scalar or null in every retained row and whose field types `CM-334` admits for ordering.
 - `CM-570` A board with lanes MUST present one lane per distinct non-null lane value, in ascending order under the portable query ordering rules, followed by one final lane for null values when at least one such row exists.
@@ -367,7 +376,7 @@ Rules:
 - `CM-586` Rows without a parent MUST be roots, each row's children MUST appear below it, and roots and the children of each row MUST keep portable-query order.
 - `CM-587` A row with several parents MUST appear under each of them, every occurrence presenting the same row.
 - `CM-588` An occurrence that would repeat a row already on its path from the root MUST be omitted together with its subtree.
-- `CM-589` While some result row appears nowhere, the first such row in portable-query order MUST become an additional root after the existing roots.
+- `CM-589` While some row, context rows included, appears nowhere, one more root MUST follow the existing roots: among the rows that appear nowhere and are an ancestor of each of their own ancestors, the first one in the order that `CM-586` and `CM-592` give siblings.
 - `CM-590` `presentation.tree.context` MAY be omitted, MUST be `none` or `ancestors` when present, and defaults to `none`.
 - `CM-591` With `context: ancestors`, every non-deleted managed note outside the result that is a resolved target of the parent field of a row or of another context row MUST appear once as a context row; a context row's own parent value is read through the parent column's field path, or for a `mapped_field` parent through the source mapping that matches its note type, when its note type declares that field.
 - `CM-592` A context row MUST present the view's projections evaluated on its note and MUST be distinguishable from result rows; among its siblings it takes the portable-query position of its earliest result-row descendant, before a result row at the same position, with ties between context rows broken by path in code-point order.

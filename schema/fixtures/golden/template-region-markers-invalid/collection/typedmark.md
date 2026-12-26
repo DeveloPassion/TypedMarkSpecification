@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: template-region-markers-invalid
 description: One broken template-region marker per file.
 extensions:

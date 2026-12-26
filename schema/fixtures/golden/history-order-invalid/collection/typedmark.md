@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: history-order-invalid
 description: History release precedence conformance.
 version: 1.0.0+macos

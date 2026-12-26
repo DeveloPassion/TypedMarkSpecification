@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: core-association-valid
 description: Ordered association, stored predicates, and untyped notes.
 exclude_paths: ["**/Excluded.md"]

@@ -31,7 +31,7 @@ Example `marketplace.json`:
 <!-- typedmark-example: artifact=marketplace -->
 ```json
 {
-  "specification_version": "0.1.0",
+  "specification_version": "0.2.0",
   "label": "TypedMark Systems Marketplace",
   "description": "Community catalog of reusable TypedMark systems.",
   "systems": [

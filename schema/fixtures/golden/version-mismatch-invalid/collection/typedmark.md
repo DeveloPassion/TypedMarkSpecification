@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: version-mismatch-invalid
 description: Consumers and queries that declare different specification versions.
 extensions:

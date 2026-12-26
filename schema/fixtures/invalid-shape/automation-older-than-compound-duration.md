@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 automation: archive-old-tasks
 description: Demonstrate an unsupported compound duration.
 trigger:

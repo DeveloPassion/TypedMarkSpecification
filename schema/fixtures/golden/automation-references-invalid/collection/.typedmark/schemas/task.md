@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: A task whose status declares lifecycle states.
 extends: record
 storage: {folder_pattern: Tasks}

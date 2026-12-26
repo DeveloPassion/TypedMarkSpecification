@@ -1,0 +1,82 @@
+{
+  "specification_version": "0.2.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Across.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Box.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/First.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Lid.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Mixed.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Part.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Second.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "tasks/Self.md",
+      "rule_id": "RHT-304",
+      "message": "The note is on a cycle of belongs_to and contains links.",
+      "note_type": "task",
+      "relationship": "belongs_to"
+    }
+  ]
+}

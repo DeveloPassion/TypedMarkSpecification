@@ -3,7 +3,7 @@ import { buildValidators } from "./validate-fixtures";
 
 const validate = buildValidators()["note-type"]!;
 const schema = {
-  specification_version: "0.1.0",
+  specification_version: "0.2.0",
   description: "A local concrete type.",
   storage: { folder_pattern: "", note_name_pattern: "{title}" },
 };
@@ -25,8 +25,8 @@ test("a local concrete type still needs a storage contract", () => {
 });
 
 test("abstract and inheriting types can obtain effective storage through Reuse", () => {
-  expect(validate({ specification_version: "0.1.0", description: "Base.", abstract: true })).toBe(true);
-  expect(validate({ specification_version: "0.1.0", description: "Child.", extends: "base" })).toBe(true);
+  expect(validate({ specification_version: "0.2.0", description: "Base.", abstract: true })).toBe(true);
+  expect(validate({ specification_version: "0.2.0", description: "Child.", extends: "base" })).toBe(true);
 });
 
 test("kind is no longer a structural key", () => {

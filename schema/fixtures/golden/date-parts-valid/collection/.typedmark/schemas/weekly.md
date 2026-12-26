@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Weekly notes with their ISO year, quarter and week.
 frontmatter:
   week_start: {type: date, nullable: false}

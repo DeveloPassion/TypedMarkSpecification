@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Heading-constrained note.
 storage: {folder_pattern: '', note_name_pattern: Note}
 headings:

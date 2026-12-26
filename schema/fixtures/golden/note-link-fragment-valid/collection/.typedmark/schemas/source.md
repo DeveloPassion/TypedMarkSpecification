@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 description: Internal Markdown fragment encoding.
 storage: {folder_pattern: Notes, note_name_pattern: '{title}'}
 frontmatter:

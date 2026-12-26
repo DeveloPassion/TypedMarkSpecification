@@ -6,7 +6,7 @@ import { buildValidators, validateExamples, validateGoldenVectors } from "./vali
 
 const validators = buildValidators();
 const versions = [undefined, "1.1", "1.2"] as const;
-const header = "specification_version: 0.1.0\nname: core-baseline\ndescription: Core baseline.\n";
+const header = "specification_version: 0.2.0\nname: core-baseline\ndescription: Core baseline.\n";
 const directive = (version: string | undefined) => (version ? `%YAML ${version}\n--- \n` : "");
 
 function check(source: string, language: string, version: string | undefined) {

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: target-scope
 description: Publishing artifacts and existing notes are separate validation targets.
 version: 1.0.0

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.1.0
+specification_version: 0.2.0
 name: date-parts-valid
 description: Periodic notes storing date parts derived from their date.
 extensions:
