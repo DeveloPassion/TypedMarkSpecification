@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: Pairs belongs_to with belongs_to.
 storage: {folder_pattern: ""}
 relationships:

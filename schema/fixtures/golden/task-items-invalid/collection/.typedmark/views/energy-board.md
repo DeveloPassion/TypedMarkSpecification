@@ -1,9 +1,9 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: energy-board
 description: Moves would write the note's field from an item row.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [daily-note]
   rows: items
   select:

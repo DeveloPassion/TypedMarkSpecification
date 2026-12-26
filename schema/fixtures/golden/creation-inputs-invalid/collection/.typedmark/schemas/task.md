@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: Tasks whose inputs name an undeclared and a generated field.
 frontmatter:
   priority: {type: text, nullable: true}

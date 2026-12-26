@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: tagged-metadata
 description: Native tagged values remain opaque vendor metadata.
 x_editor:

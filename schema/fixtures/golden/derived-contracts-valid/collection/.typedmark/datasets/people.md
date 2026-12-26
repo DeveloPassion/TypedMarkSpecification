@@ -1,10 +1,10 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 dataset: people
 description: Stored computed names in deterministic path order.
 row_identity: path
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [person]
   select:
     - {kind: path, as: path}

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 automation: empty-word
 description: An emptiness predicate given a word instead of a boolean.
 trigger:

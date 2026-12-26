@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: unknown-archive-marker-key
 description: Collection with an archive marker that uses an unknown path condition.
 extensions:

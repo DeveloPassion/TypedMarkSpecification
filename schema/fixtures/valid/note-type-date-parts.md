@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: weekly
 description: Weekly notes that store their ISO year and week.
 frontmatter:

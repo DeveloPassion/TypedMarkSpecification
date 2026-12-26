@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: example-system
 description: Example system with an invalid prerelease version.
 version: 1.2.3-01

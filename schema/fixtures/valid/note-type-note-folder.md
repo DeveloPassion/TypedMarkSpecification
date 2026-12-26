@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: project
 description: Projects that may live in a folder of their own.
 storage:

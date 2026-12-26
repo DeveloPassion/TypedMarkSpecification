@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: A task that relates to tasks and plans.
 relationships:
   belongs_to:

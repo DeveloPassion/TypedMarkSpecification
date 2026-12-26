@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: archived-by-folder
 description: Collection whose notes are archived by folder or by tag.
 extensions:

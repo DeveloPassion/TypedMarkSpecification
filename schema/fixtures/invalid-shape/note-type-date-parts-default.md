@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: weekly
 description: A derived date part that also declares a default.
 frontmatter:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: Texts that differ in case, and a described capture heading.
 storage: {folder_pattern: ""}
 headings:

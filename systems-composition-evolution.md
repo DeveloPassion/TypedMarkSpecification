@@ -46,7 +46,7 @@ Example `typedmark.md` for a publishable system, showing the system fields toget
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: "@example/knowledge-system"
 label: Example Knowledge System
 description: Reusable knowledge note system.
@@ -341,7 +341,7 @@ History example:
 
 <!-- typedmark-example: artifact=history -->
 ```yaml
-specification_version: 0.2.0
+specification_version: 0.3.0
 history:
   - version: 0.1.0
     changes:

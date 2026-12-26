@@ -34,13 +34,13 @@ This dataset combines projects and tasks whose workflow fields have different st
 <!-- typedmark-example: artifact=dataset -->
 ```markdown
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 dataset: actions
 label: Actions
 description: Projects and tasks exposed through one stable row contract.
 row_identity: path
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [project, task]
   select:
     - {kind: path, as: path}
@@ -105,12 +105,12 @@ This board keeps workflow columns explicit, including empty columns, while prese
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: project-board
 label: Project Board
 description: Active projects arranged by workflow state.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [project]
   where:
     kind: field
@@ -152,11 +152,11 @@ project its own lane, with tasks that belong to no project in a final lane:
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: task-board-by-project
 description: Open tasks by workflow state, one lane per project.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}
@@ -215,12 +215,12 @@ in the list, and the other parents stay where they were:
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: work-breakdown
 label: Work Breakdown
 description: Open tasks under their parent tasks and projects.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [task]
   where:
     kind: field
@@ -272,11 +272,11 @@ or on the backlog, into a write of that one date:
 <!-- typedmark-example: artifact=view -->
 ```markdown
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: task-calendar
 description: Open tasks on their scheduled and due days.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}

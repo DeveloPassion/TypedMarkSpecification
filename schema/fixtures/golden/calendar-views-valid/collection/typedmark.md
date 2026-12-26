@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: calendar-views-valid
 description: Tasks on a calendar and on a timeline.
 timezone: Europe/Brussels

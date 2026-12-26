@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: Projects that may live in a folder of their own.
 storage:
   folder_pattern: Projects

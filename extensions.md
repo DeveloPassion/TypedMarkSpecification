@@ -39,7 +39,7 @@ there is no implicit selection of a latest version.
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: review-notes
 description: A collection using an illustrative review extension.
 extensions:
@@ -174,7 +174,7 @@ field named `x_notes`, for example, is still governed by its effective schema.
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: personal-notes
 description: Notes with an application preference that has no structural effect.
 x_editor:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: example-system
 description: Example prerelease system.
 version: 1.2.3-alpha.1+build.5

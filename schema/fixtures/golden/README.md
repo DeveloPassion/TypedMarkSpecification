@@ -222,6 +222,7 @@ reported and not applied.
 is no failure. `translations-invalid` has a text that appears twice, once with a space
 at its end, and a file whose name is not its identifier. `translations-undeclared`
 uses a translation without the extension.
+`translations-older-line-valid` adds a translation to a collection of the `0.1` line.
 
 `query-unreadable-notes` types tasks by tag and holds two tasks whose
 frontmatter cannot be parsed, so their type cannot be known: queries that admit

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: Monthly notes.
 frontmatter:
   month_start: {type: date, nullable: false}

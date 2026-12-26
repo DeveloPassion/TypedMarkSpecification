@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 automation: invalid-created-enters
 description: A created event cannot express an enters transition.
 trigger:

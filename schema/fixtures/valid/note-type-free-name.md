@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: concept
 description: Subject-first note whose filename is author-chosen.
 storage:

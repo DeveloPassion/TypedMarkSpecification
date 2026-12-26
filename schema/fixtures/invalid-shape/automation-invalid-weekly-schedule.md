@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 automation: invalid-weekly-schedule
 description: Invalid weekly schedule without a weekday.
 trigger:

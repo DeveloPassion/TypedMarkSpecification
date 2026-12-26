@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: A page that shows values from other places.
 storage: {folder_pattern: Pages}
 relationships:

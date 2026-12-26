@@ -1,9 +1,9 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 view: task-board
 description: Tasks moved between columns and ordered by hand.
 query:
-  specification_version: 0.2.0
+  specification_version: 0.3.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}

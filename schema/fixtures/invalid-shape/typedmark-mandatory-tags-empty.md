@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: invalid-empty-mandatory-tags
 description: Invalid empty mandatory-tag policy.
 mandatory_tags: []

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 automation: archive-finished-tasks
 description: Archive tasks thirty days after completion.
 trigger:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: vendor-example
 description: Metadata is not allowed inside structural blocks.
 validation_defaults:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 description: Task whose project field admits an undeclared target.
 storage: {folder_pattern: task, note_name_pattern: "{title}"}
 relationships:

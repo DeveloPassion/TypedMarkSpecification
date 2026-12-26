@@ -88,7 +88,7 @@ Core does not guess storage.
 
 <!-- typedmark-example: artifact=note-type -->
 ```yaml
-specification_version: 0.2.0
+specification_version: 0.3.0
 note_type: meeting
 description: A dated meeting note.
 frontmatter:

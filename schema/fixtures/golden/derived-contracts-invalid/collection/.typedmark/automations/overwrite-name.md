@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 automation: overwrite-name
 description: Invalid assignment to a computed field.
 trigger:

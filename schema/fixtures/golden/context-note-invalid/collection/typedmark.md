@@ -1,5 +1,5 @@
 ---
-specification_version: 0.2.0
+specification_version: 0.3.0
 name: context-note-invalid
 description: A shared query bound to the note containing each expansion.
 extensions:
