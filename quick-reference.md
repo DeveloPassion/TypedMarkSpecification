@@ -38,7 +38,7 @@ This page is non-normative. It maps terms and tasks to the sections that govern 
 | Marketplace catalog | The `marketplace.json` index of known systems | [Systems, Composition, and Evolution](marketplace-catalog.md#marketplace-catalog) |
 | Vocabulary | A named, reusable value set referenced by `allowed_values_from` | [Collection Model](collection-model.md#vocabularies) |
 | Automation rule | A declarative event or schedule trigger with an ordered, atomic action list | [Collection Model](automation-artifacts.md#automation-rules) |
-| Propagation | Deterministic multi-wave automation execution that commits only at a valid fixed point | [Managed Notes and Properties](automation-runtime.md#dependency-propagation-and-consistency) |
+| Propagation | Deterministic multi-wave automation execution that commits only at a fixed point that adds no error | [Managed Notes and Properties](automation-runtime.md#dependency-propagation-and-consistency) |
 | Portable query | A plain-JSON, read-only descriptor for filtering managed notes and projecting deterministic result rows | [Portable Queries](queries.md#portable-queries) |
 | Dataset | A governed reusable query with stable row identity and a common projected column contract across note types | [Datasets](datasets-and-views.md#datasets) |
 | Saved view | A governed presentation over an embedded portable query or referenced dataset, using a table, list, cards, board, tree, calendar, or timeline layout | [Saved Views](datasets-and-views.md#saved-views) |

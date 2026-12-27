@@ -68,7 +68,7 @@ version negotiation.
 ### Standard Contracts
 
 The following standard contracts use version `0.1.0` and support the Core `0.1`,
-`0.2`, and `0.3` compatibility lines. Where a rule of a contract differs between
+`0.2`, `0.3`, and `0.4` compatibility lines. Where a rule of a contract differs between
 lines, the version of the artifact that uses it decides (`FND-6`, `FND-96`), so
 systems of different lines can be combined. A view or a dataset, and the note types
 whose expansions use it, need one version (`RHT-260`, `RHT-275`). For a note without a type, that is the

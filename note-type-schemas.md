@@ -186,12 +186,12 @@ hold. These steps apply in order:
 
 | Step | Change |
 | --- | --- |
-| 1 | The text is normalized to NFC, and each control character becomes a space |
-| 2 | A `:` directly before a space becomes ` -` |
+| 1 | The text is normalized to NFC, and each character of the Unicode category `Cc` becomes a space |
+| 2 | Each `:` directly before a space in the text of step 1 becomes ` -` |
 | 3 | Every other `:`, and each `/`, `\`, and `\|`, becomes `-` |
-| 4 | Each `?`, `*`, `"`, `<`, `>`, `#`, `^`, `[`, and `]` is removed |
-| 5 | Each run of spaces becomes one space, and the spaces and dots at both ends are removed |
-| 6 | `_` goes in front of a device name of Windows: a text whose part before the first dot, without spaces at its end, is `CON`, `PRN`, `AUX`, `NUL`, or `COM` or `LPT` and one of `1` to `9`, `¹`, `²`, or `³`, in upper or lower case |
+| 4 | Each `` ` ``, `?`, `*`, `"`, `<`, `>`, `#`, `^`, `[`, and `]` is removed |
+| 5 | Each run of spaces becomes one space, the spaces and dots at both ends are removed, and the text is normalized to NFC again |
+| 6 | `_` goes in front of a device name of Windows: a text whose part before the first dot, without spaces at its end, is `CON`, `PRN`, `AUX`, `NUL`, or `COM` or `LPT` and one of `1` to `9`, `¹`, `²`, or `³`, in any mix of upper and lower case |
 
 With `note_name_pattern: "{title:safe}"`, the title `Dune: Part Two` gives
 `Dune - Part Two.md`, `A/B testing` gives `A-B testing.md`, and `What is next?` gives
@@ -269,7 +269,7 @@ Rules:
 - `NTS-129` Substitution MUST use effective scalar field values.
 - `NTS-130` Every referenced value MUST be concrete and non-null when the path is evaluated.
 - `NTS-132` List, tags, object, and `any` fields MUST NOT be used in storage placeholders.
-- `NTS-133` A substituted value other than a `:folder` value MUST NOT contain slash, backslash, or control characters, or equal `.` or `..`.
+- `NTS-133` A substituted text, after its format, other than that of `:folder` MUST NOT contain slash, backslash, or control characters, or equal `.` or `..`.
 - `NTS-134` A resolved note basename, and a note folder name, MUST be a non-empty string not beginning with `.`.
 - `NTS-180` A resolved path MUST be free of control characters and `.` or `..` path segments, regardless of whether they came from literal text or substituted values.
 - `NTS-178` Substituted text MUST NOT be reparsed as storage-pattern syntax.

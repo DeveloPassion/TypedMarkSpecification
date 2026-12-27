@@ -115,7 +115,7 @@ Rules:
 
 ### Action Effects and Atomicity
 
-Actions request ordinary TypedMark operations; they do not bypass effective schemas, canonical materialization, storage, relationships, or mandatory-tag policies. The executor builds the complete result before changing collection files. An error that a note had before the run does not stop it: a loan note with a wrong date does not keep a rule for tasks from its work. Two results are the same when their rule, note, and context agree, also when the run moved the note.
+Actions request ordinary TypedMark operations; they do not bypass effective schemas, canonical materialization, storage, relationships, or mandatory-tag policies. The executor builds the complete result before changing collection files. An error that a note had before the run does not stop it: a loan note with a wrong date does not keep a rule for tasks from its work. A note that the run moves stays the same note.
 
 Rules:
 
@@ -153,8 +153,8 @@ Rules:
 - `MN-176` `hard_delete_note` MUST NOT execute without explicit approval for the current run.
 - `MN-177` Every staged note that remains after the action list MUST undergo generation, schema-derived value application, computed-field recomputation, mandatory-tag materialization, and canonical field materialization before validation.
 - `MN-270` Every staged note whose path or frontmatter changed MUST be re-associated through the note-type mapping pipeline before effective-schema materialization.
-- `MN-178` An automation run MUST NOT commit a staged result that has a result of severity `error` under instantiated-collection conformance that the collection did not have before the run.
-- `MN-179` If trigger evaluation, an action, materialization, or validation fails, a one-hop run MUST commit none of its staged changes.
+- `MN-178` An automation run MUST NOT commit a staged result that has a result of severity `error` under instantiated-collection conformance that the collection did not have before the run; results are the same when `rule_id`, `code`, note, and the location members of `CR-39` agree, and more results of one kind than before are new.
+- `MN-179` If trigger evaluation, an action, materialization, or validation fails, or the condition of `MN-178` is not met, a one-hop run MUST commit none of its staged changes.
 - `MN-262` Automation-origin events from an aborted run MUST NOT be published outside that run.
 - `MN-180` A failed run triggered by an already-observed external file change MUST leave every automation-produced dependent patch uncommitted.
 - `MN-192` A failed automation run MUST NOT revert an external source change that was already observed before the run began.
@@ -173,7 +173,7 @@ Rules:
 
 ## Dependency Propagation and Consistency
 
-Propagation mode deliberately follows automation-produced and derived body-update events beyond the first hop. It derives a transient dependency graph from the effective collection, evaluates changes in deterministic waves against one staged state, and commits only after the cascade reaches a valid fixed point. The graph is an execution aid, never a second source of truth.
+Propagation mode deliberately follows automation-produced and derived body-update events beyond the first hop. It derives a transient dependency graph from the effective collection, evaluates changes in deterministic waves against one staged state, and commits only after the cascade reaches a fixed point that adds no error. The graph is an execution aid, never a second source of truth.
 
 <!-- typedmark-example: artifact=automation-run-report -->
 ```json

@@ -36,7 +36,7 @@ the former lines stay readable at the tags
 - Tools have rules for the creation and the hard deletion of a note, and for text that
   they add under a heading (optional writer contract).
 - An automation run stops when it adds an error, and no longer for an error that the
-  collection had before.
+  collection had before, except an invalid automation rule.
 
 ### Changes in 0.3.0
 
