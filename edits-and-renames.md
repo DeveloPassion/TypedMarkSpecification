@@ -69,7 +69,7 @@ priority: high
 
 Rules:
 
-- `ER-1` An edit MUST leave the text of every frontmatter entry it does not assign, complete under `ER-6`, or remove unchanged, including its position, scalar style, quoting, and the comment lines directly above it.
+- `ER-1` An edit MUST leave the text of every frontmatter entry it does not assign, complete under `ER-6`, rewrite under `ER-7` or `ER-10`, or remove unchanged, including its position, scalar style, quoting, and the comment lines directly above it.
 - `ER-2` An edit assigning an existing key MUST keep that key's position and the comment lines directly above it.
 - `ER-3` A key the edit adds MUST follow the nearest present key that precedes it in the effective frontmatter's declared order, or end the frontmatter when no such key is present.
 - `ER-4` Removing a key MUST remove its entry and the comment lines directly above it, and nothing else.
@@ -99,7 +99,7 @@ Rules:
 - `ER-23` An edit MUST NOT add or remove a link of a logically deleted note other than the edited one, and the links of an edited note that is logically deleted after the edit MUST NOT change another note.
 - `ER-24` When an edit restores a logically deleted note, its links count as added, except that `ER-21` MUST NOT replace a link of another note.
 - `ER-25` An inverse field that loses its last link under `ER-19` or `ER-21` MUST keep its key, with an empty list for a list field and null for a link field.
-- `ER-26` The changes of all notes under `ER-19` to `ER-25` MUST be part of the one operation of `ER-14`; when one of these changes would give another note a result of severity `error`, other than an `inverse_mismatch` that `ER-24` leaves, the writer MUST write nothing and report why.
+- `ER-26` The changes of all notes under `ER-19` to `ER-25` MUST be part of the one operation of `ER-14`; when one of these changes would change an immutable value, or give another note a result of severity `error`, other than an `inverse_mismatch` that `ER-24` leaves, the writer MUST write nothing and report why.
 
 ## Renames and Moves
 
@@ -175,12 +175,12 @@ is stored, because the file name alone does not give it back.
 Rules:
 
 - `ER-28` A writer creating a note MUST store every value its caller gives, including a `title` that differs from the note's name part.
-- `ER-29` When the body of the template lacks an effective required H2, the writer MUST add that heading with an empty section, at the place `ER-41` gives; when `require_h1_title` is `true` and the body has no H1, it MUST put an H1 with the effective title before every other heading.
+- `ER-29` When the body of the template lacks an effective required H2, the writer MUST add that heading with an empty section, at the place `ER-41` gives; when `require_h1_title` is `true` and the body has no H1, it MUST put an H1 with the effective title at the start of the body.
 - `ER-30` Every link that a created note stores in a field with `inverse` counts as added under `ER-20` to `ER-26`.
 - `ER-31` When the creation makes a link in a field with `inverse` of another note reach the created note, the field admits the type of the created note, and that other note is not logically deleted, the writer MUST make the created note link back to it.
 - `ER-32` When `ER-31` needs a second link in a field of `type: link`, the writer MUST write nothing and report why.
 - `ER-33` `ER-10`, `ER-11`, and `ER-14` MUST apply to a creation, so a link that reached another note before still reaches it.
-- `ER-34` When the creation would give the created note a result of severity `error`, or another note one that it did not have, the writer MUST write nothing and report why, with each value and name it still needs; a scaffold follows its own rules instead.
+- `ER-34` When the creation would give the created note a result of severity `error`, or another note or an artifact one that it did not have, the writer MUST write nothing and report why, with each value and name it still needs; an importer that creates the notes of `scaffold.notes` follows `SCE-44` to `SCE-48` instead.
 
 ## Deleting a Note
 
@@ -199,9 +199,9 @@ Rules:
 - `ER-36` The writer MUST NOT change another link that reached the deleted note.
 - `ER-37` Before it writes, the writer MUST list each link of `ER-36`, also one that would then reach another note, and each other file in the deleted note's own folder.
 - `ER-38` When that list is not empty, the writer MUST write nothing until its caller accepts it.
-- `ER-39` `ER-14` MUST apply to a hard deletion, and when the deletion would change an immutable value, or give another note a result of severity `error` for anything but a link on the accepted list, the writer MUST write nothing and report why.
-- `ER-47` In the operation of `ER-14`, a writer MUST refresh each `auto` expansion that its change makes stale; `ER-36` does not cover a link inside an expansion, and an `expansion_drift` that remains MUST be reported but does not stop the write under `ER-26`, `ER-34`, or `ER-39`.
-- `ER-48` An operation that creates or deletes several notes MUST be judged on its complete result, and `ER-35` does not cover a note that the operation also deletes.
+- `ER-39` `ER-14` MUST apply to a hard deletion, and when the deletion would change an immutable value, or give another note or an artifact a result of severity `error` for anything but a link on the accepted list, the writer MUST write nothing and report why.
+- `ER-47` In the operation of `ER-14`, a writer MUST refresh each `auto` expansion that its change makes stale and whose source it can evaluate, and MUST report that it did not evaluate the others; `ER-5`, `ER-7` to `ER-11`, `ER-36`, `ER-44`, and `ER-45` do not cover the region of an expansion that it refreshes, and an `expansion_drift` that remains does not stop the write under `ER-26`, `ER-34`, or `ER-39`.
+- `ER-48` An operation that creates or deletes several notes MUST be judged on its complete result, and `ER-35` and `ER-37` do not cover a link in a note that the operation also deletes.
 
 ## Adding Text under a Heading
 
@@ -237,7 +237,7 @@ Rules:
 - `ER-40` Text added under a heading MUST follow the last non-blank line between that heading and the next heading of any level, or the start marker of the expansion or template region that holds that next heading; it follows the heading itself when there is no such line, and the first heading with the level and the text counts when the body has several.
 - `ER-41` When the text goes under an H2 that the note type declares and the body lacks, the writer MUST add that H2 before the H2 that comes first in the body among those declared after it in the same list, or before the start marker of the region that holds this one, or at the end of the body when there is none.
 - `ER-42` When the body lacks a heading that the note type does not declare, the writer MUST write nothing and report why, unless its caller asks for the heading and the note type permits it; the heading then goes at the end of the body.
-- `ER-43` At least one blank line MUST separate the added text from the line before it and from a heading or region after it, and the writer adds one only where there is none; no blank line is needed between a list and an added item of that list.
+- `ER-43` The writer MUST put one blank line before the added text, except before an item of the list that it follows, and one after it when a heading or region would follow directly; the blank lines that the body had stay after the added text.
 - `ER-44` The writer MUST leave every other line of the body unchanged and use the line-ending convention of the note.
-- `ER-45` A heading in the added text MUST be deeper than the heading that the text goes under, and every heading, link, and marker that the body had MUST be read as before the write; otherwise the writer MUST write nothing and report why.
+- `ER-45` A heading in the added text MUST be deeper than the heading that the text goes under, and every heading, link, and marker that the body had MUST be read as before the write, and the addition MUST NOT give the note a result of severity `error` that it did not have; otherwise the writer MUST write nothing and report why.
 - `ER-46` A writer MUST NOT add text inside an expansion, a tracked template region, or a preservation block; when `ER-40` or `ER-41` gives such a place, the writer MUST write nothing and report why.

@@ -127,7 +127,7 @@ Rules:
 - `MN-84` Two managed notes SHOULD NOT share an alias.
 - `MN-309` A tool SHOULD report aliases shared by multiple managed notes.
 - `MN-302` A writer MUST NOT replace an existing concrete `created_at` value.
-- `MN-303` A writer making a semantic change, a rename or move of the note included, MUST refresh an existing concrete `updated_at` according to `now_on_write`; a link rewritten only to keep its target does not refresh it.
+- `MN-303` A writer making a semantic change, a rename or move of the note included, MUST refresh an existing concrete `updated_at` according to `now_on_write`; a link rewritten only to keep its target, or a refreshed expansion, does not refresh it.
 - `MN-304` A no-op write MUST NOT refresh `updated_at`.
 
 For example, `Kickoff.md` defaults its title to `Kickoff`, and

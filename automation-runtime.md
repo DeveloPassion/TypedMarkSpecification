@@ -153,8 +153,8 @@ Rules:
 - `MN-176` `hard_delete_note` MUST NOT execute without explicit approval for the current run.
 - `MN-177` Every staged note that remains after the action list MUST undergo generation, schema-derived value application, computed-field recomputation, mandatory-tag materialization, and canonical field materialization before validation.
 - `MN-270` Every staged note whose path or frontmatter changed MUST be re-associated through the note-type mapping pipeline before effective-schema materialization.
-- `MN-178` An automation run MUST NOT commit a staged result that has a result of severity `error` under instantiated-collection conformance that the collection did not have before the run; results are the same when `rule_id`, `code`, note, and the location members of `CR-39` agree, and more results of one kind than before are new.
-- `MN-179` If trigger evaluation, an action, materialization, or validation fails, or the condition of `MN-178` is not met, a one-hop run MUST commit none of its staged changes.
+- `MN-178` An automation run MUST NOT commit a staged result that has a result of severity `error` under instantiated-collection conformance that the collection did not have before the run; results are the same when they concern the same note or artifact and all members of `CR-39` except `path` agree, and more results of one kind than before are new.
+- `MN-179` If trigger evaluation, an action, or materialization fails, or the condition of `MN-178` is not met, a one-hop run MUST commit none of its staged changes.
 - `MN-262` Automation-origin events from an aborted run MUST NOT be published outside that run.
 - `MN-180` A failed run triggered by an already-observed external file change MUST leave every automation-produced dependent patch uncommitted.
 - `MN-192` A failed automation run MUST NOT revert an external source change that was already observed before the run began.
