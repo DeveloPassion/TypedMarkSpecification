@@ -22,6 +22,7 @@ that moves sets `specification_version` to `0.4.0` in the same places as for the
 | What refreshes `updated_at` | Clarification | A rename or move is a semantic change, and a link rewritten to keep its target is none ([Core fields](../../managed-notes-and-properties.md#core-defined-frontmatter-field-names), `MN-303`). |
 | A derived date part whose source is not valid | Clarification | A writer keeps the stored part, and only the source is reported ([Expressions](../../expressions.md), `FDR-299`). |
 | `immutable` inside the items of a list | Relaxing | It has no effect there, because an item has no identity ([Authoring](../../authoring.md), `FDR-98`). |
+| Errors that stop an automation run | Relaxing | A run stops for an error that it adds, and no longer for one that the collection had before ([Automation Runtime](../../automation-runtime.md), `MN-178`, `MN-236`). |
 
 ## Ledger discipline
 
