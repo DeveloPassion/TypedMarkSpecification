@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 view: same-end
 description: A timeline ending on its own start column.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [task]
   select:
     - {kind: path, as: path}

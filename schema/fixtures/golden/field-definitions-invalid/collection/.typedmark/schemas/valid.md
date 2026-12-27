@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Valid neighbours of the invalid definitions.
 storage: {folder_pattern: ""}
 frontmatter:

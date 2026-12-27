@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: folder-scoped-notes
 description: Collection with path-selected property sets.
 folder_scopes:

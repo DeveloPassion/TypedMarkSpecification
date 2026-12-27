@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: golden-core-valid
 description: Canonical valid Core Profile collection vector.
 ---

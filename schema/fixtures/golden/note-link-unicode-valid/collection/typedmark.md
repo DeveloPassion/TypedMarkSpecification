@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: note-link-unicode-valid
 description: UTF-8 internal-link decoding and scheme-qualified URI fragments.
 ---

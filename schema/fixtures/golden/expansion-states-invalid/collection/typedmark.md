@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: expansion-states-invalid
 description: Pending, materialized and rendered expansion states.
 extensions:

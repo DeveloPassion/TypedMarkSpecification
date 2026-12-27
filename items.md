@@ -42,7 +42,7 @@ heading each item sits under:
 <!-- typedmark-example: artifact=query -->
 ```json
 {
-  "specification_version": "0.3.0",
+  "specification_version": "0.4.0",
   "note_types": ["daily-note"],
   "rows": "items",
   "where": {"kind": "item", "property": "checked", "operator": "equals", "value": false},

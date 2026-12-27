@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: A backslash escape that the language does not define.
 storage: {folder_pattern: ""}
 frontmatter:

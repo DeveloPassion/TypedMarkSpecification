@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 automation: add-item-to-scalar
 description: Demonstrate a list-item action on a scalar field.
 trigger:

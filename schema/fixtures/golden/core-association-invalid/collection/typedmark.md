@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: core-association-invalid
 description: Invalid winners never fall back and stored types cannot disagree.
 note_type_mappings:

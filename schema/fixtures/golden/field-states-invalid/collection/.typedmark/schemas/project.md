@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Project whose done state is not an allowed value.
 storage: {folder_pattern: projects, note_name_pattern: "{title}"}
 frontmatter:

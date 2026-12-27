@@ -1,5 +1,5 @@
 ---
-specification_version: "0.3.0"
+specification_version: "0.4.0"
 name: "golden-views-valid"
 description: "Dataset and saved-view conformance."
 extensions: {"typedmark:queries":"0.1.0","typedmark:views":"0.1.0"}

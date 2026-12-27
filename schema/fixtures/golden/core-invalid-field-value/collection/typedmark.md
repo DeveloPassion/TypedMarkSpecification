@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: golden-core-invalid-field-value
 description: Core Profile collection with one invalid managed-note field value.
 ---

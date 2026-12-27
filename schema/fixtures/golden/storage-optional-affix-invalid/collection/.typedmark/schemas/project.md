@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Projects whose suffix is required.
 storage:
   folder_pattern: Projects

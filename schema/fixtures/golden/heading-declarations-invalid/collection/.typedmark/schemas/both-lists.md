@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: One text in both lists, in two Unicode spellings.
 storage: {folder_pattern: ""}
 headings:

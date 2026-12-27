@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 view: breakdown
 description: A done value without its state column.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}

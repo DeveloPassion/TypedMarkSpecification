@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: computed-values-invalid
 description: Computed values depend on their sources and constraints.
 extensions:

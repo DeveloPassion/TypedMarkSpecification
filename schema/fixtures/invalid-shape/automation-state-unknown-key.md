@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 automation: unknown-state-key
 description: Demonstrate an unsupported state predicate key.
 trigger:

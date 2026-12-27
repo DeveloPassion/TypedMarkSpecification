@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: The other side of the wrong pair.
 storage: {folder_pattern: ""}
 relationships:

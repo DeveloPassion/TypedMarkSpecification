@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Computed fields remain stored fields.
 storage:
   folder_pattern: People

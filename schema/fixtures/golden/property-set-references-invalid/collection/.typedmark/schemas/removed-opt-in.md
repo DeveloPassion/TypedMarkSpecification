@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Removes a field that only an opt-in property set contributes.
 storage: {folder_pattern: ""}
 property_sets: [extra]

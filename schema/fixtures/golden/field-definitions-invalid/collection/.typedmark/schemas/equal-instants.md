@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Two notations of one instant.
 storage: {folder_pattern: ""}
 frontmatter:

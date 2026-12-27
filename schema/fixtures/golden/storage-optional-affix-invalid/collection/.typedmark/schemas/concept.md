@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Concept notes whose suffix is a decoration.
 storage:
   folder_pattern: notes

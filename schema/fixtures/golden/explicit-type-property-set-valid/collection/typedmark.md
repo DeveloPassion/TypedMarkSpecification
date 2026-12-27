@@ -1,6 +1,6 @@
 ---
 extensions: {"typedmark:reuse":"0.1.0","typedmark:views":"0.1.0","typedmark:queries":"0.1.0"}
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: golden-explicit-record-types
 description: Valid collection with explicitly selected reusable structure.
 ---

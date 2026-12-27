@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: invalid-propagation-policy
 description: Collection with an invalid propagation wave limit.
 automation_defaults:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: archive-markers-undeclared
 description: Archive markers used without declaring their extension.
 archive_markers:

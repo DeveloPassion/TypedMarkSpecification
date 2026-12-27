@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 property_set: impossible
 description: An unused declaration still has to satisfy the generator contract.
 frontmatter:

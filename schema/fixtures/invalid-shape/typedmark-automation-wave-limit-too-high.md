@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: excessive-propagation-policy
 description: Collection with an excessive propagation wave limit.
 automation_defaults:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Tasks that ask for priority and effort.
 frontmatter:
   priority: {type: text, allowed_values: [high, medium, low], default_value: medium}

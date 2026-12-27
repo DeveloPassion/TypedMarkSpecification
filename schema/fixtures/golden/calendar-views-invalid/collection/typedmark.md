@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: calendar-views-invalid
 description: Calendars and timelines over the wrong columns.
 timezone: Europe/Brussels

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Dated entries with a field-derived prefix and a free remainder.
 frontmatter:
   day: {type: date}

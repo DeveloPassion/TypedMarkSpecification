@@ -6,8 +6,8 @@ import { parse as parseYaml } from "yaml";
 import { buildValidators, validateExamples, validateGoldenVectors } from "./validate-fixtures";
 
 const validators = buildValidators();
-const collection = "specification_version: 0.3.0\nname: example\ndescription: Example collection.";
-const noteType = "specification_version: 0.3.0\ndescription: Example note type.\nabstract: true";
+const collection = "specification_version: 0.4.0\nname: example\ndescription: Example collection.";
+const noteType = "specification_version: 0.4.0\ndescription: Example note type.\nabstract: true";
 
 const structuralLocations = [
   ["collection validation defaults", "typedmark", `${collection}\nvalidation_defaults:`, "/validation_defaults"],

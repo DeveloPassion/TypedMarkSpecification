@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: A placeholder without its closing brace.
 storage: {folder_pattern: ""}
 frontmatter:

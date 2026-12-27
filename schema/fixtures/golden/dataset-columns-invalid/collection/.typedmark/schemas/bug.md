@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: A bug with an estimate in days and a severity.
 storage: {folder_pattern: Bugs}
 frontmatter:

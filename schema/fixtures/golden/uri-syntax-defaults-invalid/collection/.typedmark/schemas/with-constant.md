@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: An invalid URI declaration.
 storage: {folder_pattern: Notes, note_name_pattern: '{title}'}
 frontmatter:

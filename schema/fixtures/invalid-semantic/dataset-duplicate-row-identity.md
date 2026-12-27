@@ -1,10 +1,10 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 dataset: duplicate-identity
 description: A dataset whose selected identity values are not unique at evaluation time.
 row_identity: status
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [project]
   select:
     - {kind: field, field: status, as: status}

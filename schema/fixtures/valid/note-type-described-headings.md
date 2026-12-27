@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: decision
 description: Decision record with described sections and a capture heading.
 storage:

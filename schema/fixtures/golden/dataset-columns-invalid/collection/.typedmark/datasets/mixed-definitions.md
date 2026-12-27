@@ -1,10 +1,10 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 dataset: mixed-definitions
 description: The estimate is an integer on tasks and a number on bugs.
 row_identity: path
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [task, bug]
   select:
     - {kind: path, as: path}

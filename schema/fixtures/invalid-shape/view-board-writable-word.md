@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 view: task-board
 description: A writable switch given as a word.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [task]
   select:
     - {kind: field, field: status, as: status}

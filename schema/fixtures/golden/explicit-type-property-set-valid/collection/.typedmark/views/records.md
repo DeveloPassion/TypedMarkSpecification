@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 view: records
 description: Records ordered by category and title.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [record, meeting-record]
   select:
     - kind: field

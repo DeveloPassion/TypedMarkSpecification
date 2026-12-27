@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 automation: scope-unknown-type
 description: A scope naming a type that does not exist.
 trigger:

@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 view: board
 description: Tasks by status, ordered by hand.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [task]
   select:
     - {kind: path, as: path}

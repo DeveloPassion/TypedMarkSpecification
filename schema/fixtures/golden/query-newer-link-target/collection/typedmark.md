@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: query-newer-link-target
 description: A task that links to a note whose schema has an unimplemented compatibility line.
 extensions:

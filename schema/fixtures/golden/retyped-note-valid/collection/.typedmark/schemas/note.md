@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Strict note type that forbids other headings and links to notes.
 storage: {folder_pattern: Notes, note_name_pattern: "{title}"}
 relationships:

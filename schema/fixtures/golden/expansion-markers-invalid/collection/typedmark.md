@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: expansion-markers-invalid
 description: One broken expansion marker or descriptor per note.
 extensions:

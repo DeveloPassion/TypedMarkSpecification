@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: A page that lists what it links to.
 storage: {folder_pattern: Pages}
 relationships:

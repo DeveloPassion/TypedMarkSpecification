@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 note_type: project
 description: Project with an inconsistent state annotation.
 storage:

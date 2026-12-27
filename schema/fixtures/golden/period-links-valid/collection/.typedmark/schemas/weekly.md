@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Weekly notes naming the month note of their first day.
 frontmatter:
   week_start: {type: date, nullable: false}

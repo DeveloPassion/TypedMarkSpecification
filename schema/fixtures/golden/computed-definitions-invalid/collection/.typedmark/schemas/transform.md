@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: An unknown transform.
 storage: {folder_pattern: ""}
 frontmatter:

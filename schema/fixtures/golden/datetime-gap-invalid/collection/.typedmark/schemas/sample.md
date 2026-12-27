@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: A note with a datetime.
 frontmatter:
   starts_at: {type: datetime}

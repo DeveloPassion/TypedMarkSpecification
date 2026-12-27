@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Pairs related_to with depends_on in one type.
 extends: work
 storage: {folder_pattern: ""}

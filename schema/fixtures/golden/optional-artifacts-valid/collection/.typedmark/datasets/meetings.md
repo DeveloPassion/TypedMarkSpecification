@@ -1,10 +1,10 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 dataset: meetings
 description: Stable meeting paths for reusable views and expansions.
 row_identity: path
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [meeting]
   select:
     - {kind: path, as: path}

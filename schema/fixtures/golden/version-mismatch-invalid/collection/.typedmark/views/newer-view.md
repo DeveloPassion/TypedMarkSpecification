@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.99
+specification_version: 0.4.99
 view: newer-view
 description: The view is newer than its query.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [entry]
   select:
     - {kind: path, as: path}

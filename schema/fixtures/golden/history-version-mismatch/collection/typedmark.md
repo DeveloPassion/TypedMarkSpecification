@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: history-version-mismatch
 description: The history stops before the current release.
 version: 1.1.0

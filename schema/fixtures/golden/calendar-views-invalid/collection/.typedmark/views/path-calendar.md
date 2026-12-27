@@ -1,9 +1,9 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 view: path-calendar
 description: A calendar over a text column.
 query:
-  specification_version: 0.3.0
+  specification_version: 0.4.0
   note_types: [task]
   select:
     - {kind: path, as: path}

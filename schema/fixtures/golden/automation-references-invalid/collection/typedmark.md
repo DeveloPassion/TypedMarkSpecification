@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: automation-references-invalid
 description: Automation rules naming types and fields that cannot support them.
 extensions:

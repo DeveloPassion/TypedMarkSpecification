@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: history-unsupported-version
 description: Cardinality and history conformance.
 version: 0.2.0

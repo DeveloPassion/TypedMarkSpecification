@@ -1,5 +1,5 @@
 ---
-specification_version: "0.3.0"
+specification_version: "0.4.0"
 view: "board"
 description: "A saved view."
 presentation: {"layout":"board","fields":[{"column":"path"}],"board":{"column":"status","columns":[{"value":"open"},{"value":"closed"},{"value":"pending"}]}}

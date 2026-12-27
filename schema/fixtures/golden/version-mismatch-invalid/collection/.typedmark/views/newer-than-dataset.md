@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.99
+specification_version: 0.4.99
 view: newer-than-dataset
 description: The view is newer than its dataset.
 dataset: entries

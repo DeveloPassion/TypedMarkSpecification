@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: newer-query-version-invalid
 description: Queries that are newer than the dataset, view, or expansion that holds them.
 extensions:

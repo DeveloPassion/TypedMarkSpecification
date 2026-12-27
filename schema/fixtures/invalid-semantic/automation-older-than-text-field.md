@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 automation: archive-by-text
 description: Demonstrate older_than on a non-temporal field.
 trigger:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 description: Notes with structured sections.
 storage: {folder_pattern: Notes, note_name_pattern: "{title}"}
 frontmatter:

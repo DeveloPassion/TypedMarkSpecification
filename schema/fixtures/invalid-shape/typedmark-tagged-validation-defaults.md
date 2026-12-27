@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: tagged-defaults
 description: A YAML set is not a validation-default mapping.
 validation_defaults: !!set {}

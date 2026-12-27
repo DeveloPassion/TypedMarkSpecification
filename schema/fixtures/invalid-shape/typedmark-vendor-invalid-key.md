@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: vendor-example
 description: Invalid metadata carrier name.
 x_Editor: blue

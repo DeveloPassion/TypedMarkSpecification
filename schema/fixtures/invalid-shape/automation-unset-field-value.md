@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 automation: clear-with-value
 description: An unset_field action that also carries a value.
 trigger:

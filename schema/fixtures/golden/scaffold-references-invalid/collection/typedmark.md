@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: scaffold-references-invalid
 description: Scaffold target resolution.
 version: 1.0.0

@@ -18,14 +18,25 @@ See also:
 
 TypedMark is an open specification for typed Markdown note systems.
 
-**Current edition: 0.3.0.**
-It starts the `0.3` compatibility line, which adds optional translations and changes
-no rule of `0.2`. A collection of `0.2` can stay as it is, or move by declaring
-`specification_version: 0.3.0`; the [0.3.0 migration checklist](schema/docs/migration-0.3.md)
-and the [0.2.0 one](schema/docs/migration-0.2.md) say what each step needs. The last
-editions of the former lines stay readable at the tags
+**Current edition: 0.4.0.**
+It starts the `0.4` compatibility line, which adds file names that every system can
+hold and completes the contract for tools that write notes. A collection of `0.3` can
+stay as it is, or move by declaring `specification_version: 0.4.0`. The migration
+checklists of [0.4.0](schema/docs/migration-0.4.md), [0.3.0](schema/docs/migration-0.3.md),
+and [0.2.0](schema/docs/migration-0.2.md) say what each step needs. The last editions of
+the former lines stay readable at the tags
+[0.3.0](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.3.0),
 [0.2.0](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.2.0) and
 [0.1.2](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.1.2).
+
+### Changes in 0.4.0
+
+- `{title:safe}` files a note under its title when the title holds characters that a
+  file name cannot hold, such as `A/B testing`.
+- Tools have rules for the creation and the hard deletion of a note, and for text that
+  they add under a heading (optional writer contract).
+- An automation run stops when it adds an error, and no longer for an error that the
+  collection had before.
 
 ### Changes in 0.3.0
 

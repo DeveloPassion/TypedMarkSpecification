@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: period-links-invalid
 description: A stored week name using the calendar year, and a stale period link.
 extensions:

@@ -7,7 +7,7 @@
       "CM-620"
     ],
     "query": {
-      "specification_version": "0.3.0",
+      "specification_version": "0.4.0",
       "note_types": [
         "task"
       ],
@@ -41,7 +41,7 @@
       "CM-620"
     ],
     "query": {
-      "specification_version": "0.3.0",
+      "specification_version": "0.4.0",
       "note_types": [
         "task"
       ],

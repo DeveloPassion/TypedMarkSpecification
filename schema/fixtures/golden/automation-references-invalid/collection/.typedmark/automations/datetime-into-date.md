@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 automation: datetime-into-date
 description: The trigger datetime does not fit a date field.
 trigger:

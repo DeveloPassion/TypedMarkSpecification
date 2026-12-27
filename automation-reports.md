@@ -30,7 +30,7 @@ Automation executors serialize one-hop and propagation outcomes as portable JSON
 <!-- typedmark-example: artifact=automation-run-report -->
 ```json
 {
-  "specification_version": "0.3.0",
+  "specification_version": "0.4.0",
   "run_id": "run-01k0projectdone",
   "mode": "one_hop",
   "status": "committed",

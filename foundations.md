@@ -261,7 +261,7 @@ A complete minimal `typedmark.md`, showing the governed frontmatter together wit
 <!-- typedmark-example: artifact=typedmark -->
 ```markdown
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: example-knowledge-base
 description: Personal knowledge base.
 metadata_directory: .typedmark

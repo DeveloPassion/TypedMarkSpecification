@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: automation-predicates-invalid
 description: Emptiness and ordering predicates and field removal in automation rules.
 extensions:

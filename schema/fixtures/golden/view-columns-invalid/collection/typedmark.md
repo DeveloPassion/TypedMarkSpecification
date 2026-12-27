@@ -1,5 +1,5 @@
 ---
-specification_version: 0.3.0
+specification_version: 0.4.0
 name: view-columns-invalid
 description: Saved views that present or group by columns they cannot use.
 extensions:
