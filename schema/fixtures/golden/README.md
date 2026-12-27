@@ -265,6 +265,9 @@ with a name that starts with `Valid` or `valid` are near misses: they give no fi
 | `heading-declarations-invalid` | A repeated heading text, a text in both lists, and an undeclared capture heading. |
 | `storage-placeholders-invalid` | Wrong placeholder names, formats and positions in storage patterns. |
 | `storage-paths-unresolved` | Stored values that give no safe path, and links that reach no managed note. |
+| `storage-safe-names-valid` | Titles, a folder, and a prefix that the `safe` format changes to names that every system holds. |
+| `storage-safe-names-invalid` | Notes that do not have their safe name, a title of which nothing is left, and fields that cannot use the format. |
+| `storage-safe-names-older-line-invalid` | The `safe` format in a type of the `0.3` line. |
 | `note-link-fields-invalid` | Field values that are not one internal link, and ambiguous names in a field and in a body. |
 | `duplicate-ids-invalid` | One `id` in notes of two types. |
 | `fixed-mapping-targets-invalid` | Fixed mappings to an abstract type and to a missing type, without notes. |

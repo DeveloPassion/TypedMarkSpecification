@@ -1,0 +1,48 @@
+{
+  "specification_version": "0.4.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/dated.md",
+      "rule_id": "NTS-127",
+      "message": "A date field cannot use the safe format."
+    },
+    {
+      "code": "invalid_note_type_schema",
+      "severity": "error",
+      "path": ".typedmark/schemas/linked.md",
+      "rule_id": "NTS-127",
+      "message": "A link field cannot use the safe format."
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Topics/Dune Part Two.md",
+      "rule_id": "NTS-146",
+      "message": "The title gives Topics/Dune - Part Two.md.",
+      "note_type": "topic"
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Topics/Only signs.md",
+      "rule_id": "NTS-201",
+      "message": "Nothing is left of the title.",
+      "note_type": "topic"
+    },
+    {
+      "code": "path",
+      "severity": "error",
+      "path": "Topics/Wrong #1.md",
+      "rule_id": "NTS-146",
+      "message": "The name part gives Topics/Wrong 1.md.",
+      "note_type": "topic"
+    }
+  ]
+}

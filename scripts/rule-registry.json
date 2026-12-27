@@ -2,7 +2,7 @@
   "prefixes": {
     "FND": { "page": "foundations.md", "last": 97 },
     "CM": { "page": "collection-model.md", "last": 625 },
-    "NTS": { "page": "note-type-schemas.md", "last": 199 },
+    "NTS": { "page": "note-type-schemas.md", "last": 201 },
     "FDR": { "page": "field-definition-reference.md", "last": 298 },
     "MN": { "page": "managed-notes-and-properties.md", "last": 322 },
     "NL": { "page": "note-links.md", "last": 42 },

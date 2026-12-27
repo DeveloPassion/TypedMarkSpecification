@@ -66,6 +66,7 @@ This page is non-normative. It maps terms and tasks to the sections that govern 
 | store a periodic note's year, quarter, month, or week from its date | `from_date: {field: date, part: GGGG}` | [Expressions](expressions.md#from_date) |
 | link a periodic note to its week or month note | `from_date` or `computed` name + `self_field` expansion | [Expressions](expressions.md#links-to-enclosing-periods) |
 | keep companion notes beside their parent (`Projects/Launch/Decisions.md`) | `{project:folder}/{project:name}` over a single note-link field | [Storage rules](note-type-schemas.md#storage-rules) |
+| file notes under titles such as `A/B testing` or `Dune: Part Two` | `{title:safe}` in `note_name_pattern` | [Storage rules](note-type-schemas.md#storage-rules) |
 | add a required name suffix | `note_name_suffix.pattern` | [Storage rules](note-type-schemas.md#storage-rules) |
 | store a note in a folder of its own, such as `Projects/Launch/Launch (Project).md` | `note_folder: optional` (or `required`) in `storage` | [Storage rules](note-type-schemas.md#storage-rules) |
 | accept names with or without a decorative suffix, titled without it | `note_name_suffix: {pattern: " (Permanent)", optional: true}` | [Storage rules](note-type-schemas.md#storage-rules) |

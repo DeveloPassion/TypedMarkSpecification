@@ -16,6 +16,7 @@ that moves sets `specification_version` to `0.4.0` in the same places as for the
 
 | Topic | Class | 0.4.0 text |
 | --- | --- | --- |
+| Titles that a file name cannot hold | Additive | `{field:safe}` in a storage pattern replaces or removes those characters ([Storage Rules](../../note-type-schemas.md#storage-rules), `NTS-127`, `NTS-200`, `NTS-201`). |
 
 ## Ledger discipline
 

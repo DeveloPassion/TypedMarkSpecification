@@ -179,6 +179,26 @@ decision log can live beside it: with a `belongs_to` field `project`,
 `folder_pattern: "{project:folder}/{project:name}"` and `note_name_pattern:
 Decisions` place it at `Projects/Launch/Decisions.md` for `Projects/Launch.md`.
 
+A title can hold characters that a file name cannot, such as the slash of
+`A/B testing`. The `safe` format files the note under a changed text and leaves the
+title as it is. It gives the same name on every system, and one that a wiki link can
+hold. These steps apply in order:
+
+| Step | Change |
+| --- | --- |
+| 1 | The text is normalized to NFC, and each control character becomes a space |
+| 2 | A `:` directly before a space becomes ` -` |
+| 3 | Every other `:`, and each `/`, `\`, and `\|`, becomes `-` |
+| 4 | Each `?`, `*`, `"`, `<`, `>`, `#`, `^`, `[`, and `]` is removed |
+| 5 | Each run of spaces becomes one space, and the spaces and dots at both ends are removed |
+| 6 | `_` goes in front of a device name of Windows: a text whose part before the first dot, without spaces at its end, is `CON`, `PRN`, `AUX`, `NUL`, or `COM` or `LPT` and one of `1` to `9`, `¹`, `²`, or `³`, in upper or lower case |
+
+With `note_name_pattern: "{title:safe}"`, the title `Dune: Part Two` gives
+`Dune - Part Two.md`, `A/B testing` gives `A-B testing.md`, and `What is next?` gives
+`What is next.md`. Two titles can give one name, such as `What is next?` and
+`What is next`. The second note then needs another title, because its path is
+occupied. The format does not shorten a long title.
+
 Free names are author-chosen, not stored. Without a stored `title`, `{title}`
 alone is effectively free.
 
@@ -238,8 +258,10 @@ Rules:
 - `NTS-117` A placeholder MUST have the form `{field_name}` or `{field_name:format}`.
 - `NTS-124` A placeholder MUST reference a top-level effective field or Core field.
 - `NTS-125` Storage placeholders MUST NOT traverse nested fields.
-- `NTS-127` A formatted placeholder MUST reference a `date` or `datetime` and use `YYYY`, `MM`, `DD`, `YYYY-MM`, `YYYY-MM-DD`, `Q`, `WW`, or `GGGG`, or reference a single note-link field and use `name` or `folder`.
+- `NTS-127` A formatted placeholder MUST reference a `date` or `datetime` and use `YYYY`, `MM`, `DD`, `YYYY-MM`, `YYYY-MM-DD`, `Q`, `WW`, or `GGGG`, reference a single note-link field and use `name` or `folder`, or reference a `text` field and use `safe`.
 - `NTS-184` `{field:name}` resolves to the basename without `.md`, and `{field:folder}` to the collection-relative folder, of the managed note the field's effective value currently resolves to.
+- `NTS-200` `{field:safe}` resolves to the field's effective text after every step of the safe-name table above.
+- `NTS-201` A `:safe` placeholder whose result is empty makes the path unresolvable.
 - `NTS-185` `:folder` MUST appear only in `folder_pattern`; its value may contain `/`, and an empty segment it leaves is dropped.
 - `NTS-186` A link placeholder whose value does not resolve to a managed note makes the path unresolvable.
 - `NTS-120` `Q` is the quarter number `1` through `4`, `WW` is the zero-padded ISO 8601 week number `01` through `53`, and `GGGG` is the four-digit ISO 8601 week-numbering year; week-based patterns SHOULD pair `WW` with `GGGG` rather than `YYYY`.
