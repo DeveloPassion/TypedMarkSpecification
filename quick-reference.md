@@ -76,6 +76,7 @@ This page is non-normative. It maps terms and tasks to the sections that govern 
 | say which status values mean done | `states` on the status field, e.g. `completed: {done: true, outcome: success}` | [Field Definition Reference](field-definition-reference.md#states) |
 | turn a note into another type without losing data | re-typing with a `typedmark-preserved` block | [Note Re-typing](note-retyping.md) |
 | rename or move a note without breaking links, or edit without reformatting | a writer claiming the Edits and Renames contract | [Edits and Renames](edits-and-renames.md) |
+| create or delete a note with its links kept right, or add text under a heading | a writer claiming the Edits and Renames contract | [Creating a Note](edits-and-renames.md#creating-a-note) |
 | stamp the date work becomes done | `set_field` with `value_from: trigger_date` and `only_if_empty: true` | [Automation rules](automation-artifacts.md#automation-rules) |
 | react when work becomes done | `trigger.changed.status.to_state: {done: true}` or `when: {status: {state: {done: true}}}` | [Automation rules](automation-artifacts.md#automation-rules) |
 | archive notes some time after they finish | a daily schedule with `when: {status: {state: {done: true}}, completed_on: {older_than: P30D}}` and `archive_note` | [Automation rules](automation-artifacts.md#automation-rules) |

@@ -41,7 +41,7 @@ Rules:
 - `FDR-95` `immutable` MAY be omitted.
 - `FDR-96` `immutable` MUST be a boolean.
 - `FDR-97` If omitted, `immutable` defaults to `false`.
-- `FDR-98` `immutable: true` means that once the field holds a concrete non-null stored value, that value MUST NOT change.
+- `FDR-98` `immutable: true` means that once the field holds a concrete non-null stored value, that value MUST NOT change; inside the items of a list, which have no identity, it has no effect.
 - `FDR-99` Immutability is an obligation on tools and operations that modify managed notes; because conformance evaluation is stateless, a validator MAY verify immutability only when it has access to historical state.
 - `FDR-100` A `rename_field` migration moves an immutable value unchanged; a `change_field` migration MAY change a field's `immutable` declaration.
 - `FDR-101` A `const_value` constraint is stronger than immutability and does not require a duplicate immutable declaration.

@@ -17,6 +17,11 @@ that moves sets `specification_version` to `0.4.0` in the same places as for the
 | Topic | Class | 0.4.0 text |
 | --- | --- | --- |
 | Titles that a file name cannot hold | Additive | `{field:safe}` in a storage pattern replaces or removes those characters ([Storage Rules](../../note-type-schemas.md#storage-rules), `NTS-127`, `NTS-200`, `NTS-201`). |
+| Creation, hard deletion, and text under a heading | Additive | The optional writer contract covers the links of a new note, the links to a deleted one, and the place of added text ([Edits and Renames](../../edits-and-renames.md#creating-a-note), `ER-28` to `ER-46`). |
+| Values that an edit completes | Clarification | `ER-6` names the write times and derived values that an edit stores without an assignment. |
+| What refreshes `updated_at` | Clarification | A rename or move is a semantic change, and a link rewritten to keep its target is none ([Core fields](../../managed-notes-and-properties.md#core-defined-frontmatter-field-names), `MN-303`). |
+| A derived date part whose source is not valid | Clarification | A writer keeps the stored part, and only the source is reported ([Expressions](../../expressions.md), `FDR-299`). |
+| `immutable` inside the items of a list | Relaxing | It has no effect there, because an item has no identity ([Authoring](../../authoring.md), `FDR-98`). |
 
 ## Ledger discipline
 

@@ -95,6 +95,7 @@ Rules:
 - `FDR-295` The derived value formats the source's effective value as [Storage Rules](note-type-schemas.md#storage-rules) do (`NTS-120`, `NTS-128`); an `integer` field holds that text's numeric value.
 - `FDR-296` A field declaring `from_date` MUST NOT declare `computed`, `generated`, `default_value`, `const_value`, or `immutable: true`.
 - `FDR-297` When the source has no non-null effective value, the derived value is null.
+- `FDR-299` When the source holds a value that is not valid for its type, a writer MUST keep the stored derived value, and only the source has a result.
 - `FDR-298` Writers MUST store the derived value as `FDR-233` requires for `computed`, and a stored value differing from it is an `invalid_field_value` failure.
 
 ### Links to Enclosing Periods

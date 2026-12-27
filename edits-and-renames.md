@@ -7,7 +7,7 @@ audience: advanced
 
 # Edits and Renames
 
-Audience: tool authors writing to existing managed notes.
+Audience: tool authors writing managed notes.
 
 Authoritative for:
 
@@ -16,6 +16,8 @@ Authoritative for:
 - moving a note's own folder with it
 - re-filing notes whose storage patterns read an edited value
 - keeping both sides of an inverse field in step
+- creating a note and deleting one without breaking other notes
+- adding text under a heading
 
 See also:
 
@@ -26,7 +28,8 @@ See also:
 - [Migration Effects](migration-effects.md): moves caused by schema changes
 
 This is an optional writer contract. A tool that claims it gives these
-guarantees for every edit, rename, and move it performs on its own. Read-only
+guarantees for every creation, edit, rename, move, and hard deletion it performs
+on its own. Read-only
 validators are unaffected, and a collection declares nothing to benefit.
 
 ## Edit Fidelity
@@ -71,7 +74,7 @@ Rules:
 - `ER-3` A key the edit adds MUST follow the nearest present key that precedes it in the effective frontmatter's declared order, or end the frontmatter when no such key is present.
 - `ER-4` Removing a key MUST remove its entry and the comment lines directly above it, and nothing else.
 - `ER-5` An edit MUST keep the frontmatter delimiters, the line-ending convention, any byte-order mark, and the body unchanged.
-- `ER-6` An edit MUST NOT normalize, reorder, or materialize keys it does not assign, unless normalization was explicitly requested.
+- `ER-6` An edit MUST NOT normalize, reorder, or materialize keys it does not assign, unless normalization was explicitly requested or `FDR-69`, `FDR-233`, or `FDR-298` requires the value of the key.
 
 ## Inverse Links
 
@@ -133,7 +136,7 @@ Rules:
 - `ER-12` When an edit changes a value its note's effective storage rules read, the writer MUST move the note to the path those rules now resolve, keeping a free name under `NTS-183`.
 - `ER-13` Moving a note MUST also move every note whose storage resolves through it by `{field:folder}` or `{field:name}` (`NTS-184`, `NTS-186`), repeating until no further note moves.
 - `ER-14` An edit, rename, or move and every move and link rewrite it requires MUST be written atomically; when a target path is taken or any of them cannot be applied safely, the writer MUST write nothing and report why.
-- `ER-15` A writer SHOULD offer a preview listing the notes it will move and the links it will rewrite before writing.
+- `ER-15` A writer SHOULD offer a preview before writing, listing the notes it will create, move, change, or delete and the links it will rewrite.
 
 ## Note Folders
 
@@ -154,3 +157,85 @@ Rules:
 - `ER-16` When a note in its own folder moves to a path in its own folder, the writer MUST move every other file and subfolder of the old note folder with it, keeping each path relative to the note, unless the caller explicitly asks to move only the note.
 - `ER-17` `ER-7` to `ER-11` and `ER-14` MUST apply to every file a note-folder move carries as they apply to the note.
 - `ER-18` A writer whose change leaves other files in the folder a note left MUST list those files in its preview and report.
+
+## Creating a Note
+
+A new note can change what other notes say. Its links need their other side, a link
+that reached nothing can now reach it, and a name that was unique can become
+ambiguous. The writer settles all of this in the operation that creates the note.
+Its path and first values follow [Storage Rules](note-type-schemas.md#storage-rules)
+(`NTS-148` to `NTS-152`) and [Templates](relationships-headings-and-templates.md#templates).
+
+Creating the action `Send the offer` with `meeting: "[[Kickoff]]"` also adds the
+action to the list `actions` of `Kickoff`. When another meeting already lists
+`[[Send the offer]]`, two meetings claim an action that belongs to one, so the writer
+creates nothing and says why. A title such as `A/B testing`, filed as `A-B testing.md`,
+is stored, because the file name alone does not give it back.
+
+Rules:
+
+- `ER-28` A writer creating a note MUST store every value its caller gives, including a `title` that differs from the note's name part.
+- `ER-29` When the body of the template lacks an effective required H2, the writer MUST add that heading with an empty section, at the place `ER-41` gives.
+- `ER-30` Every link that a created note stores in a field with `inverse` counts as added under `ER-20` to `ER-26`.
+- `ER-31` When the creation makes a link in a field with `inverse` of another note reach the created note, and that other note is not logically deleted, the writer MUST make the created note link back to it.
+- `ER-32` When `ER-31` needs a second link in a field of `type: link`, the writer MUST write nothing and report why.
+- `ER-33` `ER-10`, `ER-11`, and `ER-14` MUST apply to a creation, so a link that reached another note before still reaches it.
+- `ER-34` When the created note would have a result of severity `error`, the writer MUST write nothing and report each value and name it still needs.
+
+## Deleting a Note
+
+Hard deletion removes the file (`MN-59`), and every link to it loses its target. A
+field with `inverse` holds one side of a relationship that ends with the note, so the
+writer removes that link. Any other link is text that its author wrote: it stays, and
+the caller decides with the list of these links in hand.
+
+Deleting the action `Send the offer` takes it out of the list `actions` of `Kickoff`.
+The sentence "See `[[Send the offer]]`" in another note stays, and the writer names
+it before it deletes anything.
+
+Rules:
+
+- `ER-35` A writer that hard-deletes a note MUST remove every link to it from the fields with `inverse` of all other notes, logically deleted ones included, and `ER-25` applies to a field that loses its last link.
+- `ER-36` The writer MUST NOT change another link that reached the deleted note.
+- `ER-37` Before it writes, the writer MUST list each link of `ER-36`, also one that would then reach another note, and each other file in the deleted note's own folder.
+- `ER-38` When that list is not empty, the writer MUST write nothing until its caller accepts it.
+- `ER-39` `ER-14` MUST apply to a hard deletion, and when the deletion would give another note a result of severity `error` for anything but a link on the accepted list, the writer MUST write nothing and report why.
+
+## Adding Text under a Heading
+
+A tool that captures a thought or logs an event adds text to a note that a person
+also writes. The text goes to the end of what stands directly under the heading,
+before its first subheading, and nothing else in the body changes. A type names its
+usual place with `capture_h2` (`RHT-303`).
+
+Adding `- Call Ana` under `Log` puts the item at the end of the list, above the
+subheading:
+
+<!-- typedmark-example: body: A note body before and after an item is added under a heading. -->
+```markdown
+## Log
+
+- Offer sent
+
+### Decisions
+```
+
+<!-- typedmark-example: body: The same body after the addition. -->
+```markdown
+## Log
+
+- Offer sent
+- Call Ana
+
+### Decisions
+```
+
+Rules:
+
+- `ER-40` Text added under a heading MUST follow the last non-blank line between that heading and the next heading of any level, or the heading itself when there is no such line; when the body has the heading more than once, the first one counts.
+- `ER-41` When the body lacks an H2 that the note type declares, the writer MUST add it before the first present H2 declared after it in the same list, or at the end of the body when there is none.
+- `ER-42` When the body lacks a heading that the note type does not declare, the writer MUST write nothing and report why, unless its caller asks for the heading and the note type permits it.
+- `ER-43` One blank line MUST separate the added text from the line before it and from a heading after it, except that no blank line separates a list from an added item of that list.
+- `ER-44` The writer MUST leave every other line of the body unchanged and use the line-ending convention of the note.
+- `ER-45` A heading in the added text MUST be deeper than the heading above it, and every heading, link, and marker that the body had MUST be read as before the write; otherwise the writer MUST write nothing and report why.
+- `ER-46` A writer MUST NOT add text inside an expansion, a tracked template region, or a preservation block; when `ER-40` gives such a place, the writer MUST write nothing and report why.
