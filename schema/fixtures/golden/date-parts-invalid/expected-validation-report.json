@@ -9,6 +9,15 @@
     {
       "code": "invalid_field_value",
       "severity": "error",
+      "path": "Reviews/No such day.md",
+      "rule_id": "FDR-13",
+      "message": "2026-13-45 is not a date. The stored week has no result of its own",
+      "note_type": "review",
+      "field": "day"
+    },
+    {
+      "code": "invalid_field_value",
+      "severity": "error",
       "path": "Weekly/2026/2026-W01.md",
       "rule_id": "FDR-298",
       "message": "week is 1, but week_start gives 01",
