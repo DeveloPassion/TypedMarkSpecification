@@ -1,0 +1,279 @@
+[
+  {
+    "name": "equals-reads-the-default",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-332",
+      "CM-331",
+      "CM-365"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "status",
+        "operator": "equals",
+        "value": "open"
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "status",
+          "as": "value"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md",
+          "value": null
+        },
+        {
+          "path": "Tasks/Stored.md",
+          "value": "open"
+        }
+      ]
+    }
+  },
+  {
+    "name": "regex-reads-the-default",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-340",
+      "CM-331",
+      "CM-365"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "status",
+        "operator": "regex",
+        "value": "op.*"
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "status",
+          "as": "value"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md",
+          "value": null
+        },
+        {
+          "path": "Tasks/Stored.md",
+          "value": "open"
+        }
+      ]
+    }
+  },
+  {
+    "name": "contains-any-reads-the-default",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-343",
+      "CM-331",
+      "CM-365"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "labels",
+        "operator": "contains_any",
+        "value": [
+          "phone",
+          "garden"
+        ]
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "labels",
+          "as": "value"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md",
+          "value": null
+        },
+        {
+          "path": "Tasks/Stored.md",
+          "value": [
+            "home",
+            "phone"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "contains-all-reads-the-default",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-344",
+      "CM-331",
+      "CM-365"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "labels",
+        "operator": "contains_all",
+        "value": [
+          "phone",
+          "home"
+        ]
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "labels",
+          "as": "value"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md",
+          "value": null
+        },
+        {
+          "path": "Tasks/Stored.md",
+          "value": [
+            "home",
+            "phone"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "ordering-reads-the-default",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-336",
+      "CM-331",
+      "CM-365"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "effort",
+        "operator": "less_than",
+        "value": 4
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "effort",
+          "as": "value"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md",
+          "value": null
+        },
+        {
+          "path": "Tasks/Stored.md",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "exists-reads-the-file",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-388",
+      "CM-365"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "status",
+        "operator": "exists",
+        "value": false
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        },
+        {
+          "kind": "field",
+          "field": "status",
+          "as": "value"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md",
+          "value": null
+        }
+      ]
+    }
+  }
+]

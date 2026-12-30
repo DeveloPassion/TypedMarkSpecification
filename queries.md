@@ -118,6 +118,35 @@ For example, this predicate selects notes under `Projects/` that carry either of
 }
 ```
 
+A field that a note omits can have a default value, and a query then gives three
+answers. The type `task` declares `status` with the default `open`, and the note
+`Call Ana` does not have the field:
+
+<!-- typedmark-example: artifact=query -->
+```json
+{
+  "specification_version": "0.5.0",
+  "note_types": ["task"],
+  "where": {
+    "kind": "all",
+    "predicates": [
+      {"kind": "field", "field": "status", "operator": "equals", "value": "open"},
+      {"kind": "field", "field": "status", "operator": "exists", "value": false}
+    ]
+  },
+  "select": [
+    {"kind": "path", "as": "path"},
+    {"kind": "field", "field": "status", "as": "status"}
+  ]
+}
+```
+
+- The filter reads the effective value, so `Call Ana` is open. Each operator but
+  `exists` does so.
+- `exists` reads the file, so `Call Ana` has no `status`. Both predicates match.
+- The projection gives the value in the file, so the column `status` of the row is null
+  (`CM-365`).
+
 Rules:
 
 - `CM-318` Predicate `kind` values in this specification version are exactly `all`, `any`, `not`, `path`, `field`, and `relationship`, plus `item` under [Task Items](items.md).
@@ -136,7 +165,7 @@ Rules:
 - `CM-330` An `exists` predicate's `value` MUST be a boolean.
 - `CM-388` An `exists` predicate's `value` MUST equal whether the complete field path is physically present in the candidate's current parsed frontmatter value.
 - `CM-331` A value predicate MUST evaluate to false when its field has no declared or Core effective contract or no effective value.
-- `CM-332` An `equals` predicate on a present field MUST compare its `value` under the field definition and equality rules `FDR-239` through `FDR-244`.
+- `CM-332` An `equals` predicate MUST compare its `value` with the effective value of the field, under the field definition and equality rules `FDR-239` through `FDR-244`.
 - `CM-333` An `equals` predicate with `value: null` MUST match an effective null value only when its field contract permits null.
 - `CM-334` The four ordering operators MUST be used only with `text`, `link`, `integer`, `number`, `checkbox`, `date`, `time`, or `datetime` fields.
 - `CM-401` An ordering predicate's comparison value MUST be non-null and valid for the field definition.
@@ -148,12 +177,12 @@ Rules:
 - `CM-338` An ordering predicate MUST evaluate to false for a null field value.
 - `CM-339` A field `regex` predicate MUST contain a non-empty ECMA-262 regular expression.
 - `CM-391` A field `regex` predicate MUST be used only with a `text` or `link` field.
-- `CM-340` A field `regex` predicate MUST match against the entire NFC-normalized stored string.
+- `CM-340` A field `regex` predicate MUST match against the entire NFC-normalized effective string.
 - `CM-341` A `contains_any` or `contains_all` predicate MUST contain a non-empty `value` list.
 - `CM-392` A `contains_any` or `contains_all` predicate MUST be used only with a `list` or `tags` field.
 - `CM-342` Every operand of a containment predicate MUST satisfy the applicable list-item or tag definition.
-- `CM-343` `contains_any` MUST match when at least one operand equals at least one stored entry under the applicable field-value equality rules.
-- `CM-344` `contains_all` MUST match when every operand equals at least one stored entry under the applicable field-value equality rules.
+- `CM-343` `contains_any` MUST match when at least one operand equals at least one entry of the effective value under the applicable field-value equality rules.
+- `CM-344` `contains_all` MUST match when every operand equals at least one entry of the effective value under the applicable field-value equality rules.
 - `CM-345` Query evaluation MUST fail when a field is declared on an evaluated candidate but the selected operator or operand is incompatible with that field definition.
 - `CM-346` Query evaluators MUST validate every child of an evaluated boolean predicate.
 - `CM-393` Query evaluators MUST NOT use short-circuiting to conceal an invalid child.

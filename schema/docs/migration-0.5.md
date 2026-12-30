@@ -25,6 +25,7 @@ No file has to change its shape, and the standard extension contracts stay at ve
 | Topic | Class | 0.5.0 text |
 | --- | --- | --- |
 | Wikilinks with an escaped pipe, or with spaces around the target | Breaking, manual | A backslash directly before the first pipe belongs to the separator, and white space around the target does not count ([Link Parsing](../../note-links.md#link-parsing), `NL-10`, `NL-43`). Such a link reached no note, and now reaches the note that it names, so its field or relationship can have a new finding. A link with a display text no longer reaches a note whose file name ends with a backslash; write a Markdown link to it. |
+| Filters on a field that a note omits | Clarification | `equals`, `regex`, `contains_any`, and `contains_all` read the effective value, so a default value can match ([Queries](../../queries.md#boolean-path-and-field-predicates), `CM-332`, `CM-340`, `CM-343`, `CM-344`). `exists` and a projection still read the file. |
 
 ## Ledger discipline
 
