@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: expansion-target-schema-invalid
 description: Relationship sources beside a note whose schema is invalid.
 extensions:

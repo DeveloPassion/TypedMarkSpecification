@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 dataset: notes
 description: Query concrete descendants through their effective schemas.
 row_identity: path
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [base]
   where:
     kind: field

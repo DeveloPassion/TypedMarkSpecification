@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: project-board
 description: Board layout without its required board configuration.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   select:
     - kind: field
       field: title

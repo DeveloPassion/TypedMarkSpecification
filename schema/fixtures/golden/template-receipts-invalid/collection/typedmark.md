@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: template-receipts-invalid
 description: Tracking receipts that are misplaced, malformed or missing.
 extensions:

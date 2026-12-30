@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A task with a status, a fixed stage and a manual order.
 storage: {folder_pattern: Tasks}
 frontmatter:

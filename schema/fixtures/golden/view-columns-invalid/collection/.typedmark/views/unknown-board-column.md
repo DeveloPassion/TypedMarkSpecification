@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: unknown-board-column
 description: The board column names no projected column.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   select:
     - {kind: path, as: path}

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A reference to an undeclared field.
 storage: {folder_pattern: ""}
 frontmatter:

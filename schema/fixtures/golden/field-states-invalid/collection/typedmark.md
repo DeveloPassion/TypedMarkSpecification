@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: field-states-invalid
 description: Lifecycle states must name allowed values.
 vocabularies:

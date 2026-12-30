@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Subject-first names independent of the title.
 storage:
   folder_pattern: notes

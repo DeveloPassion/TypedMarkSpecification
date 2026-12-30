@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: composition-provenance-invalid
 description: Cardinality and history conformance.
 extensions: {typedmark:systems: 0.1.0}

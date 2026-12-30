@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: breakdown
 description: A count with a done value.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   select:
     - {kind: field, field: title, as: title}

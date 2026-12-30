@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A date format that is not defined.
 storage: {folder_pattern: "{day:YY}", note_name_pattern: "{title}"}
 frontmatter:

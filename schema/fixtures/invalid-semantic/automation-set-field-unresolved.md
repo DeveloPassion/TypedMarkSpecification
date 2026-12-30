@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: set-unknown-project-field
 description: Demonstrate an unresolved automation field target.
 trigger:

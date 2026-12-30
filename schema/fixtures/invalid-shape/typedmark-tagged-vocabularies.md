@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: tagged-vocabularies
 description: An ordered-map tag is not a vocabulary mapping.
 vocabularies: !!omap []

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: schema-inheritance-invalid
 description: Each invalid schema has one inheritance or condition error.
 extensions:

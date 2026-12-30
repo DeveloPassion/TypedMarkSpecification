@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Declares a maximum below the minimum.
 storage: {folder_pattern: ""}
 relationships:

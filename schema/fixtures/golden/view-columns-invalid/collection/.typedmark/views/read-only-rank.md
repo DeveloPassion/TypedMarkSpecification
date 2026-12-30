@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: read-only-rank
 description: A board that writes nothing can use an immutable rank.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   select:
     - {kind: path, as: path}

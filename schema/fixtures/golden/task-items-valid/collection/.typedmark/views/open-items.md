@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: open-items
 description: Open checklist items of daily notes, read-only.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [daily-note]
   rows: items
   where: {kind: item, property: checked, operator: equals, value: false}

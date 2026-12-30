@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: diagnostic-example
 description: A collection configuring artifact diagnostic categories.
 validation_defaults:

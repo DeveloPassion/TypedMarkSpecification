@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: daily-review
 description: An automation with an inert editor preference.
 trigger:

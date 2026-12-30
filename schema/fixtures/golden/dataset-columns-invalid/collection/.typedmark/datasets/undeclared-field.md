@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 dataset: undeclared-field
 description: No admitted type declares an owner.
 row_identity: path
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   select:
     - {kind: path, as: path}

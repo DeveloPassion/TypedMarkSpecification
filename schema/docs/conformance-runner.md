@@ -27,7 +27,7 @@ not prescribe a command name, transport, or host application.
 | Operational failure | An adapter error, timeout, crash, or absence of a well-formed report is a failed run, not a fabricated validation result or a passing empty report. |
 
 For example, a harness can select the `instantiated_collection` vector from the
-`0.4.0` suite, copy its collection to a temporary directory, and request complete
+`0.5.0` suite, copy its collection to a temporary directory, and request complete
 evaluation. It passes the directory and evaluation context to the adapter,
 **not** the expected findings, `valid` value, or expected evaluated set.
 

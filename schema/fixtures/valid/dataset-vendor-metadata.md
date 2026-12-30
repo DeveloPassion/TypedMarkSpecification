@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 dataset: topics
 description: Topic paths with an inert display preference.
 row_identity: path
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [topic]
   select:
     - {kind: path, as: path}

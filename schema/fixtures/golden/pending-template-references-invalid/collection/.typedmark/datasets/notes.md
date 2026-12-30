@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 dataset: notes
 description: Published note paths.
 row_identity: path
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [note]
   select:
     - kind: path

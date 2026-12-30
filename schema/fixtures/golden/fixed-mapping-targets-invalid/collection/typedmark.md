@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: fixed-mapping-targets-invalid
 description: Fixed mappings need concrete note types.
 extensions:

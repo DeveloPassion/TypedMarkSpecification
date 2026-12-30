@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: relationship-kinds-invalid
 description: Hierarchy and dependency relationship kinds.
 ---

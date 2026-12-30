@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: add-project-watcher
 description: Demonstrate a list-item action without an item value.
 trigger:

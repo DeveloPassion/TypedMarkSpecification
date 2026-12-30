@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Task whose vocabulary-backed states are valid.
 storage: {folder_pattern: tasks, note_name_pattern: "{title}"}
 frontmatter:

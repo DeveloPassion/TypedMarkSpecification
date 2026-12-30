@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Meeting with two related_to fields admitting person.
 storage: {folder_pattern: meeting, note_name_pattern: "{title}"}
 relationships:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 extensions:
   example:review: 1.2.0
 name: golden-unsupported-required-extension

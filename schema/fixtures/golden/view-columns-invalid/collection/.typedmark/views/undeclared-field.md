@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: undeclared-field
 description: The query selects a field that tasks do not declare.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   select:
     - {kind: path, as: path}

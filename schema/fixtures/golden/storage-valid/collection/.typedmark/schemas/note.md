@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Concrete storage contract.
 extends: base
 property_sets: [path-fields]

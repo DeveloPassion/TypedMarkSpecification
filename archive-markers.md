@@ -37,7 +37,7 @@ every note under `Archives/`, and every note tagged `archived`, as archived:
 
 <!-- typedmark-example: artifact=typedmark -->
 ```yaml
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: archived-by-folder
 description: A collection whose tools archive notes by moving them.
 extensions:

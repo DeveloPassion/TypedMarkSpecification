@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 note_type: project
 description: Projects whose note folder switch is a boolean.
 storage:

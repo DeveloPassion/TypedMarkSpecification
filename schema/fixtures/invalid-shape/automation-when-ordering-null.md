@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: null-bound
 description: An ordering predicate with a null operand.
 trigger:

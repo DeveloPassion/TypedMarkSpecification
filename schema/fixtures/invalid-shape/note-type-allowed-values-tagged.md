@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Metadata aliases do not excuse invalid allowed entries.
 abstract: true
 x_vendor: &payload !!set {one: null}

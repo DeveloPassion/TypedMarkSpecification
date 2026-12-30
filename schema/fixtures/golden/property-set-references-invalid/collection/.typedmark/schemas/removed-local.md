@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Removes a field that only the type itself declares.
 storage: {folder_pattern: ""}
 frontmatter_remove: [local]

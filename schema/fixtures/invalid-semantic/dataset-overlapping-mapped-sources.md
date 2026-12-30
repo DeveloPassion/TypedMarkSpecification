@@ -1,10 +1,10 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 dataset: ambiguous-actions
 description: A mapped column with overlapping source domains.
 row_identity: path
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [project]
   select:
     - {kind: path, as: path}

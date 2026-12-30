@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A collectible item that can be lent or sold.
 frontmatter:
   copies: {type: integer, nullable: true}

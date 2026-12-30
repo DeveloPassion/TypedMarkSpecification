@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: authoring-tracking-invalid
 description: Independent declaration, structural, and drift findings.
 extensions:

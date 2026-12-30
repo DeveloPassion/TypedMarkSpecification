@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: derived-scaffold
 description: A system whose scaffold uses effective templates.
 version: 1.0.0

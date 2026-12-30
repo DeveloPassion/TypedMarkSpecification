@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: invalid-folder-scope
 description: A folder scope must select exactly one path matcher.
 folder_scopes:

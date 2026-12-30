@@ -1,7 +1,7 @@
 ---
 %YAML 1.1
 --- # YAML content starts here; the exact delimiter below ends frontmatter.
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Core numeric default conformance.
 abstract: true
 frontmatter:

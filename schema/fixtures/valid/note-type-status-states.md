@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 note_type: project
 description: Project whose status values carry lifecycle meaning.
 storage:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: newer-version-unknown-construct
 description: A newer patch version can add constructs that a tool does not know.
 extensions:

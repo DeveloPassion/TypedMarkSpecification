@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: One nullable field for each checked type.
 storage: {folder_pattern: ""}
 frontmatter:

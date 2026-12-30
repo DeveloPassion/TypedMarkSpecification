@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: default-property-set-missing
 description: One default property set does not exist.
 extensions:

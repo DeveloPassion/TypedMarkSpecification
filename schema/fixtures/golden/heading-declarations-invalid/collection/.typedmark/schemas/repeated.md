@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: One text as a string and as a mapping.
 storage: {folder_pattern: ""}
 headings:

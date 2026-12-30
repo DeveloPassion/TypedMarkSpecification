@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: history-order-valid
 description: History release precedence conformance.
 version: 1.0.0+linux

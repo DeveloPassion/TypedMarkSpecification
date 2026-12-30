@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: unset-immutable
 description: A field removal on an immutable field.
 trigger:

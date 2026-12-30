@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: work-breakdown
 description: Open tasks under their parents, with projects as context rows.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   note_types: [task]
   where: {kind: field, field: status, operator: equals, value: todo}
   select:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 property_set: location-context
 description: Location metadata for records stored under Meetings.
 frontmatter:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Conditions use effective comparisons and stored presence.
 storage:
   folder_pattern: Notes

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Declares task under both kinds, once through its abstract parent.
 storage: {folder_pattern: ""}
 relationships:

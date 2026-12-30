@@ -1,5 +1,5 @@
 ---
-specification_version: "0.4.0"
+specification_version: "0.5.0"
 note_type: "note"
 description: "A note with a nullable status."
 storage: {"folder_pattern":"Notes","note_name_pattern":"{title}"}

@@ -1,9 +1,9 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: broken-project-list
 description: Shape-valid view with an unresolved visible column.
 query:
-  specification_version: 0.4.0
+  specification_version: 0.5.0
   select:
     - kind: field
       field: title

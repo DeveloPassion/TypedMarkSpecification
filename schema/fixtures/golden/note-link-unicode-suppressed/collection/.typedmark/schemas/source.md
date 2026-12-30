@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Unicode internal links and independent URI fields.
 storage: {folder_pattern: Notes, note_name_pattern: '{title}'}
 frontmatter:

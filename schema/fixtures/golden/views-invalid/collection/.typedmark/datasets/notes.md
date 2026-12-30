@@ -1,7 +1,7 @@
 ---
-specification_version: "0.4.0"
+specification_version: "0.5.0"
 dataset: "notes"
 description: "Shared note rows."
 row_identity: "status"
-query: {"specification_version":"0.4.0","note_types":["note"],"select":[{"kind":"path","as":"path"},{"kind":"field","field":"status","as":"status"}]}
+query: {"specification_version":"0.5.0","note_types":["note"],"select":[{"kind":"path","as":"path"},{"kind":"field","field":"status","as":"status"}]}
 ---

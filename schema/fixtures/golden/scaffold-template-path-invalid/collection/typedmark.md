@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: scaffold-template-path-invalid
 description: A scaffold note whose template path repeats the metadata directory.
 metadata_directory: .meta

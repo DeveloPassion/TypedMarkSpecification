@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: example-system
 description: Example system with incomplete publisher metadata.
 publisher: {}

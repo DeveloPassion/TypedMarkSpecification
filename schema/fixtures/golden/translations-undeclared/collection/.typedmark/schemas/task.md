@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 label: Task
 description: Something to do in the garden.
 storage:

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Abstract base of every record.
 abstract: true
 storage: {folder_pattern: Records}

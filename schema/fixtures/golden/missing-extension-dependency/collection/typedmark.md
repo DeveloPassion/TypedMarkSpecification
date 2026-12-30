@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: golden-missing-extension-dependency
 description: missing extension dependency negotiation case.
 extensions: {"typedmark:views":"0.1.0"}

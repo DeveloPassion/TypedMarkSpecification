@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: invalid-hash-prefixed-mandatory-tag
 description: Invalid hash-prefixed mandatory tag.
 mandatory_tags:

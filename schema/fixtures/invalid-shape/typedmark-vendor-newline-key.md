@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: vendor-example
 description: Vendor metadata keys match as complete strings.
 "x_editor\n": blue

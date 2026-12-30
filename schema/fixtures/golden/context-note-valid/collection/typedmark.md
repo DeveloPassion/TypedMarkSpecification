@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: context-note-valid
 description: A shared query bound to the note containing each expansion.
 extensions:

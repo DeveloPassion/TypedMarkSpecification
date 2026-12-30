@@ -3,7 +3,7 @@ import { buildValidators } from "./validate-fixtures";
 
 const validators = buildValidators();
 const base = {
-  specification_version: "0.4.0",
+  specification_version: "0.5.0",
   description: "Core field cases.",
   storage: { folder_pattern: "", note_name_pattern: "{title}" },
 };

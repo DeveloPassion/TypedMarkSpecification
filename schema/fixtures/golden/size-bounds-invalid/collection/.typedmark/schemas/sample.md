@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A note with sized fields.
 frontmatter:
   code: {type: text, nullable: true, min: 2, max: 3}

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: close-task
 description: The same constructs on fields and types that support them.
 trigger:

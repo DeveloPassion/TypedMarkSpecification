@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: project-completed
 description: Archive a project when its status becomes done.
 priority: 100

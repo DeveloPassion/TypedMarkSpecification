@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: double-stamp
 description: Demonstrate a set_field with both a literal and a derived value.
 trigger:

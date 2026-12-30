@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 note_type: task
 description: Tasks that ask for their priority and effort when created.
 frontmatter:

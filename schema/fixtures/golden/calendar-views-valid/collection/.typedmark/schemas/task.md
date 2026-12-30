@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A task with scheduled, due, start and end dates.
 storage: {folder_pattern: Tasks}
 frontmatter:

@@ -18,16 +18,29 @@ See also:
 
 TypedMark is an open specification for typed Markdown note systems.
 
-**Current edition: 0.4.0.**
-It starts the `0.4` compatibility line, which adds file names that every system can
-hold and completes the contract for tools that write notes. A collection of `0.3` can
-stay as it is, or move by declaring `specification_version: 0.4.0`. The migration
-checklists of [0.4.0](schema/docs/migration-0.4.md), [0.3.0](schema/docs/migration-0.3.md),
+**Current edition: 0.5.0.**
+It starts the `0.5` compatibility line, which lets a view tick a checklist item and
+settles how links in tables are read. A collection of `0.4` can
+stay as it is, or move by declaring `specification_version: 0.5.0`. The migration
+checklists of [0.5.0](schema/docs/migration-0.5.md), [0.4.0](schema/docs/migration-0.4.md), [0.3.0](schema/docs/migration-0.3.md),
 and [0.2.0](schema/docs/migration-0.2.md) say what each step needs. The last editions of
 the former lines stay readable at the tags
+[0.4.0](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.4.0),
 [0.3.0](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.3.0),
 [0.2.0](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.2.0) and
 [0.1.2](https://github.com/DeveloPassion/TypedMarkSpecification/tree/0.1.2).
+
+### Changes in 0.5.0
+
+- A table, list, or cards view can let people tick a checklist item, or change its
+  status ([Task Items](items.md), optional extension).
+- A wikilink in a table, such as `[[Hub\|the hub]]`, and one with spaces around its
+  target reach their note.
+- A collection keeps the name of its own metadata directory when one of its systems is
+  updated or added.
+- The link of a `note_field` expansion follows a rename (optional writer contract).
+- A filter reads the default value of an absent field in each operator but `exists`, and
+  an expansion of a number that is too large fails.
 
 ### Changes in 0.4.0
 

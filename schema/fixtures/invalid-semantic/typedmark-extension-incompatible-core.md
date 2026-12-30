@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: extension-example
 description: A known extension excludes an applicable artifact's core line.
 extensions:

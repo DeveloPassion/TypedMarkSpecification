@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 automation: stamp-completion
 description: Record the date a project first becomes done.
 trigger:

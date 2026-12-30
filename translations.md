@@ -38,7 +38,7 @@ the same language, for example one from each system that it combines. This is
 
 <!-- typedmark-example: artifact=translation -->
 ```yaml
-specification_version: 0.4.0
+specification_version: 0.5.0
 translation: garden-fr
 locale: fr
 description: French texts of the garden collection.

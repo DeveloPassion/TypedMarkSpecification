@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: A note with constrained lists.
 frontmatter:
   sizes: {type: list, nullable: true, items: {type: text}, allowed_values: [small, large]}

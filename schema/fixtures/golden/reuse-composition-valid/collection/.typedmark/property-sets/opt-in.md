@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 property_set: opt-in
 description: Concrete opt-in definitions.
 frontmatter:

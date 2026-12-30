@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 property_set: tracked-template
 description: Property set that wrongly declares template-region receipts.
 frontmatter:

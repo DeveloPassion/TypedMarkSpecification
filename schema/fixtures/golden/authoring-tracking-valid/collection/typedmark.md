@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 name: authoring-tracking
 description: Stateless authoring validation and source-preserving template tracking.
 extensions:

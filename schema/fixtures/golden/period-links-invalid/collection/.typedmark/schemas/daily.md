@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 description: Daily notes naming their ISO week note and their month note.
 frontmatter:
   date: {type: date, nullable: false}

@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: topics
 description: Topic paths with inert editor metadata.
 dataset: topics

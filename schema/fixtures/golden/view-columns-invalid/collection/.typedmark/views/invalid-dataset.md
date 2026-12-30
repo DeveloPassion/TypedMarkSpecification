@@ -1,5 +1,5 @@
 ---
-specification_version: 0.4.0
+specification_version: 0.5.0
 view: invalid-dataset
 description: The dataset exists but cannot be evaluated.
 dataset: no-identity
