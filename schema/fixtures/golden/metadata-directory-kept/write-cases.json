@@ -4,6 +4,7 @@
     "rules": [
       "SCE-112",
       "SCE-115",
+      "SCE-192",
       "SCE-198"
     ],
     "operation": {
@@ -15,7 +16,8 @@
       "typedmark.md": "---\nspecification_version: 0.5.0\nname: my-journal\ndescription: A collection with a visible metadata directory.\nmetadata_directory: _types # seen by the sync tool\nextensions:\n  typedmark:systems: 0.1.0\ncomposition:\n  sources:\n    - name: journal\n      version: 1.1.0\n---\n",
       "_types/schemas/entry.md": "---\ndescription: A dated entry with a mood.\nfrontmatter:\n  title:\n    type: text\n  mood:\n    nullable: true\n    type: text\nspecification_version: 0.5.0\nstorage:\n  folder_pattern: Entries\n  note_name_pattern: \"{title}\"\n---\n\n# Entry\n",
       "_types/schemas/place.md": "---\ndescription: A place that entries mention.\nspecification_version: 0.5.0\nstorage:\n  folder_pattern: Places\n---\n",
-      "Entries/First.md": "---\nnote_type: entry\ntitle: First\nmood: null\n---\nA day.\n"
+      "Entries/First.md": "---\nnote_type: entry\ntitle: First\nmood: null\n---\nA day.\n",
+      "_types/licenses/journal/source.md": "---\nname: journal\nversion: 1.1.0\n---\n"
     }
   },
   {

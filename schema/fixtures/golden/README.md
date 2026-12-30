@@ -325,13 +325,15 @@ Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
 | Vector | Behavior exercised |
 | --- | --- |
 | `note-link-separators-valid` | Wikilinks with an escaped pipe or with spaces around the target, in a table, in text, and in a field. A rename changes only their target. |
-| `note-link-separators-invalid` | Two backslashes, or one without a display text: a backslash of the target. |
+| `note-link-separators-invalid` | A backslash that belongs to the target: two of them, or one without a display text. A target of only spaces, and a space before the anchor. |
 | `note-link-file-names-valid` | Wikilinks by name with `.md`: after the name pass and before the alias pass, with a tiebreaker and with `targets`. A rename keeps the extension, or makes a path. |
 | `note-link-file-names-invalid` | Two notes with the file name, another case of the extension, a Markdown link from another folder, and a note that `targets` leaves out. |
-| `query-effective-values-valid` | Each value predicate matches the default value of a field that a note omits, `exists` does not, and the projection is null. |
-| `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. |
+| `query-effective-values-valid` | Each value predicate matches the default value of a field that a note omits, `exists` does not, and the projection is null. `equals` with null matches an omitted nullable field. |
+| `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. An integer in a `number` field is rendered as its binary64 value. |
+| `link-names-rewritten` | A link by alias gets the file name. A field with `targets` gets a path when only the field would find the note. |
 | `expansion-links-renamed` | A rename and a new note with the name of a link change the target of the link in a start marker, and nothing else there. A marker in a code block and a link that reaches nothing stay. |
 | `metadata-directory-kept` | A collection with `_types` updates one system and adds another one, each with its own name for that directory. The two systems cannot be composed into a new collection. |
-| `task-item-status-valid` | Views that may write `status` and `checked`. A tick changes one character, refreshes `updated_at` and an `auto` expansion, and writes nothing into another text. |
+| `task-item-status-valid` | Views that may write `status` and `checked`. A tick changes one character, refreshes `updated_at` and an `auto` expansion, and writes nothing into another text. Also a note that lists its own items, a byte-order mark, an omitted `updated_at`, and a type of the `0.4` line. |
+| `task-item-code-points-valid` | A status is one code point as the file stores it, so an emoji of two is none. |
 | `task-item-status-invalid` | `writable: true` on another item property and on a field. |
 | `task-item-status-older-line-invalid` | A view of the `0.4` line with a `writable` presented field. |

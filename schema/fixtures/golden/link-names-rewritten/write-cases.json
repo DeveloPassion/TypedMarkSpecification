@@ -1,0 +1,57 @@
+[
+  {
+    "name": "a-link-by-alias-gets-the-file-name",
+    "rules": [
+      "ER-9",
+      "ER-10",
+      "ER-33"
+    ],
+    "operation": {
+      "kind": "create_note",
+      "note_type": "page",
+      "values": {
+        "title": "Yard"
+      }
+    },
+    "expected_files": {
+      "Pages/Yard.md": "---\nnote_type: page\ntitle: Yard\n---\n",
+      "Memos/Memo.md": "---\nnote_type: memo\ntitle: Memo\nhub: \"[[Garden]]\"\nany_note: \"[[Garden]]\"\n---\n[[Garden|a]] [[Garden#Part|b]]\n"
+    }
+  },
+  {
+    "name": "a-free-name-stays-a-name",
+    "rules": [
+      "ER-7",
+      "ER-9",
+      "FDR-163"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Garden.md",
+      "to": "Hubs/Orchard.md"
+    },
+    "expected_files": {
+      "Hubs/Garden.md": null,
+      "Hubs/Orchard.md": "---\nnote_type: hub\naliases: [Yard]\n---\n# Part\n",
+      "Memos/Memo.md": "---\nnote_type: memo\ntitle: Memo\nhub: \"[[Orchard]]\"\nany_note: \"[[Orchard]]\"\n---\n[[Orchard|a]] [[Yard#Part|b]]\n"
+    }
+  },
+  {
+    "name": "a-name-that-only-the-field-finds-becomes-a-path",
+    "rules": [
+      "ER-7",
+      "ER-9",
+      "FDR-163"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Garden.md",
+      "to": "Hubs/Center.md"
+    },
+    "expected_files": {
+      "Hubs/Garden.md": null,
+      "Hubs/Center.md": "---\nnote_type: hub\naliases: [Yard]\n---\n# Part\n",
+      "Memos/Memo.md": "---\nnote_type: memo\ntitle: Memo\nhub: \"[[Hubs/Center]]\"\nany_note: \"[[Hubs/Center]]\"\n---\n[[Hubs/Center|a]] [[Yard#Part|b]]\n"
+    }
+  }
+]

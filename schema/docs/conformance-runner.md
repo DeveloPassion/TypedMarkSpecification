@@ -142,7 +142,7 @@ operation and the rules that decide it.
 | `compose_systems` | The `systems` are composed into a new collection. |
 
 The systems are folders below `systems/`, beside `collection/`. The harness writes the
-files of `changed_after_read` after the tool has read the collection, and before the
+files of `changed_after_read`, or removes those with null, after the tool has read the collection, and before the
 operation. `now` is the time of the write; without it, no expected text holds a time. A tool that writes the
 same instant in another form, such as `Z` for `+00:00`, passes too, and so does
 one that starts a root-relative path of a wikilink with `/`.

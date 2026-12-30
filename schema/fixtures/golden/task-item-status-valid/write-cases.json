@@ -212,5 +212,149 @@
       "checked": true
     },
     "expected_refusal": "RHT-160"
+  },
+  {
+    "name": "an-expansion-in-the-same-note-and-an-omitted-time",
+    "rules": [
+      "ITM-23",
+      "ER-3",
+      "ER-47",
+      "FDR-69"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Logs/Own list.md",
+      "line": 11,
+      "checked": true
+    },
+    "expected_files": {
+      "Logs/Own list.md": "---\nnote_type: log\ntitle: Own list\nupdated_at: 2026-12-30T10:00:00+00:00\nmood: calm\n---\n<!-- typedmark:expansion {\"id\":\"own\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"query\",\"query\":{\"specification_version\":\"0.5.0\",\"note_types\":[\"log\"],\"rows\":\"items\",\"where\":{\"kind\":\"all\",\"predicates\":[{\"kind\":\"path\",\"operator\":\"equals\",\"value\":\"Logs/Own list.md\"},{\"kind\":\"item\",\"property\":\"checked\",\"operator\":\"equals\",\"value\":false}]},\"select\":[{\"kind\":\"item\",\"property\":\"text\",\"as\":\"item\"}]},\"column\":\"item\"},\"render\":{\"item\":\"* ${value}\"}} -->\n* Sweep the floor\n<!-- /typedmark:expansion -->\n\n- [x] Water the plants\n- [ ] Sweep the floor\n"
+    }
+  },
+  {
+    "name": "a-byte-order-mark-and-other-line-endings",
+    "rules": [
+      "ITM-23",
+      "ER-5"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Logs/Windows.md",
+      "line": 6,
+      "checked": true
+    },
+    "expected_files": {
+      "Logs/Windows.md": "﻿---\r\nnote_type: log\r\nupdated_at: 2026-12-30T10:00:00+00:00\r\n---\r\n- [x] First\r\n- [x] Second\r\n"
+    }
+  },
+  {
+    "name": "a-type-of-an-older-line-without-a-write-time",
+    "rules": [
+      "ITM-20",
+      "MN-303"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "checked": true
+    },
+    "expected_files": {
+      "Older/Call.md": "---\nnote_type: older-log\n---\n- [x] Call Ana\n"
+    }
+  },
+  {
+    "name": "a-status-of-one-large-code-point",
+    "rules": [
+      "ITM-6",
+      "ITM-20"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "status": "🔥"
+    },
+    "expected_files": {
+      "Older/Call.md": "---\nnote_type: older-log\n---\n- [🔥] Call Ana\n"
+    }
+  },
+  {
+    "name": "two-code-points-are-no-status",
+    "rules": [
+      "ITM-6",
+      "ITM-20"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "status": "⏸️"
+    },
+    "expected_refusal": "ITM-20"
+  },
+  {
+    "name": "an-opening-bracket-is-no-new-status",
+    "rules": [
+      "ITM-20"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "status": "["
+    },
+    "expected_refusal": "ITM-20"
+  },
+  {
+    "name": "a-backslash-is-no-new-status",
+    "rules": [
+      "ITM-20"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "status": "\\"
+    },
+    "expected_refusal": "ITM-20"
+  },
+  {
+    "name": "a-backtick-is-no-new-status",
+    "rules": [
+      "ITM-20"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "status": "`"
+    },
+    "expected_refusal": "ITM-20"
+  },
+  {
+    "name": "a-note-that-is-gone",
+    "rules": [
+      "ITM-22"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "changed_after_read": {
+      "Older/Call.md": null
+    },
+    "operation": {
+      "kind": "set_item",
+      "path": "Older/Call.md",
+      "line": 4,
+      "checked": true
+    },
+    "expected_refusal": "ITM-22"
   }
 ]

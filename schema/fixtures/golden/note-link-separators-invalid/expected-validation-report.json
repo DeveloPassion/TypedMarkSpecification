@@ -27,6 +27,24 @@
     {
       "code": "invalid_relationship_instance",
       "severity": "error",
+      "path": "Memos/Space before the anchor.md",
+      "rule_id": "RHT-31",
+      "message": "The space before the anchor belongs to the target.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "Memos/Spaces before the separator.md",
+      "rule_id": "RHT-31",
+      "message": "A target of only spaces stays as it is, and names no note.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
       "path": "Memos/Two backslashes.md",
       "rule_id": "RHT-31",
       "message": "Only one backslash belongs to the separator.",

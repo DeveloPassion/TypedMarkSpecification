@@ -176,7 +176,7 @@ The equivalent view source reuses a visible column from the saved `project-board
 ```
 
 A number is rendered from its binary64 value, also an integer in a field of the type
-`number`. An integer with 400 digits has no finite one, so its expansion fails and nothing
+`number`: `9007199254740993` gives `9007199254740992` there. An integer with 400 digits has no finite one, so its expansion fails and nothing
 is written. In a field of the type `integer`, the same value is rendered with all of its digits.
 
 Rules:
@@ -187,7 +187,7 @@ Rules:
 - `RHT-113` Every source evaluation MUST produce an ordered sequence containing zero or more strings.
 - `RHT-114` A string source value MUST contribute that string unchanged.
 - `RHT-115` A boolean source value MUST contribute `true` or `false` in lowercase.
-- `RHT-116` An integer source value MUST use the integer representation defined by `SCE-85` in [Systems, Composition, and Evolution](systems-composition-evolution.md).
+- `RHT-116` An integer source value MUST use the integer representation defined by `SCE-85` in [Systems, Composition, and Evolution](systems-composition-evolution.md), except one whose field or list item has the type `number`, to which `RHT-117` applies.
 - `RHT-117` A number source value MUST use the number representation defined by `SCE-86` in [Systems, Composition, and Evolution](systems-composition-evolution.md), and one without a finite IEEE 754 binary64 value MUST make source evaluation fail.
 - `RHT-118` An absent or null source value MUST produce an empty sequence.
 - `RHT-119` A sequence source value MUST contribute its scalar entries in sequence order using `RHT-114` through `RHT-117`.

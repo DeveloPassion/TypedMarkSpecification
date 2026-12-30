@@ -173,7 +173,7 @@ Composition is a build-time operation. A composing tool loads the source systems
 
 Two sources usually both have a `LICENSE` file at their root. The result keeps them apart, one folder for each source. A collection from `para-system` and `@acme/meetings` holds `.typedmark/licenses/para-system/LICENSE` and `.typedmark/licenses/@acme/meetings/LICENSE`.
 
-The ordered list of source systems and their resolved versions is the collection's composition lineage, recorded in `typedmark.md` `composition`, defined in [Collection Model](collection-model.md). The lineage is both provenance and the reproducible recipe: re-running composition over the same sources at the same versions reconstructs the same result.
+The ordered list of source systems and their resolved versions is the collection's composition lineage, recorded in `typedmark.md` `composition`, defined in [Collection Model](collection-model.md). The lineage is both provenance and the reproducible recipe: recomposing the same sources at the same versions, under the metadata directory of the collection, gives the same result. When the sources have different names for that directory, only the existing collection can be recomposed (`SCE-198`), because a new one needs sources with one name (`SCE-58`).
 
 Rules:
 
@@ -213,7 +213,7 @@ Rules:
 - `SCE-173` A composing tool MUST report each vendor-metadata key that a replacement removes.
 - `SCE-165` When any two sources that contribute the same keyed artifact declare different values at one vendor-metadata key, `EXT-28` in [Extensions and Capabilities](extensions.md) applies, unless the local collection's artifact replaces them.
 - `SCE-58` When sources are composed into a new collection or system, the `metadata_directory` of all sources and of the target MUST be identical; a mismatch is a composition error.
-- `SCE-198` An update of a system, the addition of a system, and a recomposition under `SCE-73` MUST keep the `metadata_directory` of the existing collection, and MUST match each file below the metadata directory of a source with the file at the same path below the metadata directory of the collection.
+- `SCE-198` An update of a system, the addition of a system, and a recomposition under `SCE-73` MUST keep the `metadata_directory` of the existing collection, and MUST compare and write each artifact that a source contributes to the merge below that directory, at the path that the artifact has below the metadata directory of the source; `SCE-191` to `SCE-193` place the license files.
 - `SCE-59` `typedmark.md` `default_property_sets` merge by concatenation in merge order with duplicate identifiers removed, keeping the first occurrence.
 - `SCE-60` A source's `default_property_sets` are scoped to that source: they apply only to the note types whose winning schema was contributed by that source, so one source's defaults MUST NOT silently change the effective schemas of another source's note types.
 - `SCE-61` A composing tool MUST materialize that scoping using the existing composition constructs: for each concrete note type in the composed result, every merged default property set that is named neither in the defaults of the source that contributed the winning schema for that note type nor in the target collection's own `default_property_sets` MUST be added to that note type's `exclude_property_sets`, preserving any exclusions the schema already declares.
@@ -457,7 +457,7 @@ Rules:
 
 ## Composition Provenance
 
-`typedmark.md` can define `composition` to record the systems this collection's structure was composed from. The lineage is both provenance and the reproducible recipe: re-composing the same sources at the same versions reconstructs the same collection. It is also the input the update flow uses to migrate a collection to newer system versions. System composition, its deterministic merge semantics, and the migration flow are defined in [Systems, Composition, and Evolution](systems-composition-evolution.md).
+`typedmark.md` can define `composition` to record the systems this collection's structure was composed from. The lineage is both provenance and the reproducible recipe: recomposing the same sources at the same versions, under the metadata directory of the collection, gives the same artifacts again. It is also the input the update flow uses to migrate a collection to newer system versions. System composition, its deterministic merge semantics, and the migration flow are defined in [Systems, Composition, and Evolution](systems-composition-evolution.md).
 
 This is an advanced system concern. Hand-authored Core Profile collections omit `composition`.
 

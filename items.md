@@ -69,6 +69,8 @@ Rules:
 A task item is a list item whose first line starts with a bracketed status
 character. Any single character is a status, as editors use `[/]` for started
 or `[-]` for cancelled. A space means open and anything else means checked.
+Many emoji are one code point, but some are two, such as a pause sign with a variation
+selector. A line with such a sign in the brackets is not a task item.
 Items nested in other items or in block quotes count; lines in code blocks do
 not. In this note body, the three list lines are task items and the line in
 the fenced code block is not:
@@ -88,7 +90,7 @@ the fenced code block is not:
 
 Rules:
 
-- `ITM-6` A task item MUST be a list item under CommonMark 0.31.2 block structure whose first line of content begins with `[`, exactly one character other than `]` or a line ending, and `]`, followed by a space, a tab, or the end of that line.
+- `ITM-6` A task item MUST be a list item under CommonMark 0.31.2 block structure whose first line of content begins with `[`, exactly one Unicode code point, as the file stores it, other than `]` or a line ending, and `]`, followed by a space, a tab, or the end of that line.
 - `ITM-7` Only the note body MUST be parsed for task items, and list items that the block structure places inside code blocks or HTML blocks MUST NOT be task items.
 - `ITM-8` An item's `status` MUST be its bracketed character, and its `checked` MUST be `false` exactly when that character is a space.
 - `ITM-9` An item's `text` MUST be the remainder of its first line after the closing bracket and the whitespace that follows it, without trailing whitespace, as unrendered Markdown source.
@@ -167,15 +169,16 @@ lines. A tick changes the line as follows:
 
 A status such as `/` or `-` counts as checked (`ITM-8`). To clear it gives a space, as for
 `x`, and to check it changes nothing, so a tick never replaces a status that says more. A
-person who wants `x` there changes the `status`. An item in the region of an `auto` or
+person who wants `x` there changes the `status`. An opening bracket, a backslash, or a backtick as the status could
+turn later text of the line into a link or code, so no writer sets one. An item in the region of an `auto` or
 `manual` expansion is a copy, and stays read-only (`RHT-160`). The text of an item, new items, moves, and
 removals are not in this contract. Neither are ids, inline fields, and schemas for
 items: a line that needs them can be a note.
 
 Rules:
 
-- `ITM-20` A writer MAY change the `status` of a task item, and the new status MUST be one character that `ITM-6` allows.
+- `ITM-20` A writer MAY change the `status` of a task item, also in a note whose type declares an older line, and the new status MUST be one character that `ITM-6` allows, other than `[`, `\`, and a backtick.
 - `ITM-21` The writer MUST name the item by the path of its note, a digest of all bytes of the note file that it read, and the item's `line`.
-- `ITM-22` When the note file has other bytes than the digest names, or no task item starts on that `line`, the writer MUST write nothing and report why, and MUST NOT look for the item elsewhere.
-- `ITM-23` The change MUST replace only the character between the brackets and leave every other byte of the body, and it is an edit of the note to which `MN-303`, `ER-1`, `ER-14`, and `ER-47` apply.
+- `ITM-22` When the note file is gone or has other bytes than the digest names, or no task item starts on that `line`, the writer MUST write nothing and report why, and MUST NOT look for the item elsewhere.
+- `ITM-23` The change MUST replace only the character between the brackets and leave every other byte of the body, except in the regions that `ER-47` refreshes, and it is an edit of the note to which `MN-303`, `FDR-69`, `ER-1` to `ER-6`, `ER-14`, and `ER-47` apply.
 - `ITM-24` Writing `checked` MUST write the status `x` for `true` on an unchecked item and a space for `false` on a checked item, and MUST write nothing when the item has that `checked` value already.

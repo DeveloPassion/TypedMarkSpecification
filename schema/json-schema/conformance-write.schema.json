@@ -13,10 +13,10 @@
       "rules": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/rule" } },
       "now": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
       "changed_after_read": {
-        "$comment": "Files that the harness writes after the tool has read the collection and before the operation.",
+        "$comment": "Files that the harness writes, or with null removes, after the tool has read the collection and before the operation.",
         "type": "object",
         "minProperties": 1,
-        "additionalProperties": { "type": "string" }
+        "additionalProperties": { "type": ["string", "null"] }
       },
       "operation": {
         "oneOf": [

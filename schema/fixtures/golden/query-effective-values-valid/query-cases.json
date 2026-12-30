@@ -275,5 +275,40 @@
         }
       ]
     }
+  },
+  {
+    "name": "equals-null-matches-an-omitted-nullable-field",
+    "query_version": "0.1.0",
+    "rules": [
+      "CM-331",
+      "CM-332",
+      "CM-333"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "task"
+      ],
+      "where": {
+        "kind": "field",
+        "field": "due",
+        "operator": "equals",
+        "value": null
+      },
+      "select": [
+        {
+          "kind": "path",
+          "as": "path"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "path": "Tasks/Omitted.md"
+        }
+      ]
+    }
   }
 ]

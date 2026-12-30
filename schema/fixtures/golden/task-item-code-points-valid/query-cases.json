@@ -1,0 +1,74 @@
+[
+  {
+    "name": "one-code-point-as-stored",
+    "query_version": "0.1.0",
+    "rules": [
+      "ITM-6",
+      "ITM-8"
+    ],
+    "query": {
+      "specification_version": "0.5.0",
+      "note_types": [
+        "log"
+      ],
+      "rows": "items",
+      "select": [
+        {
+          "kind": "item",
+          "property": "line",
+          "as": "line"
+        },
+        {
+          "kind": "item",
+          "property": "status",
+          "as": "status"
+        },
+        {
+          "kind": "item",
+          "property": "checked",
+          "as": "checked"
+        },
+        {
+          "kind": "item",
+          "property": "text",
+          "as": "text"
+        }
+      ]
+    },
+    "expected_result": {
+      "evaluation": "complete",
+      "rows": [
+        {
+          "line": 4,
+          "status": "🔥",
+          "checked": true,
+          "text": "Above the basic plane"
+        },
+        {
+          "line": 6,
+          "status": "⏸",
+          "checked": true,
+          "text": "Pause sign alone"
+        },
+        {
+          "line": 8,
+          "status": "é",
+          "checked": true,
+          "text": "Letter with its accent"
+        },
+        {
+          "line": 9,
+          "status": "`",
+          "checked": true,
+          "text": "Backtick"
+        },
+        {
+          "line": 10,
+          "status": "[",
+          "checked": true,
+          "text": "Opening bracket"
+        }
+      ]
+    }
+  }
+]

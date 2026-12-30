@@ -6,4 +6,5 @@ frontmatter:
   status: {type: text, default_value: open}
   labels: {type: list, items: {type: text}, default_value: [home, phone]}
   effort: {type: integer, default_value: 3}
+  due: {type: date, nullable: true}
 ---

@@ -106,8 +106,9 @@ Rules:
 Renaming or moving a note must not break the links that reach it. Every link
 that resolved to the note is rewritten to resolve to its new path, changing
 only the target: the link keeps its form, label, anchor, and embed marker. A
-name link stays a name when the new name is unambiguous, and becomes a path
-otherwise. Links to other notes keep resolving to the notes they reached
+link by name, by `id`, or by an alias gets the file name when that name reaches the note, and
+becomes a path otherwise. In a field with `targets`, the name must also reach it for a
+reader that does not know the field. Links to other notes keep resolving to the notes they reached
 before, including relative links inside the moved note itself.
 
 Renaming `Projects/Launch.md` to `Projects/Go-live.md` rewrites
@@ -122,10 +123,10 @@ Rules:
 
 - `ER-7` Renaming or moving a note MUST rewrite every internal note link, in frontmatter or in a body, that resolved to the note before the change, so that it resolves to the note at its new path.
 - `ER-8` A rewritten link MUST keep its form, display text, anchor, and embed marker, a wikilink MUST also keep its separator and the white space that `NL-43` leaves out, a path target MUST keep its relative or root-relative style, and a path target, or a name target that resolved through the file-name pass of `NL-18`, MUST keep the presence or absence of its `.md` extension.
-- `ER-9` A rewritten name target MUST stay a name when the new name resolves to the note from the containing note, and MUST otherwise become a root-relative path.
+- `ER-9` A rewritten name target MUST become the file name that the note or asset has after the change, for a note without `.md` unless `ER-8` keeps it, when that name resolves to it from the containing note, and in a field with `targets` also without the limit of `FDR-163`; it MUST otherwise become a root-relative path.
 - `ER-10` Every other link that resolved before the change MUST still resolve to the same note or file afterwards, rewritten as `ER-8` and `ER-9` describe when the change would otherwise break or redirect it.
 - `ER-11` Links that did not resolve before the change, including ambiguous ones, MUST NOT be rewritten.
-- `ER-49` `ER-7` to `ER-11`, also where `ER-17` and `ER-33` apply them, MUST cover the link in the `note` key of a `note_field` source of an expansion in a note, and the writer MUST change nothing in that start marker but the target of the link.
+- `ER-49` `ER-7` to `ER-11`, also where `ER-17` and `ER-33` apply them, `ER-36`, and `ER-37` MUST cover the link in the `note` key of a `note_field` source of an expansion in a note, and the writer MUST change nothing in that start marker but the target of the link.
 
 ## Re-filing
 
