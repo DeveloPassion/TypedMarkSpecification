@@ -53,5 +53,42 @@
       "Hubs/Center.md": "---\nnote_type: hub\naliases: [Yard]\n---\n# Part\n",
       "Memos/Memo.md": "---\nnote_type: memo\ntitle: Memo\nhub: \"[[Hubs/Center]]\"\nany_note: \"[[Hubs/Center]]\"\n---\n[[Hubs/Center|a]] [[Yard#Part|b]]\n"
     }
+  },
+  {
+    "name": "a-path-gets-the-extension-when-it-needs-it",
+    "rules": [
+      "ER-7",
+      "ER-8",
+      "NL-17"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Shed.md",
+      "to": "Hubs/AGENTS.md.md"
+    },
+    "expected_files": {
+      "Hubs/Shed.md": null,
+      "Hubs/AGENTS.md.md": "---\nnote_type: hub\n---\n",
+      "Pages/Paths.md": "---\nnote_type: page\ntitle: Paths\n---\n[[Hubs/AGENTS.md.md|a]] [b](../Hubs/AGENTS.md.md) [[Notes.md|c]]\n"
+    }
+  },
+  {
+    "name": "a-name-that-ends-in-md-becomes-a-path-with-the-extension",
+    "rules": [
+      "ER-9",
+      "ER-10",
+      "ER-33"
+    ],
+    "operation": {
+      "kind": "create_note",
+      "note_type": "page",
+      "values": {
+        "title": "Notes.md"
+      }
+    },
+    "expected_files": {
+      "Pages/Notes.md.md": "---\nnote_type: page\ntitle: Notes.md\n---\n",
+      "Pages/Paths.md": "---\nnote_type: page\ntitle: Paths\n---\n[[Hubs/Shed|a]] [b](../Hubs/Shed) [[Hubs/Notes.md.md|c]]\n"
+    }
   }
 ]
