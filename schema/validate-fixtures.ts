@@ -134,6 +134,7 @@ export function buildValidators(): Record<string, ValidateFunction> {
     ...ARTIFACT_SCHEMAS,
     "conformance-vector": "conformance-vector.schema.json",
     "conformance-query": "conformance-query.schema.json",
+    "conformance-write": "conformance-write.schema.json",
   })) {
     const validate = ajv.getSchema(idsByFile[file]!);
     if (!validate) throw new Error(`schema ${file} did not compile`);
@@ -443,6 +444,58 @@ function validateQueryCases(path: string, validators: Record<string, ValidateFun
   }
 }
 
+/** The shapes of a system that a writer case names, so a broken input does not pass for a refusal of the operation. */
+function validateSystem(root: string, label: string, validators: Record<string, ValidateFunction>, failures: string[]): void {
+  if (!existsSync(join(root, "typedmark.md"))) {
+    failures.push(`${label}: missing typedmark.md`);
+    return;
+  }
+  const configuration = extractFrontmatter(readUtf8File(join(root, "typedmark.md")));
+  validateShape(validators.typedmark!, configuration, `${label}/typedmark.md`, failures);
+  const metadataRoot = join(root, String(objectValue(configuration)?.metadata_directory ?? ".typedmark"));
+  const schemaRoot = join(metadataRoot, "schemas");
+  if (!existsSync(schemaRoot)) failures.push(`${label}: missing ${relative(root, schemaRoot).split(sep).join("/")}/`);
+  else
+    for (const path of collectFiles(schemaRoot))
+      validateShape(validators["note-type"]!, extractFrontmatter(readUtf8File(path)), `${label}/${basename(path)}`, failures);
+  const historyPath = join(metadataRoot, "history.md");
+  if (existsSync(historyPath)) validateShape(validators.history!, extractFrontmatter(readUtf8File(historyPath)), `${label}/history.md`, failures);
+}
+
+function validateWriteCases(vectorRoot: string, validators: Record<string, ValidateFunction>, failures: string[]): void {
+  const path = join(vectorRoot, "write-cases.json");
+  const systems = new Set<string>();
+  try {
+    if (existsSync(path)) {
+      const cases = JSON.parse(readUtf8File(path));
+      const before = failures.length;
+      validateShape(validators["conformance-write"]!, cases, path, failures);
+      if (failures.length !== before) return;
+      const names = new Set<string>();
+      for (const entry of cases) {
+        const label = `${path}/${entry.name}`;
+        if (names.has(entry.name)) failures.push(`${path}: duplicate write case name ${entry.name}`);
+        names.add(entry.name);
+        for (const rule of [...entry.rules, ...(entry.expected_refusal ? [entry.expected_refusal] : [])]) validateRuleReference(rule, label, failures);
+        const { from, to, system, systems: composed = [], kind, path: note } = entry.operation;
+        for (const name of [...(kind === "update_system" ? [from, to] : []), ...(system ? [system] : []), ...composed]) systems.add(name);
+        if (note !== undefined && !existsSync(join(vectorRoot, "collection", note))) failures.push(`${label}: the collection has no ${note}`);
+        for (const [file, text] of Object.entries(entry.expected_files ?? {})) {
+          const present = join(vectorRoot, "collection", file);
+          const current = existsSync(present) ? readUtf8File(present) : null;
+          if (text === current) failures.push(`${label}: ${file} is expected as it is; leave it out`);
+        }
+      }
+    }
+    const systemsRoot = join(vectorRoot, "systems");
+    const present = existsSync(systemsRoot) ? readdirSync(systemsRoot) : [];
+    for (const name of present) if (!systems.has(name)) failures.push(`${systemsRoot}: no write case uses ${name}`);
+    for (const name of systems) validateSystem(join(systemsRoot, name), `${systemsRoot}/${name}`, validators, failures);
+  } catch (error) {
+    failures.push(`${path}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
 export function validateGoldenVectors(validators: Record<string, ValidateFunction>, failures: string[], goldenDirectory = GOLDEN_DIR): number {
   if (!existsSync(goldenDirectory)) {
     failures.push("golden fixtures: expected schema/fixtures/golden to exist");
@@ -490,6 +543,7 @@ export function validateGoldenVectors(validators: Record<string, ValidateFunctio
     validateShape(validators.typedmark!, typedmark, `golden/${vector}/collection/typedmark.md`, failures);
     validateExpectedReportCoverage(report, typedmark, `golden/${vector}`, failures);
     validateQueryCases(join(vectorRoot, "query-cases.json"), validators, failures);
+    validateWriteCases(vectorRoot, validators, failures);
 
     const contextPath = join(vectorRoot, "vector.json");
     if (existsSync(contextPath)) {

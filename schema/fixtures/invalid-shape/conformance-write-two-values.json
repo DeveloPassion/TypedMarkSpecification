@@ -1,0 +1,8 @@
+[
+  {
+    "name": "status-and-checked",
+    "rules": ["ITM-6"],
+    "operation": { "kind": "set_item", "path": "Daily.md", "line": 1, "status": "x", "checked": true },
+    "expected_files": {}
+  }
+]

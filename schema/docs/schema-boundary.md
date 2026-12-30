@@ -9,14 +9,15 @@ The prose specification is the single source of truth. The schemas complement it
 and never override it: where a schema and the specification disagree, the
 specification wins and the schema has a bug.
 
-`conformance-vector.schema.json` and `conformance-query.schema.json` are separate
-harness schemas for the non-normative `vector.json` setup and `query-cases.json`
-cases described in the
+`conformance-vector.schema.json`, `conformance-query.schema.json`, and
+`conformance-write.schema.json` are separate
+harness schemas for the non-normative `vector.json` setup, and the `query-cases.json`
+and `write-cases.json` cases described in the
 [conformance runner guide](conformance-runner.md#explicit-negotiation-context).
 They do not define governed collection artifacts. The fixture gate checks
 shape, declared requirements, disjointness, expected evaluated sets, query-case
 names, rule references, and projected columns. Actual adapter capabilities,
-scope selection, query results, and expected semantic failures are checked by
+scope selection, query results, written files, and expected semantic failures are checked by
 the executable runner.
 
 ## Artifact map

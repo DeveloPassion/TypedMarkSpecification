@@ -1,0 +1,16 @@
+[
+  {
+    "name": "rename-with-one-link",
+    "rules": ["ER-7"],
+    "operation": { "kind": "rename_note", "path": "Hub.md", "to": "Center.md" },
+    "expected_files": { "Hub.md": null, "Center.md": "The hub.\n", "Memo.md": "See [[Center]].\n" }
+  },
+  {
+    "name": "item-of-another-text",
+    "rules": ["ITM-6"],
+    "now": "2026-12-30T10:00:00Z",
+    "changed_after_read": { "Daily.md": "- [ ] New\n- [ ] Old\n" },
+    "operation": { "kind": "set_item", "path": "Daily.md", "line": 1, "status": "x" },
+    "expected_refusal": "ITM-6"
+  }
+]

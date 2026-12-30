@@ -124,6 +124,38 @@ conditional conversion failure, and invalid boolean children. Its collection is
 Core-only; each standalone operation supplies its own exact query-contract
 version. Query execution does not add a collection extension declaration.
 
+### Writer cases
+
+A vector can include `write-cases.json` beside `collection/`, validated by
+`conformance-write.schema.json`. It is non-normative harness data like the query
+cases. A tool that does not write, or that lacks the operation of a case, records the
+case as not run. Each case starts from a new copy of the collection and names one
+operation and the rules that decide it.
+
+| Operation | What the harness asks for |
+| --- | --- |
+| `rename_note` | The note at `path` gets the path `to`. |
+| `create_note` | A note of `note_type` with `values`, at the path that its type gives. |
+| `set_item` | The checklist item at `line` of the note at `path` gets a `status`, or a `checked` value as a view writes it. |
+| `update_system` | The collection moves from the system release `from` to the release `to`. |
+| `add_system` | The collection gets `system` as one more source. |
+| `compose_systems` | The `systems` are composed into a new collection. |
+
+The systems are folders below `systems/`, beside `collection/`. The harness writes the
+files of `changed_after_read` after the tool has read the collection, and before the
+operation. `now` is the time of the write; without it, no expected text holds a time.
+
+Each case has exactly one outcome. `expected_files` has the complete text of each file
+that the operation adds or changes, and null for a file that is gone. Every other file of the
+collection keeps its bytes. Notes are compared byte by byte, and governed artifacts
+under canonical comparison (`SCE-71`), because a tool can write an artifact in its canonical form
+or keep the layout of its author. `expected_refusal` names the rule for which the
+tool writes nothing; then the collection keeps all its bytes. A tool that reports another rule for a refusal still
+passes when it writes nothing and says why.
+
+The fixture gate checks shapes, names, rule references, and that each named note and
+system exists. It does not run the operation.
+
 ### Governed query consumers
 
 `views-valid` declares Queries and Views and contains a dataset, dataset-backed
@@ -193,9 +225,7 @@ each run. Identical snapshots and evaluation contexts should reproduce the same
 machine-stable report, independently of traversal order and message language.
 
 Read-only validation does not supply missing clock- or randomness-generated
-values. A future writer vector needs explicit controlled time/randomness and
-expected before/after files under its writer contract; it is not a validation
-vector. Cases depending on filesystem metadata likewise need that metadata
+values. A [writer case](#writer-cases) that needs a time names it. No case needs a random value yet. Cases depending on filesystem metadata likewise need that metadata
 controlled by the harness rather than inherited accidentally from checkout. `CM-622`
 has no vector for that reason: two names that differ only in their Unicode form do
 not survive a checkout on every file system.

@@ -10,6 +10,9 @@ Each directory is one self-contained validation vector:
 - Optional `query-cases.json` records standalone descriptors, exact operation
   versions, rule references, and normalized expected query outcomes under the
   [query runner guide](../../docs/conformance-runner.md#standalone-query-cases).
+- Optional `write-cases.json` records writer operations with the files that they change,
+  or the rule for which a tool writes nothing, under the
+  [writer case guide](../../docs/conformance-runner.md#writer-cases). The systems that they use are in `systems/`.
 
 Implementations should compare every machine-stable report field and the
 canonical result order. The `message` strings are illustrative; `CR-36` makes

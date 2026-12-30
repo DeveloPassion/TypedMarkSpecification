@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://developassion.github.io/TypedMarkSpecification/schema/conformance-write.schema.json",
+  "title": "Non-normative writer conformance cases",
+  "description": "Harness data outside the collection. Each case starts from the untouched collection; the operations name what a tool is asked to do, not a wire contract. See schema/docs/conformance-runner.md.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["name", "rules", "operation"],
+    "properties": {
+      "name": { "$ref": "defs.schema.json#/$defs/slug" },
+      "rules": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/rule" } },
+      "now": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+      "changed_after_read": {
+        "$comment": "Files that the harness writes after the tool has read the collection and before the operation.",
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": { "type": "string" }
+      },
+      "operation": {
+        "oneOf": [
+          { "$ref": "#/$defs/rename_note" },
+          { "$ref": "#/$defs/create_note" },
+          { "$ref": "#/$defs/set_item" },
+          { "$ref": "#/$defs/update_system" },
+          { "$ref": "#/$defs/add_system" },
+          { "$ref": "#/$defs/compose_systems" }
+        ]
+      },
+      "expected_files": {
+        "$comment": "The complete text of each file that the operation adds or changes, and null for one that it removes.",
+        "type": "object",
+        "additionalProperties": { "type": ["string", "null"] }
+      },
+      "expected_refusal": { "$ref": "#/$defs/rule" }
+    },
+    "additionalProperties": false,
+    "oneOf": [ { "required": ["expected_files"], "not": { "required": ["expected_refusal"] } }, { "required": ["expected_refusal"], "not": { "required": ["expected_files"] } } ]
+  },
+  "$defs": {
+    "rule": { "type": "string", "pattern": "^[A-Z]{2,3}-[1-9][0-9]*$" },
+    "path": { "$ref": "defs.schema.json#/$defs/non_empty_string" },
+    "rename_note": {
+      "type": "object", "required": ["kind", "path", "to"],
+      "properties": { "kind": { "const": "rename_note" }, "path": { "$ref": "#/$defs/path" }, "to": { "$ref": "#/$defs/path" } },
+      "additionalProperties": false
+    },
+    "create_note": {
+      "type": "object", "required": ["kind", "note_type", "values"],
+      "properties": { "kind": { "const": "create_note" }, "note_type": { "$ref": "defs.schema.json#/$defs/slug" }, "values": { "type": "object" } },
+      "additionalProperties": false
+    },
+    "set_item": {
+      "type": "object", "required": ["kind", "path", "line"],
+      "properties": {
+        "kind": { "const": "set_item" },
+        "path": { "$ref": "#/$defs/path" },
+        "line": { "type": "integer", "minimum": 1 },
+        "status": { "type": "string" },
+        "checked": { "type": "boolean" }
+      },
+      "additionalProperties": false,
+      "oneOf": [ { "required": ["status"] }, { "required": ["checked"] } ]
+    },
+    "update_system": {
+      "type": "object", "required": ["kind", "from", "to"],
+      "properties": { "kind": { "const": "update_system" }, "from": { "$ref": "#/$defs/system" }, "to": { "$ref": "#/$defs/system" } },
+      "additionalProperties": false
+    },
+    "add_system": {
+      "type": "object", "required": ["kind", "system"],
+      "properties": { "kind": { "const": "add_system" }, "system": { "$ref": "#/$defs/system" } },
+      "additionalProperties": false
+    },
+    "compose_systems": {
+      "type": "object", "required": ["kind", "systems"],
+      "properties": { "kind": { "const": "compose_systems" }, "systems": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/system" } } },
+      "additionalProperties": false
+    },
+    "system": {
+      "$comment": "The name of a folder below systems/, beside collection/.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    }
+  }
+}

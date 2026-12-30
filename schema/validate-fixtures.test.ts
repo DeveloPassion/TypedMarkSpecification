@@ -249,6 +249,52 @@ describe("golden query cases", () => {
   });
 });
 
+describe("golden writer cases", () => {
+  function checkWriteCases(cases: unknown, systems: Record<string, string> = {}): string {
+    const root = join(import.meta.dir, `.fixture-test-${crypto.randomUUID()}`);
+    try {
+      const vector = join(root, "write");
+      cpSync(join(import.meta.dir, "fixtures", "golden", "core-valid"), vector, { recursive: true });
+      writeFileSync(join(vector, "collection", "Hub.md"), "The hub.\n");
+      writeFileSync(join(vector, "write-cases.json"), JSON.stringify(cases));
+      for (const [name, text] of Object.entries(systems)) {
+        mkdirSync(join(vector, "systems", name), { recursive: true });
+        writeFileSync(join(vector, "systems", name, "typedmark.md"), text);
+      }
+      const failures: string[] = [];
+      validateGoldenVectors(validators, failures, root);
+      return failures.join("\n");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+  const writeCase = {
+    name: "rename",
+    rules: ["ER-7"],
+    operation: { kind: "rename_note", path: "Hub.md", to: "Center.md" },
+    expected_files: { "Hub.md": null, "Center.md": "The hub.\n" },
+  };
+  test("accepts a case with the files that change", () => {
+    expect(checkWriteCases([writeCase])).toBe("");
+  });
+  test("rejects two outcomes, duplicate names, and unknown rules", () => {
+    expect(checkWriteCases([{ ...writeCase, expected_refusal: "ER-14" }])).toContain("write-cases.json");
+    expect(checkWriteCases([writeCase, writeCase])).toContain("duplicate");
+    expect(checkWriteCases([{ ...writeCase, rules: ["ER-999999"] }])).toContain("ER-999999");
+  });
+  test("rejects a missing note and a file that does not change", () => {
+    expect(checkWriteCases([{ ...writeCase, operation: { ...writeCase.operation, path: "None.md" } }])).toContain("has no None.md");
+    expect(checkWriteCases([{ ...writeCase, expected_files: { "Hub.md": "The hub.\n" } }])).toContain("leave it out");
+  });
+  test("checks the systems that the cases name, and rejects one that no case uses", () => {
+    const adding = { ...writeCase, operation: { kind: "add_system", system: "library" } };
+    const system = "---\nspecification_version: 0.5.0\nname: library\n---\n";
+    expect(checkWriteCases([adding])).toContain("library: missing typedmark.md");
+    expect(checkWriteCases([adding], { library: system })).toContain("description");
+    expect(checkWriteCases([writeCase], { library: system })).toContain("no write case uses library");
+  });
+});
+
 describe("golden notes with unparseable frontmatter", () => {
   function check(expectFinding: boolean): string[] {
     const root = join(import.meta.dir, `.fixture-test-${crypto.randomUUID()}`);
