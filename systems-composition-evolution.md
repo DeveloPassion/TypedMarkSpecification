@@ -191,6 +191,13 @@ Rules:
 
 The inputs to composition are the ordered source systems from `composition.sources` plus the local artifacts authored directly in the target collection. The merge is a deterministic ordered fold.
 
+The name of the metadata directory is a choice of the collection. A person can give it a
+visible name, so that a sync tool copies it. When the next release of a system brings
+`.typedmark/schemas/task.md`, a collection with `metadata_directory: _types` compares it with
+`_types/schemas/task.md`, and writes it there. Only the place of files is translated. A
+value in an artifact that spells the directory of the system, such as an `assets_directory`
+below it, stays as it is written.
+
 A template belongs with the schema it was written for. When `team` replaces the `task` schema of `personal` and ships no `templates/task.md`, the template of `personal` is left out, and new tasks start from the state that the schema of `team` gives.
 
 Rules:
@@ -205,7 +212,8 @@ Rules:
 - `SCE-164` Replacement under `SCE-57` removes a vendor-metadata key that only a replaced artifact declares.
 - `SCE-173` A composing tool MUST report each vendor-metadata key that a replacement removes.
 - `SCE-165` When any two sources that contribute the same keyed artifact declare different values at one vendor-metadata key, `EXT-28` in [Extensions and Capabilities](extensions.md) applies, unless the local collection's artifact replaces them.
-- `SCE-58` `typedmark.md` `metadata_directory` MUST be identical across all sources and the target; a mismatch is a composition error.
+- `SCE-58` When sources are composed into a new collection or system, the `metadata_directory` of all sources and of the target MUST be identical; a mismatch is a composition error.
+- `SCE-198` An update of a system, the addition of a system, and a recomposition under `SCE-73` MUST keep the `metadata_directory` of the existing collection, and MUST match each file below the metadata directory of a source with the file at the same path below the metadata directory of the collection.
 - `SCE-59` `typedmark.md` `default_property_sets` merge by concatenation in merge order with duplicate identifiers removed, keeping the first occurrence.
 - `SCE-60` A source's `default_property_sets` are scoped to that source: they apply only to the note types whose winning schema was contributed by that source, so one source's defaults MUST NOT silently change the effective schemas of another source's note types.
 - `SCE-61` A composing tool MUST materialize that scoping using the existing composition constructs: for each concrete note type in the composed result, every merged default property set that is named neither in the defaults of the source that contributed the winning schema for that note type nor in the target collection's own `default_property_sets` MUST be added to that note type's `exclude_property_sets`, preserving any exclusions the schema already declares.

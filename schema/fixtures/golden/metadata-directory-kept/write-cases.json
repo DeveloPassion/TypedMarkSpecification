@@ -1,0 +1,52 @@
+[
+  {
+    "name": "update-keeps-the-name",
+    "rules": [
+      "SCE-112",
+      "SCE-115",
+      "SCE-198"
+    ],
+    "operation": {
+      "kind": "update_system",
+      "from": "journal-1.0.0",
+      "to": "journal-1.1.0"
+    },
+    "expected_files": {
+      "typedmark.md": "---\nspecification_version: 0.5.0\nname: my-journal\ndescription: A collection with a visible metadata directory.\nmetadata_directory: _types # seen by the sync tool\nextensions:\n  typedmark:systems: 0.1.0\ncomposition:\n  sources:\n    - name: journal\n      version: 1.1.0\n---\n",
+      "_types/schemas/entry.md": "---\ndescription: A dated entry with a mood.\nfrontmatter:\n  title:\n    type: text\n  mood:\n    nullable: true\n    type: text\nspecification_version: 0.5.0\nstorage:\n  folder_pattern: Entries\n  note_name_pattern: \"{title}\"\n---\n\n# Entry\n",
+      "_types/schemas/place.md": "---\ndescription: A place that entries mention.\nspecification_version: 0.5.0\nstorage:\n  folder_pattern: Places\n---\n",
+      "Entries/First.md": "---\nnote_type: entry\ntitle: First\nmood: null\n---\nA day.\n"
+    }
+  },
+  {
+    "name": "addition-keeps-the-name",
+    "rules": [
+      "SCE-52",
+      "SCE-192",
+      "SCE-198"
+    ],
+    "operation": {
+      "kind": "add_system",
+      "system": "library-1.0.0"
+    },
+    "expected_files": {
+      "typedmark.md": "---\nspecification_version: 0.5.0\nname: my-journal\ndescription: A collection with a visible metadata directory.\nmetadata_directory: _types # seen by the sync tool\nextensions:\n  typedmark:systems: 0.1.0\ncomposition:\n  sources:\n    - name: journal\n      version: 1.0.0\n    - name: library\n      version: 1.0.0\n---\n",
+      "_types/schemas/book.md": "---\ndescription: A book.\nspecification_version: 0.5.0\nstorage:\n  folder_pattern: Books\n---\n",
+      "_types/licenses/library/source.md": "---\nname: library\nversion: 1.0.0\n---\n"
+    }
+  },
+  {
+    "name": "new-collection-needs-one-name",
+    "rules": [
+      "SCE-58"
+    ],
+    "operation": {
+      "kind": "compose_systems",
+      "systems": [
+        "journal-1.1.0",
+        "library-1.0.0"
+      ]
+    },
+    "expected_refusal": "SCE-58"
+  }
+]

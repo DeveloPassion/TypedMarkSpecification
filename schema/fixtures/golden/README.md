@@ -329,3 +329,4 @@ Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
 | `query-effective-values-valid` | Each value predicate matches the default value of a field that a note omits, `exists` does not, and the projection is null. |
 | `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. |
 | `expansion-links-renamed` | A rename and a new note with the name of a link change the target of the link in a start marker, and nothing else there. A marker in a code block and a link that reaches nothing stay. |
+| `metadata-directory-kept` | A collection with `_types` updates one system and adds another one, each with its own name for that directory. The two systems cannot be composed into a new collection. |

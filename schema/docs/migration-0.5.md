@@ -28,6 +28,7 @@ No file has to change its shape, and the standard extension contracts stay at ve
 | Filters on a field that a note omits | Clarification | `equals`, `regex`, `contains_any`, and `contains_all` read the effective value, so a default value can match ([Queries](../../queries.md#boolean-path-and-field-predicates), `CM-332`, `CM-340`, `CM-343`, `CM-344`). `exists` and a projection still read the file. |
 | Expansion of a number that is too large | Clarification | A value of a `number` field without a finite binary64 value makes the expansion fail, and nothing is written ([Content Expansion](../../content-expansion.md#sources-and-rendering), `RHT-117`). An integer that needs all of its digits belongs in a field of the type `integer`. |
 | Link of a `note_field` expansion | Breaking, tools | Collections do not change. A tool that claims the optional writer contract now also rewrites the link in the start marker, when a note gets another path or name, or when a new note would take the link ([Edits and Renames](../../edits-and-renames.md#renames-and-moves), `ER-49`). |
+| Another name for the metadata directory than the system has | Relaxing | A collection keeps its own `metadata_directory` when one of its systems is updated or added ([Composition Merge Semantics](../../systems-composition-evolution.md#composition-merge-semantics), `SCE-198`). Before, a different name stopped the update. Sources that are composed into a new collection still need one name (`SCE-58`). |
 
 ## Ledger discipline
 
