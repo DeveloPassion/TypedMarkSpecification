@@ -1,0 +1,216 @@
+[
+  {
+    "name": "check-an-open-item",
+    "rules": [
+      "ITM-23",
+      "ITM-24",
+      "MN-303",
+      "ER-47"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 9,
+      "checked": true
+    },
+    "expected_files": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-30T10:00:00+00:00\nenergy:   3\n---\n## Today\n\n- [x] Call Ana\n  * [x] Find   the number  \n- [/] Draft the newsletter\n\n> 1. [ ] Call Ana\n",
+      "Pages/Open items.md": "---\nnote_type: page\n---\n<!-- typedmark:expansion {\"id\":\"open\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"query\",\"query\":{\"specification_version\":\"0.5.0\",\"note_types\":[\"daily-note\"],\"rows\":\"items\",\"where\":{\"kind\":\"item\",\"property\":\"checked\",\"operator\":\"equals\",\"value\":false},\"select\":[{\"kind\":\"item\",\"property\":\"text\",\"as\":\"item\"}]},\"column\":\"item\"},\"render\":{\"item\":\"- [ ] ${value}\"}} -->\n- [ ] Call Ana\n<!-- /typedmark:expansion -->\n"
+    }
+  },
+  {
+    "name": "check-the-second-of-two-equal-items",
+    "rules": [
+      "ITM-21",
+      "ITM-23"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 13,
+      "checked": true
+    },
+    "expected_files": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-30T10:00:00+00:00\nenergy:   3\n---\n## Today\n\n- [ ] Call Ana\n  * [x] Find   the number  \n- [/] Draft the newsletter\n\n> 1. [x] Call Ana\n",
+      "Pages/Open items.md": "---\nnote_type: page\n---\n<!-- typedmark:expansion {\"id\":\"open\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"query\",\"query\":{\"specification_version\":\"0.5.0\",\"note_types\":[\"daily-note\"],\"rows\":\"items\",\"where\":{\"kind\":\"item\",\"property\":\"checked\",\"operator\":\"equals\",\"value\":false},\"select\":[{\"kind\":\"item\",\"property\":\"text\",\"as\":\"item\"}]},\"column\":\"item\"},\"render\":{\"item\":\"- [ ] ${value}\"}} -->\n- [ ] Call Ana\n<!-- /typedmark:expansion -->\n"
+    }
+  },
+  {
+    "name": "clear-a-checked-item",
+    "rules": [
+      "ITM-23",
+      "ITM-24",
+      "ER-47"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 10,
+      "checked": false
+    },
+    "expected_files": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-30T10:00:00+00:00\nenergy:   3\n---\n## Today\n\n- [ ] Call Ana\n  * [ ] Find   the number  \n- [/] Draft the newsletter\n\n> 1. [ ] Call Ana\n",
+      "Pages/Open items.md": "---\nnote_type: page\n---\n<!-- typedmark:expansion {\"id\":\"open\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"query\",\"query\":{\"specification_version\":\"0.5.0\",\"note_types\":[\"daily-note\"],\"rows\":\"items\",\"where\":{\"kind\":\"item\",\"property\":\"checked\",\"operator\":\"equals\",\"value\":false},\"select\":[{\"kind\":\"item\",\"property\":\"text\",\"as\":\"item\"}]},\"column\":\"item\"},\"render\":{\"item\":\"- [ ] ${value}\"}} -->\n- [ ] Call Ana\n- [ ] Find   the number\n- [ ] Call Ana\n<!-- /typedmark:expansion -->\n"
+    }
+  },
+  {
+    "name": "clear-a-started-item",
+    "rules": [
+      "ITM-24"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 11,
+      "checked": false
+    },
+    "expected_files": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-30T10:00:00+00:00\nenergy:   3\n---\n## Today\n\n- [ ] Call Ana\n  * [x] Find   the number  \n- [ ] Draft the newsletter\n\n> 1. [ ] Call Ana\n",
+      "Pages/Open items.md": "---\nnote_type: page\n---\n<!-- typedmark:expansion {\"id\":\"open\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"query\",\"query\":{\"specification_version\":\"0.5.0\",\"note_types\":[\"daily-note\"],\"rows\":\"items\",\"where\":{\"kind\":\"item\",\"property\":\"checked\",\"operator\":\"equals\",\"value\":false},\"select\":[{\"kind\":\"item\",\"property\":\"text\",\"as\":\"item\"}]},\"column\":\"item\"},\"render\":{\"item\":\"- [ ] ${value}\"}} -->\n- [ ] Call Ana\n- [ ] Draft the newsletter\n- [ ] Call Ana\n<!-- /typedmark:expansion -->\n"
+    }
+  },
+  {
+    "name": "check-a-started-item",
+    "rules": [
+      "ITM-24",
+      "MN-304"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 11,
+      "checked": true
+    },
+    "expected_files": {}
+  },
+  {
+    "name": "clear-an-open-item",
+    "rules": [
+      "ITM-24",
+      "MN-304"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 9,
+      "checked": false
+    },
+    "expected_files": {}
+  },
+  {
+    "name": "set-another-status",
+    "rules": [
+      "ITM-20",
+      "ITM-23"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 11,
+      "status": "-"
+    },
+    "expected_files": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-30T10:00:00+00:00\nenergy:   3\n---\n## Today\n\n- [ ] Call Ana\n  * [x] Find   the number  \n- [-] Draft the newsletter\n\n> 1. [ ] Call Ana\n"
+    }
+  },
+  {
+    "name": "a-closing-bracket-is-no-status",
+    "rules": [
+      "ITM-20",
+      "ITM-6"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 9,
+      "status": "]"
+    },
+    "expected_refusal": "ITM-20"
+  },
+  {
+    "name": "two-characters-are-no-status",
+    "rules": [
+      "ITM-20",
+      "ITM-6"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 9,
+      "status": "xx"
+    },
+    "expected_refusal": "ITM-20"
+  },
+  {
+    "name": "a-line-without-an-item",
+    "rules": [
+      "ITM-22"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 7,
+      "checked": true
+    },
+    "expected_refusal": "ITM-22"
+  },
+  {
+    "name": "a-note-with-another-text",
+    "rules": [
+      "ITM-22"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "changed_after_read": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-01T08:00:00+00:00\nenergy:   3\n---\n- [ ] A new item\n\n## Today\n\n- [ ] Call Ana\n  * [x] Find   the number  \n- [/] Draft the newsletter\n\n> 1. [ ] Call Ana\n"
+    },
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 9,
+      "checked": true
+    },
+    "expected_refusal": "ITM-22"
+  },
+  {
+    "name": "another-text-after-the-item",
+    "rules": [
+      "ITM-21",
+      "ITM-22"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "changed_after_read": {
+      "Daily/Monday.md": "---\n# The day\nnote_type: daily-note\nupdated_at: 2026-12-01T08:00:00+00:00\nenergy:   3\n---\n## Today\n\n- [ ] Call Ana\n  * [x] Find   the number  \n- [/] Draft the newsletter\n\n> 1. [ ] Call Ana\n\nThe end.\n"
+    },
+    "operation": {
+      "kind": "set_item",
+      "path": "Daily/Monday.md",
+      "line": 9,
+      "checked": true
+    },
+    "expected_refusal": "ITM-22"
+  },
+  {
+    "name": "an-item-in-an-expansion",
+    "rules": [
+      "RHT-160"
+    ],
+    "now": "2026-12-30T10:00:00Z",
+    "operation": {
+      "kind": "set_item",
+      "path": "Pages/Open items.md",
+      "line": 5,
+      "checked": true
+    },
+    "expected_refusal": "RHT-160"
+  }
+]

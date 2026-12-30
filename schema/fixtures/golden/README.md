@@ -330,3 +330,6 @@ Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
 | `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. |
 | `expansion-links-renamed` | A rename and a new note with the name of a link change the target of the link in a start marker, and nothing else there. A marker in a code block and a link that reaches nothing stay. |
 | `metadata-directory-kept` | A collection with `_types` updates one system and adds another one, each with its own name for that directory. The two systems cannot be composed into a new collection. |
+| `task-item-status-valid` | Views that may write `status` and `checked`. A tick changes one character, refreshes `updated_at` and an `auto` expansion, and writes nothing into another text. |
+| `task-item-status-invalid` | `writable: true` on another item property and on a field. |
+| `task-item-status-older-line-invalid` | A view of the `0.4` line with a `writable` presented field. |

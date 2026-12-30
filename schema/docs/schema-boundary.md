@@ -159,7 +159,8 @@ These rules are normative but cannot (or should not) be expressed in JSON Schema
   and which notes are left out because their own model cannot be resolved, and why
 - task-item semantics: item recognition in the note body, item property
   values, `item` predicates and projections only with `rows: items`, item
-  operand compatibility, line-order tie-breaking, and read-only item views
+  operand compatibility, line-order tie-breaking, the item columns that a view may
+  write, and the change of a status
 - dataset semantics: query-version agreement, projection-contract resolution,
   row-identity validity and uniqueness, source-backed/read-only classification,
   reference resolution, and schema-evolution compatibility

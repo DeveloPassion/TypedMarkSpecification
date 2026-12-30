@@ -202,6 +202,11 @@
         },
         "label": {
           "$ref": "defs.schema.json#/$defs/non_empty_string"
+        },
+        "writable": {
+          "$comment": "Only for an item projection of status or checked (CM-626); the projection is semantic.",
+          "type": "boolean",
+          "default": false
         }
       },
       "additionalProperties": false

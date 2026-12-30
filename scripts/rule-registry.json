@@ -1,7 +1,7 @@
 {
   "prefixes": {
     "FND": { "page": "foundations.md", "last": 97 },
-    "CM": { "page": "collection-model.md", "last": 625 },
+    "CM": { "page": "collection-model.md", "last": 626 },
     "NTS": { "page": "note-type-schemas.md", "last": 201 },
     "FDR": { "page": "field-definition-reference.md", "last": 299 },
     "MN": { "page": "managed-notes-and-properties.md", "last": 322 },
@@ -15,7 +15,7 @@
     "ES": { "page": "effective-schema.md", "last": 10 },
     "QRY": { "page": "queries.md", "last": 7 },
     "ER": { "page": "edits-and-renames.md", "last": 49 },
-    "ITM": { "page": "items.md", "last": 19 },
+    "ITM": { "page": "items.md", "last": 24 },
     "ARC": { "page": "archive-markers.md", "last": 12 },
     "TRN": { "page": "translations.md", "last": 22 }
   },
@@ -23,6 +23,7 @@
     "CM-623": "datasets-and-views.md",
     "CM-624": "datasets-and-views.md",
     "CM-625": "datasets-and-views.md",
+    "CM-626": "datasets-and-views.md",
     "FDR-249": "field-conversions.md",
     "FDR-250": "field-conversions.md",
     "FDR-251": "field-conversions.md",

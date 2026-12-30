@@ -7,13 +7,14 @@ audience: tool-authors
 
 # Task Items
 
-Audience: tool authors implementing queries over checklist items inside note bodies.
+Audience: tool authors implementing queries over checklist items inside note bodies, and views that change their status.
 
 Authoritative for:
 
 - the `typedmark:items` extension and its `rows: items` query mode
 - task-item recognition in note bodies and the item properties, including the notes an item links to
 - `item` predicates and projections, and the order of item rows
+- writes of the status of an item
 
 See also:
 
@@ -22,12 +23,13 @@ See also:
 - [Relationships, Headings, Templates, and Content Expansion](relationships-headings-and-templates.md#heading-rules): heading detection and heading text
 - [Extensions](extensions.md#standard-contracts): declaration and dependencies
 - [Note Links](note-links.md): link resolution behind an item's `links`
+- [Edits and Renames](edits-and-renames.md): how a write leaves the rest of the collection as it was
 
 The unit of typing stays the note. Checklist lines such as `- [ ] Call the
-printer` are not typed, identified, or written through this contract. It only
-reads them: a query can return one row per checklist item, so a tool can list
+printer` are not typed and get no identity through this contract. A query can
+return one row per checklist item, so a tool can list
 the open items of every daily note or every project without a vendor query
-language. Items are recognized with the same CommonMark parse that finds
+language. A tool can also change the status of an item, and nothing else of it. Items are recognized with the same CommonMark parse that finds
 headings and links, and each row carries the note it belongs to, so note
 predicates and projections keep working.
 
@@ -99,8 +101,7 @@ Rules:
 
 An `item` predicate or projection names one item property. The properties
 behave like fields of a fixed type, so they compare, match, and order under the
-rules for those types. Item values are read-only: a view can present them but
-cannot write a checklist line back. `links` holds the notes an item mentions,
+rules for those types. `links` holds the notes an item mentions,
 so a project can list the open items that link to it:
 
 <!-- typedmark-example: fragment: Item predicate selecting started or open items that link to one project. -->
@@ -121,4 +122,60 @@ Rules:
 - `ITM-15` `text`, `status`, and `heading` MUST behave as `text` fields, `checked` as a `checkbox` field, `line`, `depth`, and `parent_line` as `integer` fields, and `links` as a `list` field of `text` items, with `parent_line` and `heading` nullable and every other property non-null.
 - `ITM-16` An `item` predicate's `operator` MUST be `equals`, `regex`, or an ordering operator on every property but `links`, and `contains_any` or `contains_all` with normalized collection-relative note paths on `links`, evaluated under `CM-332` through `CM-344` and `CM-401` for its property's type, with `regex` used only on `text`, `status`, and `heading`.
 - `ITM-17` Item rows with equal values for every `order_by` entry and the same path MUST be ordered by ascending `line`, and an omitted `order_by` MUST order item rows by path and then by ascending `line`.
-- `ITM-18` Item projections MUST be read-only, and a dataset or saved view whose query uses `rows: items` MUST NOT set a presentation's `writable` to `true`.
+- `ITM-18` Item projections MUST be read-only, except a presented `status` or `checked` under `CM-626` in [Datasets and Views](datasets-and-views.md#saved-views), and a saved view whose query uses `rows: items` MUST NOT set the `writable` of its board, tree, calendar, or timeline to `true`.
+
+## Changing a Status
+
+A person can tick an item in a view, and the tool then writes one character into the
+note. This view of open items lets people do that, because its column `done` is
+`writable`:
+
+<!-- typedmark-example: artifact=view -->
+```markdown
+---
+specification_version: 0.5.0
+view: open-items
+description: Open items of the daily notes, to tick here.
+query:
+  specification_version: 0.5.0
+  note_types: [daily-note]
+  rows: items
+  where: {kind: item, property: checked, operator: equals, value: false}
+  select:
+    - {kind: item, property: checked, as: done}
+    - {kind: item, property: text, as: item}
+    - {kind: path, as: note}
+presentation:
+  layout: table
+  fields:
+    - {column: done, label: Done, writable: true}
+    - {column: item, label: Item}
+    - {column: note, label: Note}
+---
+```
+
+An item has no identity of its own, and none is written into the note. A tool knows it by
+its place in one text. When the note got another text in the meantime, the tool shows the
+new rows and the person ticks again. A search could tick the wrong one of two equal
+lines. A tick changes the line as follows:
+
+| Line before | `checked` gets `true` | `checked` gets `false` |
+| --- | --- | --- |
+| `- [ ] Call Ana` | `- [x] Call Ana` | no write |
+| `- [x] Call Ana` | no write | `- [ ] Call Ana` |
+| `- [/] Call Ana` | no write | `- [ ] Call Ana` |
+
+A status such as `/` or `-` counts as checked (`ITM-8`). To clear it gives a space, as for
+`x`, and to check it changes nothing, so a tick never replaces a status that says more. A
+person who wants `x` there changes the `status`. An item in the region of an `auto` or
+`manual` expansion is a copy, and stays read-only (`RHT-160`). The text of an item, new items, moves, and
+removals are not in this contract. Neither are ids, inline fields, and schemas for
+items: a line that needs them can be a note.
+
+Rules:
+
+- `ITM-20` A writer MAY change the `status` of a task item, and the new status MUST be one character that `ITM-6` allows.
+- `ITM-21` The writer MUST name the item by the path of its note, a digest of all bytes of the note file that it read, and the item's `line`.
+- `ITM-22` When the note file has other bytes than the digest names, or no task item starts on that `line`, the writer MUST write nothing and report why, and MUST NOT look for the item elsewhere.
+- `ITM-23` The change MUST replace only the character between the brackets and leave every other byte of the body, and it is an edit of the note to which `MN-303`, `ER-1`, `ER-14`, and `ER-47` apply.
+- `ITM-24` Writing `checked` MUST write the status `x` for `true` on an unchecked item and a space for `false` on a checked item, and MUST write nothing when the item has that `checked` value already.

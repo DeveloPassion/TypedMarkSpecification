@@ -1,0 +1,26 @@
+{
+  "specification_version": "0.5.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:items": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:items": "0.1.0",
+    "typedmark:queries": "0.1.0",
+    "typedmark:views": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/older.md",
+      "rule_id": "CM-413",
+      "message": "The 0.4 line has no writable key on a presented field",
+      "view": "older"
+    }
+  ]
+}

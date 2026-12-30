@@ -338,6 +338,7 @@ Rules:
 - `CM-423` `presentation.fields` MUST be a non-empty ordered list.
 - `CM-424` Every `presentation.fields` entry MUST contain `column`.
 - `CM-466` A `presentation.fields` entry's `label`, if present, MUST be non-empty.
+- `CM-626` A `presentation.fields` entry's `writable` MAY be omitted and defaults to `false`; it MAY be `true` only when its `column` is an `item` projection of `status` or `checked`, and people can then change that value through the view under [Changing a Status](items.md#changing-a-status).
 - `CM-425` Every presented `column` MUST resolve to exactly one alias in the saved view's embedded query or referenced dataset query.
 - `CM-426` Presented `column` values MUST be unique within one saved view.
 - `CM-427` A presented field's display name MUST be its `label` when present and its `column` alias otherwise.
@@ -394,7 +395,7 @@ Rules:
 - `CM-446` Tools MAY choose visual styling, dimensions, controls, and value widgets beyond the layout family, field order, labels, grouping, board partition, tree arrangement, and calendar and timeline placement defined here.
 - `CM-447` Cursor position, selection, collapsed groups or tree rows, visible date ranges and zoom, scroll offsets, temporary filters, and other per-session state MUST NOT alter the saved-view artifact's portable result.
 - `CM-448` A read-only projected or computed value MUST NOT become writable merely because a saved view presents or groups by it.
-- `CM-523` A saved view MUST NOT perform a write through any presented column, except the board moves defined by `CM-576` through `CM-581`, the tree moves defined by `CM-593` through `CM-595`, `CM-617`, and `CM-618`, and the calendar and timeline moves defined by `CM-605` through `CM-608`.
+- `CM-523` A saved view MUST NOT perform a write through any presented column, except the item columns of `CM-626`, the board moves defined by `CM-576` through `CM-581`, the tree moves defined by `CM-593` through `CM-595`, `CM-617`, and `CM-618`, and the calendar and timeline moves defined by `CM-605` through `CM-608`.
 - `CM-576` `presentation.board.writable` MAY be `true` only when `presentation.board.column` is a `field` projection of a top-level field that `set_field` could target on every admitted note type under `MN-163` and `MN-164`.
 - `CM-577` On a writable board, moving a row into another declared column MUST write that column's value to the row's note as an ordinary `set_field` write, subject to automation and validation like any other edit.
 - `CM-578` `presentation.board.rank` MAY name a `field` projection of a top-level `number` field; rows within each column are then ordered by ascending rank, rows without a rank after ranked rows, and ties in portable-query order.

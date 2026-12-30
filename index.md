@@ -32,7 +32,7 @@ the former lines stay readable at the tags
 
 ### Changes in 0.5.0
 
-- A table, list, or cards view can let people tick a checklist item, or change its
+- A saved view can let people tick a checklist item, or change its
   status ([Task Items](items.md), optional extension).
 - A wikilink in a table, such as `[[Hub\|the hub]]`, and one with spaces around its
   target reach their note.
