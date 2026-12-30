@@ -1,0 +1,67 @@
+[
+  {
+    "name": "rename-keeps-the-extension",
+    "rules": [
+      "NL-18",
+      "ER-7",
+      "ER-8"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Hub.md",
+      "to": "Hubs/Core.md"
+    },
+    "expected_files": {
+      "Hubs/Hub.md": null,
+      "Hubs/Core.md": "---\nnote_type: hub\n---\n# Part\n",
+      "Memos/Name with the extension.md": "---\nnote_type: memo\n---\nSee [[Core.md]].\n",
+      "Memos/Anchor and display text.md": "---\nnote_type: memo\n---\nSee [[Core.md#Part|x]].\n",
+      "Memos/Spaces and an escaped pipe.md": "---\nnote_type: memo\n---\nSee [[ Core.md \\|x]].\n",
+      "Memos/Field and body.md": "---\nnote_type: memo\nhub: \"[[Core.md|x]]\"\n---\nSee [[Core.md]].\n"
+    }
+  },
+  {
+    "name": "rename-to-the-name-of-a-nearer-note",
+    "rules": [
+      "NL-18",
+      "ER-8",
+      "ER-9"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Hub.md",
+      "to": "Hubs/Near.md"
+    },
+    "expected_files": {
+      "Hubs/Hub.md": null,
+      "Hubs/Near.md": "---\nnote_type: hub\n---\n# Part\n",
+      "Memos/Name with the extension.md": "---\nnote_type: memo\n---\nSee [[Hubs/Near.md]].\n",
+      "Memos/Anchor and display text.md": "---\nnote_type: memo\n---\nSee [[Hubs/Near.md#Part|x]].\n",
+      "Memos/Spaces and an escaped pipe.md": "---\nnote_type: memo\n---\nSee [[ Hubs/Near.md \\|x]].\n",
+      "Memos/Field and body.md": "---\nnote_type: memo\nhub: \"[[Hubs/Near.md|x]]\"\n---\nSee [[Hubs/Near.md]].\n"
+    }
+  },
+  {
+    "name": "another-note-takes-the-link",
+    "rules": [
+      "NL-18",
+      "ER-8",
+      "ER-9",
+      "ER-10"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Nested.md",
+      "to": "Hubs/Hub.md.md"
+    },
+    "expected_files": {
+      "Hubs/Nested.md": null,
+      "Hubs/Hub.md.md": "---\nnote_type: hub\n---\n# Part\n",
+      "Memos/Alias of another note.md": "---\nnote_type: memo\n---\nSee [[Hub.md.md]].\n",
+      "Memos/Name with the extension.md": "---\nnote_type: memo\n---\nSee [[Hubs/Hub.md]].\n",
+      "Memos/Anchor and display text.md": "---\nnote_type: memo\n---\nSee [[Hubs/Hub.md#Part|x]].\n",
+      "Memos/Spaces and an escaped pipe.md": "---\nnote_type: memo\n---\nSee [[ Hubs/Hub.md \\|x]].\n",
+      "Memos/Field and body.md": "---\nnote_type: memo\nhub: \"[[Hubs/Hub.md|x]]\"\n---\nSee [[Hubs/Hub.md]].\n"
+    }
+  }
+]

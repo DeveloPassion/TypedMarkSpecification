@@ -1,0 +1,54 @@
+{
+  "specification_version": "0.5.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Memos/Ambiguous.md",
+      "rule_id": "NL-19",
+      "message": "Two notes at the same depth have the file name.",
+      "note_type": "memo"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Memos/Field outside its targets.md",
+      "rule_id": "FDR-153",
+      "message": "No hub has the file name.",
+      "note_type": "memo",
+      "field": "hub"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "Memos/Markdown link.md",
+      "rule_id": "RHT-31",
+      "message": "A Markdown destination is a path from the folder of the note.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "Memos/Other case.md",
+      "rule_id": "RHT-31",
+      "message": "The comparison is case-sensitive.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "Memos/Two extensions.md",
+      "rule_id": "RHT-31",
+      "message": "No note has the file name.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    }
+  ]
+}

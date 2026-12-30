@@ -144,7 +144,8 @@ operation and the rules that decide it.
 The systems are folders below `systems/`, beside `collection/`. The harness writes the
 files of `changed_after_read` after the tool has read the collection, and before the
 operation. `now` is the time of the write; without it, no expected text holds a time. A tool that writes the
-same instant in another form, such as `Z` for `+00:00`, passes too.
+same instant in another form, such as `Z` for `+00:00`, passes too, and so does
+one that starts a root-relative path of a wikilink with `/`.
 
 Each case has exactly one outcome. `expected_files` has the complete text of each file
 that the operation adds or changes, and null for a file that is gone. Every other file of the

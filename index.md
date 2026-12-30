@@ -34,8 +34,8 @@ the former lines stay readable at the tags
 
 - A saved view can let people tick a checklist item, or change its
   status ([Task Items](items.md), optional extension).
-- A wikilink in a table, such as `[[Hub\|the hub]]`, and one with spaces around its
-  target reach their note.
+- A wikilink in a table, such as `[[Hub\|the hub]]`, one with spaces around its
+  target, and one with an extension, such as `[[Hub.md]]`, reach their note.
 - A collection keeps the name of its own metadata directory when one of its systems is
   updated or added.
 - The link of a `note_field` expansion follows a rename (optional writer contract).

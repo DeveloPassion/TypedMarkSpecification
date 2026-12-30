@@ -69,6 +69,8 @@ identifies heading `%5Epart`. Write `#Caf%C3%A9`, not `#Café`.
 ### Target Resolution
 
 A parsed target resolves through the following algorithm. Path-formed targets resolve by path; simple wikilink names resolve by name.
+So `[[Hub.md]]` reaches `Hubs/Hub.md`, as `[[Hub]]` does, unless a note has the file name `Hub.md.md`.
+The Markdown link `[the hub](Hub.md)` is a path, and names a note in the same folder.
 
 Rules:
 
@@ -76,11 +78,12 @@ Rules:
 2. `NL-15` If the form is `wikilink`: a target starting with `./` or `../` resolves relative to the containing note's directory; a target with a leading `/` resolves from the collection root with the leading `/` removed; any other target containing `/` resolves from the collection root; a target with no `/` is a simple name and resolves by name under rule 5.
 3. `NL-16` Path resolution MUST normalize `.` and `..` segments before lookup. If the normalized path escapes the collection root, the link MUST NOT resolve and is an `invalid_note_link` failure.
 4. `NL-17` A path-formed target ending in `.md` resolves to the collection note at exactly that collection-relative path, or to zero notes when no such note exists. Any other path-formed target resolves to the asset at exactly that collection-relative path when such an asset exists; otherwise `.md` is appended and the target resolves to the collection note at the resulting path, or to zero notes.
-5. `NL-18` Name resolution considers collection notes that are not excluded by `exclude_paths`, in three passes:
+5. `NL-18` Name resolution considers collection notes that are not excluded by `exclude_paths`, in these passes:
    - The id pass matches managed notes whose stored `id` equals the target. Exactly one match resolves the link. More than one match makes the link ambiguous.
    - If the id pass has no match, the name pass matches collection notes whose file name without the `.md` extension equals the target. Exactly one match resolves the link. When several notes match, the candidates in the same directory as the containing note are preferred; among the remaining candidates, those whose path has the fewest segments are preferred. If more than one candidate still remains, the link is ambiguous.
-   - If the name pass has no match, the alias pass matches managed notes whose stored `aliases` value contains an entry equal to the target. Exactly one match resolves the link. When several notes match, the name-pass tiebreakers apply; if more than one candidate still remains, the link is ambiguous.
-   - If no note pass matches and the target contains a `.`, the asset pass matches assets whose full file name equals the target. Exactly one match resolves the link. When several assets match, the name-pass tiebreakers apply; if more than one candidate still remains, the link is ambiguous.
+   - If the name pass has no match and the target ends in `.md`, the file-name pass matches collection notes whose complete file name equals the target. Exactly one match resolves the link. When several notes match, the name-pass tiebreakers apply; if more than one candidate still remains, the link is ambiguous.
+   - If no earlier pass has a match, the alias pass matches managed notes whose stored `aliases` value contains an entry equal to the target. Exactly one match resolves the link. When several notes match, the name-pass tiebreakers apply; if more than one candidate still remains, the link is ambiguous.
+   - If no earlier pass has a match and the target contains a `.`, the asset pass matches assets whose full file name equals the target. Exactly one match resolves the link. When several assets match, the name-pass tiebreakers apply; if more than one candidate still remains, the link is ambiguous.
 6. `NL-19` An ambiguous link MUST NOT resolve and is an `invalid_note_link` failure.
 7. `NL-20` Aliases participate in resolution only through the alias pass, using the stored `aliases` values defined in [Managed Notes and Properties](managed-notes-and-properties.md); a note's file name always takes precedence over another note's alias.
 8. `NL-21` Target, `id`, file-name, and alias comparisons in this algorithm are case-sensitive exact string comparisons.
