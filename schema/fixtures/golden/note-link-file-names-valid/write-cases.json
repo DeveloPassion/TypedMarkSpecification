@@ -63,5 +63,45 @@
       "Memos/Spaces and an escaped pipe.md": "---\nnote_type: memo\n---\nSee [[ Hubs/Hub.md \\|x]].\n",
       "Memos/Field and body.md": "---\nnote_type: memo\nhub: \"[[Hubs/Hub.md|x]]\"\n---\nSee [[Hubs/Hub.md]].\n"
     }
+  },
+  {
+    "name": "a-link-by-name-that-ends-in-md-gets-no-extension",
+    "rules": [
+      "NL-18",
+      "ER-7",
+      "ER-8",
+      "ER-9"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Plan.md.md",
+      "to": "Hubs/Core.md"
+    },
+    "expected_files": {
+      "Hubs/Plan.md.md": null,
+      "Hubs/Core.md": "---\nnote_type: hub\n---\n# Part\n",
+      "Memos/Name before file name.md": "---\nnote_type: memo\n---\nSee [[Core]].\n"
+    }
+  },
+  {
+    "name": "a-link-by-alias-that-ends-in-md-gets-no-extension",
+    "rules": [
+      "NL-18",
+      "ER-7",
+      "ER-8",
+      "ER-9",
+      "ER-10"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Nested.md",
+      "to": "Hubs/Only an alias.md"
+    },
+    "expected_files": {
+      "Hubs/Nested.md": null,
+      "Hubs/Only an alias.md": "---\nnote_type: hub\n---\n# Part\n",
+      "Memos/Alias of another note.md": "---\nnote_type: memo\n---\nSee [[Only an alias.md]].\n",
+      "Memos/Alias and no file name.md": "---\nnote_type: memo\n---\nSee [[Alias]].\n"
+    }
   }
 ]

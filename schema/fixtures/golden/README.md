@@ -326,7 +326,7 @@ Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
 | --- | --- |
 | `note-link-separators-valid` | Wikilinks with an escaped pipe or with spaces around the target, in a table, in text, and in a field. A rename changes only their target. |
 | `note-link-separators-invalid` | A backslash that belongs to the target: two of them, or one without a display text. A target of only spaces, and a space before the anchor. |
-| `note-link-file-names-valid` | Wikilinks by name with `.md`: after the name pass and before the alias pass, with a tiebreaker and with `targets`. A rename keeps the extension, or makes a path. |
+| `note-link-file-names-valid` | Wikilinks by name with `.md`: after the name pass and before the alias pass, with a tiebreaker and with `targets`. A rename keeps the extension only in a link that resolved by the file name, or makes a path. |
 | `note-link-file-names-invalid` | Two notes with the file name, another case of the extension, a Markdown link from another folder, and a note that `targets` leaves out. |
 | `query-effective-values-valid` | Each value predicate matches the default value of a field that a note omits, `exists` does not, and the projection is null. `equals` with null matches an omitted nullable field. |
 | `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. An integer in a `number` field is rendered as its binary64 value. |
