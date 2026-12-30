@@ -7,7 +7,7 @@
       "FND-12"
     ],
     "query": {
-      "specification_version": "0.5.0",
+      "specification_version": "9.0.0",
       "note_types": [
         "task"
       ],
