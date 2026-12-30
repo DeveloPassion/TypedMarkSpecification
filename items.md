@@ -124,7 +124,7 @@ Rules:
 - `ITM-15` `text`, `status`, and `heading` MUST behave as `text` fields, `checked` as a `checkbox` field, `line`, `depth`, and `parent_line` as `integer` fields, and `links` as a `list` field of `text` items, with `parent_line` and `heading` nullable and every other property non-null.
 - `ITM-16` An `item` predicate's `operator` MUST be `equals`, `regex`, or an ordering operator on every property but `links`, and `contains_any` or `contains_all` with normalized collection-relative note paths on `links`, evaluated under `CM-332` through `CM-344` and `CM-401` for its property's type, with `regex` used only on `text`, `status`, and `heading`.
 - `ITM-17` Item rows with equal values for every `order_by` entry and the same path MUST be ordered by ascending `line`, and an omitted `order_by` MUST order item rows by path and then by ascending `line`.
-- `ITM-18` Item projections MUST be read-only, except a presented `status` or `checked` under `CM-626` in [Datasets and Views](datasets-and-views.md#saved-views), and a saved view whose query uses `rows: items` MUST NOT set the `writable` of its board, tree, calendar, or timeline to `true`.
+- `ITM-18` Item projections MUST be read-only, except a presented `status` or `checked` under `CM-626` in [Datasets and Views](datasets-and-views.md#saved-views), and a saved view whose query uses `rows: items` MUST NOT have the layout `tree` and MUST NOT set the `writable` of its board, calendar, or timeline to `true`.
 
 ## Changing a Status
 

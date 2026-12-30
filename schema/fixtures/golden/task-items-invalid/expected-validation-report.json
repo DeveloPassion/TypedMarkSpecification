@@ -21,6 +21,14 @@
       "rule_id": "ITM-18",
       "message": "A presentation over item rows cannot be writable.",
       "view": "energy-board"
+    },
+    {
+      "code": "invalid_view",
+      "severity": "error",
+      "path": ".typedmark/views/item-tree.md",
+      "rule_id": "ITM-18",
+      "message": "A tree cannot show item rows.",
+      "view": "item-tree"
     }
   ]
 }
