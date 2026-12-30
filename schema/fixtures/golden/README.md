@@ -328,3 +328,4 @@ Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
 | `note-link-separators-invalid` | Two backslashes, or one without a display text: a backslash of the target. |
 | `query-effective-values-valid` | Each value predicate matches the default value of a field that a note omits, `exists` does not, and the projection is null. |
 | `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. |
+| `expansion-links-renamed` | A rename and a new note with the name of a link change the target of the link in a start marker, and nothing else there. A marker in a code block and a link that reaches nothing stay. |

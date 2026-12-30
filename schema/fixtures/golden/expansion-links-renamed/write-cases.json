@@ -1,0 +1,41 @@
+[
+  {
+    "name": "rename-changes-the-target-in-the-marker",
+    "rules": [
+      "ER-7",
+      "ER-8",
+      "ER-49"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Terms/Q.md",
+      "to": "Terms/R.md"
+    },
+    "expected_files": {
+      "Terms/Q.md": null,
+      "Terms/R.md": "---\nnote_type: term\naliases: [Nick]\nmeaning: The meaning of Q.\n---\n",
+      "Pages/Dash.md": "---\nnote_type: page\n---\n<!-- typedmark:expansion {\"id\":\"by-name\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[R]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"with-a-label\",\"mode\":\"manual\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[R|the question]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"by-path\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[/Terms/R.md]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion { \"source\": {\"field\":\"meaning\", \"note\":\"[Q\\u002d](../Terms/R.md)\", \"kind\":\"note_field\"}, \"render\":{\"item\":\"${value}\"}, \"id\":\"relative\", \"mode\":\"once\", \"state\":\"materialized\" } -->\nAn older meaning.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"by-alias\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Nick]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"reaches-nothing\",\"mode\":\"once\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Nowhere]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n```markdown\n<!-- typedmark:expansion {\"id\":\"in-code\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Q]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n```\n"
+    }
+  },
+  {
+    "name": "new-note-with-the-name-of-the-link",
+    "rules": [
+      "ER-9",
+      "ER-10",
+      "ER-33",
+      "ER-49"
+    ],
+    "operation": {
+      "kind": "create_note",
+      "note_type": "term",
+      "values": {
+        "title": "Nick",
+        "meaning": "Another meaning."
+      }
+    },
+    "expected_files": {
+      "Terms/Nick.md": "---\nnote_type: term\ntitle: Nick\nmeaning: Another meaning.\n---\n",
+      "Pages/Dash.md": "---\nnote_type: page\n---\n<!-- typedmark:expansion {\"id\":\"by-name\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Q]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"with-a-label\",\"mode\":\"manual\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Q|the question]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"by-path\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[/Terms/Q.md]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion { \"source\": {\"field\":\"meaning\", \"note\":\"[Q\\u002d](../Terms/Q.md)\", \"kind\":\"note_field\"}, \"render\":{\"item\":\"${value}\"}, \"id\":\"relative\", \"mode\":\"once\", \"state\":\"materialized\" } -->\nAn older meaning.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"by-alias\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Terms/Q]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n<!-- typedmark:expansion {\"id\":\"reaches-nothing\",\"mode\":\"once\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Nowhere]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n\n```markdown\n<!-- typedmark:expansion {\"id\":\"in-code\",\"mode\":\"auto\",\"state\":\"materialized\",\"source\":{\"kind\":\"note_field\",\"note\":\"[[Q]]\",\"field\":\"meaning\"},\"render\":{\"item\":\"${value}\"}} -->\nThe meaning of Q.\n<!-- /typedmark:expansion -->\n```\n"
+    }
+  }
+]

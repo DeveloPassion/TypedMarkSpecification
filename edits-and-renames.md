@@ -113,7 +113,10 @@ before, including relative links inside the moved note itself.
 Renaming `Projects/Launch.md` to `Projects/Go-live.md` rewrites
 `[[Launch#Scope|the scope]]` to `[[Go-live#Scope|the scope]]` and
 `[plan](../Projects/Launch.md)` to `[plan](../Projects/Go-live.md)`, in
-frontmatter link fields and bodies alike.
+frontmatter link fields and bodies alike. An expansion can read a field of the note
+through `"note":"[[Launch]]"` in its start marker. That link becomes `[[Go-live]]` too, and
+the rest of the marker keeps its text. A new name such as `A--B` needs a JSON escape
+there, because the marker cannot hold two hyphens in a row (`RHT-175`).
 
 Rules:
 
@@ -122,6 +125,7 @@ Rules:
 - `ER-9` A rewritten name target MUST stay a name when the new name resolves to the note from the containing note, and MUST otherwise become a root-relative path.
 - `ER-10` Every other link that resolved before the change MUST still resolve to the same note or file afterwards, rewritten as `ER-8` and `ER-9` describe when the change would otherwise break or redirect it.
 - `ER-11` Links that did not resolve before the change, including ambiguous ones, MUST NOT be rewritten.
+- `ER-49` `ER-7` to `ER-11`, also where `ER-17` and `ER-33` apply them, MUST cover the link in the `note` key of a `note_field` source of an expansion in a note, and the writer MUST change nothing in that start marker but the target of the link.
 
 ## Re-filing
 
