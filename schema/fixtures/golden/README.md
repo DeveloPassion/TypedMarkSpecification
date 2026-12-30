@@ -327,3 +327,4 @@ Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
 | `note-link-separators-valid` | Wikilinks with an escaped pipe or with spaces around the target, in a table, in text, and in a field. A rename changes only their target. |
 | `note-link-separators-invalid` | Two backslashes, or one without a display text: a backslash of the target. |
 | `query-effective-values-valid` | Each value predicate matches the default value of a field that a note omits, `exists` does not, and the projection is null. |
+| `expansion-number-range-invalid` | Numbers above the binary64 range fail; the largest power of ten below it, and a large integer in an `integer` field, are rendered. |

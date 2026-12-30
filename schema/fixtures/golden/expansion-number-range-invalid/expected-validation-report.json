@@ -1,0 +1,40 @@
+{
+  "specification_version": "0.5.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {
+    "typedmark:expansion": "0.1.0",
+    "typedmark:expressions": "0.1.0"
+  },
+  "evaluated_extensions": {
+    "typedmark:expansion": "0.1.0",
+    "typedmark:expressions": "0.1.0"
+  },
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Measures/Too large in a list.md",
+      "rule_id": "RHT-117",
+      "message": "The number has no finite binary64 value",
+      "expansion": "value"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Measures/Too large.md",
+      "rule_id": "RHT-117",
+      "message": "The number has no finite binary64 value",
+      "expansion": "value"
+    },
+    {
+      "code": "invalid_expansion",
+      "severity": "error",
+      "path": "Measures/Too small.md",
+      "rule_id": "RHT-117",
+      "message": "The number has no finite binary64 value",
+      "expansion": "value"
+    }
+  ]
+}
