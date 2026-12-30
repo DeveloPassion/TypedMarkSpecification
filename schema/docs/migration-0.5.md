@@ -8,14 +8,23 @@ The classes are those of the [0.1 ledger](migration-0.1.md).
 
 ## What a collection must do
 
-Nothing. A collection of `0.4` can stay as it is. A collection that moves sets
-`specification_version` to `0.5.0` in the same places as for the
-[0.2 line](migration-0.2.md). A collection of `0.1` follows the 0.2 checklist first.
+Nothing, for a normal collection. A collection of `0.4` can stay as it is, and a tool can
+hold both lines in one collection (`FND-7`). A collection that moves:
+
+1. sets `specification_version` to `0.5.0` in the same places as for the
+   [0.2 line](migration-0.2.md); a collection of `0.1` follows the 0.2 checklist first;
+2. validates again. Only one change can give a new finding: a wikilink with an escaped
+   pipe, or with spaces around its target, now reaches the note that it names. When that
+   note is of a type that the field or the relationship does not admit, or is one too many,
+   correct the link.
+
+No file has to change its shape, and the standard extension contracts stay at version `0.1.0`.
 
 ## Changes
 
 | Topic | Class | 0.5.0 text |
 | --- | --- | --- |
+| Wikilinks with an escaped pipe, or with spaces around the target | Breaking, manual | A backslash directly before the first pipe belongs to the separator, and white space around the target does not count ([Link Parsing](../../note-links.md#link-parsing), `NL-10`, `NL-43`). Such a link reached no note, and now reaches the note that it names, so its field or relationship can have a new finding. A link with a display text no longer reaches a note whose file name ends with a backslash; write a Markdown link to it. |
 
 ## Ledger discipline
 

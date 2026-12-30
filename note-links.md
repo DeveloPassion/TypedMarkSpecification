@@ -50,10 +50,15 @@ Rules:
 
 ### Link Parsing
 
+In a Markdown table, `|` ends a cell, so a link with a display text is written there as
+`[[Hub\|the hub]]`. Its target is `Hub`, and so is the target of `[[ Hub ]]` and
+`[[Hub |the hub]]`. A link is read the same way in a table and at each other place.
+
 Rules:
 
 - `NL-9` An internal note link MUST parse into these components: the raw source string, the form (`wikilink` or `markdown`), the target, an optional anchor, an optional display text, and an embed flag.
-- `NL-10` In wikilinks, the segment after `|` is the display text and the segment after the first `#` is the anchor.
+- `NL-10` In a wikilink, the first `|` is the separator, together with a `\` directly before it; the segment after the separator is the display text, and in the part before it, or in the whole text when there is no separator, the segment after the first `#` is the anchor.
+- `NL-43` White space at the start and at the end of that part does not belong to the target or the anchor, unless the part has nothing else; white space is every character that the pattern `\s` matches under `FND-93`.
 - `NL-11` In Markdown links, the bracketed segment is the display text; the destination segments before and after its first `#` are the target and anchor, each percent-decoded once as UTF-8 before resolution or interpretation.
 - `NL-12` An anchor beginning with `^` is a block identifier; any other anchor is heading text.
 - `NL-13` Display text and the embed flag never affect target resolution.

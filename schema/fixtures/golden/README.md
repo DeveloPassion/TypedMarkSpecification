@@ -316,3 +316,13 @@ neighbours in the same collection give no finding.
 | `overlapping-rules-invalid` | Errors that break two rules, each with the one result that `CR-115` asks for. |
 | `template-region-nesting-invalid` | One result for a nested region, malformed marker lines, and marker text that is no marker. |
 | `expansion-target-schema-invalid` | Outbound and inbound relationship sources that depend on an invalid schema, beside sources that do not. |
+
+## Rules of the 0.5 line
+
+These vectors decide between two readings of a rule that edition 0.5.0 adds or settles.
+Some have [writer cases](../../docs/conformance-runner.md#writer-cases).
+
+| Vector | Behavior exercised |
+| --- | --- |
+| `note-link-separators-valid` | Wikilinks with an escaped pipe or with spaces around the target, in a table, in text, and in a field. A rename changes only their target. |
+| `note-link-separators-invalid` | Two backslashes, or one without a display text: a backslash of the target. |

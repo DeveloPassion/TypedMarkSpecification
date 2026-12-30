@@ -1,0 +1,29 @@
+[
+  {
+    "name": "rename-keeps-the-separators-and-the-spaces",
+    "rules": [
+      "ER-7",
+      "ER-8",
+      "NL-10",
+      "NL-43"
+    ],
+    "operation": {
+      "kind": "rename_note",
+      "path": "Hubs/Hub.md",
+      "to": "Hubs/Center.md"
+    },
+    "expected_files": {
+      "Hubs/Hub.md": null,
+      "Hubs/Center.md": "---\nnote_type: hub\n---\n## Part\n",
+      "Memos/Escaped pipe after an anchor.md": "---\nnote_type: memo\n---\nSee [[Center#Part\\|the part]].\n",
+      "Memos/Escaped pipe in a table.md": "---\nnote_type: memo\n---\n| Link | Note |\n| --- | --- |\n| [[Center\\|the hub]] | one |\n",
+      "Memos/Escaped pipe in text.md": "---\nnote_type: memo\n---\nSee [[Center\\|the hub]].\n",
+      "Memos/Fields.md": "---\nnote_type: memo\nhub: \"[[ Center \\\\|the hub]]\"\n---\nSee [[Center]].\n",
+      "Memos/No-break space.md": "---\nnote_type: memo\n---\nSee [[Center |the hub]].\n",
+      "Memos/Second pipe.md": "---\nnote_type: memo\n---\nSee [[Center\\|a \\| b]].\n",
+      "Memos/Space before an escaped pipe.md": "---\nnote_type: memo\n---\nSee [[ /Hubs/Center.md \\|the hub]].\n",
+      "Memos/Space before the pipe.md": "---\nnote_type: memo\n---\nSee [[Center |the hub]].\n",
+      "Memos/Spaces around the target.md": "---\nnote_type: memo\n---\nSee [[ Center ]].\n"
+    }
+  }
+]

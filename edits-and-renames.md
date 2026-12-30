@@ -118,7 +118,7 @@ frontmatter link fields and bodies alike.
 Rules:
 
 - `ER-7` Renaming or moving a note MUST rewrite every internal note link, in frontmatter or in a body, that resolved to the note before the change, so that it resolves to the note at its new path.
-- `ER-8` A rewritten link MUST keep its form, display text, anchor, and embed marker, and a path target MUST keep its relative or root-relative style and the presence or absence of its `.md` extension.
+- `ER-8` A rewritten link MUST keep its form, display text, anchor, and embed marker, a wikilink MUST also keep its separator and the white space that `NL-43` leaves out, and a path target MUST keep its relative or root-relative style and the presence or absence of its `.md` extension.
 - `ER-9` A rewritten name target MUST stay a name when the new name resolves to the note from the containing note, and MUST otherwise become a root-relative path.
 - `ER-10` Every other link that resolved before the change MUST still resolve to the same note or file afterwards, rewritten as `ER-8` and `ER-9` describe when the change would otherwise break or redirect it.
 - `ER-11` Links that did not resolve before the change, including ambiguous ones, MUST NOT be rewritten.

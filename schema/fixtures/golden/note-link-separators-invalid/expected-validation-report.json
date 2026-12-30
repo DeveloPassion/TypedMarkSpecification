@@ -1,0 +1,37 @@
+{
+  "specification_version": "0.5.0",
+  "mode": "instantiated_collection",
+  "evaluation": "complete",
+  "required_extensions": {},
+  "evaluated_extensions": {},
+  "valid": false,
+  "results": [
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "Memos/Backslash without a display text.md",
+      "rule_id": "RHT-31",
+      "message": "Without a separator, the backslash belongs to the target.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    },
+    {
+      "code": "invalid_note_link",
+      "severity": "error",
+      "path": "Memos/Field with two backslashes.md",
+      "rule_id": "FDR-153",
+      "message": "Only one backslash belongs to the separator.",
+      "note_type": "memo",
+      "field": "hub"
+    },
+    {
+      "code": "invalid_relationship_instance",
+      "severity": "error",
+      "path": "Memos/Two backslashes.md",
+      "rule_id": "RHT-31",
+      "message": "Only one backslash belongs to the separator.",
+      "note_type": "memo",
+      "relationship": "related_to"
+    }
+  ]
+}
